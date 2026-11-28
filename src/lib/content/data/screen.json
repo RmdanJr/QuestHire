@@ -1,0 +1,334 @@
+[
+  {
+    "id": "screen-pitch",
+    "type": "screen",
+    "kind": "quiz",
+    "name": "The Opening Pitch",
+    "blurb": "Introduce yourself in under two minutes.",
+    "keywords": [
+      "communication",
+      "collaborat",
+      "stakeholder"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Shape of a pitch",
+        "body": "Open with who you are now, then two proof points, then why this role. Aim for 60 to 90 seconds."
+      },
+      {
+        "level": 2,
+        "title": "Proof beats adjectives",
+        "body": "Replace 'hard-working' with a result: 'cut build time from 20 to 8 minutes'. Numbers stick."
+      },
+      {
+        "level": 3,
+        "title": "Tailor it",
+        "body": "Echo two words from the job description in your pitch so the screener hears a match immediately."
+      }
+    ],
+    "questions": [
+      {
+        "id": "sp-1",
+        "level": 1,
+        "prompt": "How long should a 'tell me about yourself' answer usually be?",
+        "options": [
+          "10 seconds",
+          "60 to 90 seconds",
+          "5 minutes",
+          "As long as it takes to cover your whole career"
+        ],
+        "answer": 1,
+        "explanation": "A screener wants a focused summary, not a biography."
+      },
+      {
+        "id": "sp-2",
+        "level": 1,
+        "prompt": "What should a pitch open with?",
+        "options": [
+          "Your childhood",
+          "Your salary expectations",
+          "Your current role and strongest strength",
+          "A list of every employer"
+        ],
+        "answer": 2,
+        "explanation": "Start with the present, then back it up."
+      },
+      {
+        "id": "sp-3",
+        "level": 2,
+        "prompt": "Which line is the strongest proof point?",
+        "options": [
+          "I am a hard worker",
+          "I love teamwork",
+          "I am passionate about quality",
+          "I cut deploy time from 20 to 8 minutes"
+        ],
+        "answer": 3,
+        "explanation": "A measurable result is credible; adjectives are not."
+      },
+      {
+        "id": "sp-4",
+        "level": 2,
+        "prompt": "Why mention two words from the job description?",
+        "options": [
+          "It shows you read it and match the need",
+          "It fills time",
+          "Recruiters require exact quotes",
+          "It hides gaps in your resume"
+        ],
+        "answer": 0,
+        "explanation": "Tailoring makes the match obvious in seconds."
+      },
+      {
+        "id": "sp-5",
+        "level": 3,
+        "prompt": "Your resume has a 6-month gap. Best handling in the pitch?",
+        "options": [
+          "Skip the topic and hope nobody notices",
+          "State it briefly and pivot to what you learned or built",
+          "Apologise at length",
+          "Blame a former manager"
+        ],
+        "answer": 1,
+        "explanation": "Brief honesty followed by forward focus builds trust."
+      },
+      {
+        "id": "sp-6",
+        "level": 3,
+        "prompt": "A recruiter interrupts after 30 seconds. What do you do?",
+        "options": [
+          "Restart from the top",
+          "Finish your script regardless",
+          "Adapt: answer their follow-up and keep the pitch flexible",
+          "Stay silent"
+        ],
+        "answer": 2,
+        "explanation": "A pitch is a conversation opener, not a recital."
+      }
+    ]
+  },
+  {
+    "id": "screen-motivation",
+    "type": "screen",
+    "kind": "quiz",
+    "name": "Why Us, Why You",
+    "blurb": "Explain your interest in the company and the role.",
+    "keywords": [
+      "mission",
+      "culture",
+      "values",
+      "product",
+      "customer"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Do the homework",
+        "body": "Read the company's product page and one recent announcement. Mention one specific thing."
+      },
+      {
+        "level": 2,
+        "title": "Connect to yourself",
+        "body": "Link what the company does to something you have done or care about. The link is the answer."
+      },
+      {
+        "level": 3,
+        "title": "Avoid the traps",
+        "body": "Never answer 'the money' or 'I need a job'. Talk about the problem the team solves."
+      }
+    ],
+    "questions": [
+      {
+        "id": "sm-1",
+        "level": 1,
+        "prompt": "What is a good reason to give for wanting the job?",
+        "options": [
+          "The commute",
+          "Nothing else was available",
+          "A specific product or problem that interests you",
+          "The pay only"
+        ],
+        "answer": 2,
+        "explanation": "Specific interest shows real motivation."
+      },
+      {
+        "id": "sm-2",
+        "level": 1,
+        "prompt": "How should you prepare for 'why this company'?",
+        "options": [
+          "Memorise the stock price",
+          "Ask the recruiter to answer for you",
+          "Skip preparation",
+          "Read the product page and a recent announcement"
+        ],
+        "answer": 3,
+        "explanation": "Two minutes of reading gives you a real detail."
+      },
+      {
+        "id": "sm-3",
+        "level": 2,
+        "prompt": "Which answer links company and candidate best?",
+        "options": [
+          "Your logistics platform is the kind of scale problem I solved at my last job",
+          "I like big companies",
+          "You are famous",
+          "I want to grow"
+        ],
+        "answer": 0,
+        "explanation": "A concrete link beats generic praise."
+      },
+      {
+        "id": "sm-4",
+        "level": 2,
+        "prompt": "What do screeners listen for in motivation answers?",
+        "options": [
+          "Flattery",
+          "Whether you will stay engaged and fit the role",
+          "Length",
+          "Humour"
+        ],
+        "answer": 1,
+        "explanation": "They are screening for fit and retention."
+      },
+      {
+        "id": "sm-5",
+        "level": 3,
+        "prompt": "You are interviewing at several firms. The recruiter asks if so. Best reply?",
+        "options": [
+          "No, only you",
+          "I will not say",
+          "Yes, and this role is a priority because of <specific reason>",
+          "Yes, whichever pays more"
+        ],
+        "answer": 2,
+        "explanation": "Honest, with a reason this role stands out."
+      },
+      {
+        "id": "sm-6",
+        "level": 3,
+        "prompt": "The role differs slightly from your recent work. How do you frame it?",
+        "options": [
+          "Say the gap does not matter",
+          "Say you are overqualified",
+          "Avoid mentioning it",
+          "Name the overlap and the skill you are eager to grow"
+        ],
+        "answer": 3,
+        "explanation": "Own the difference and show direction."
+      }
+    ]
+  },
+  {
+    "id": "screen-logistics",
+    "type": "screen",
+    "kind": "quiz",
+    "name": "Salary, Notice and Questions",
+    "blurb": "Handle compensation, timing and your own questions.",
+    "keywords": [
+      "salary",
+      "compensation",
+      "remote",
+      "relocation",
+      "visa",
+      "notice"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Know your range",
+        "body": "Research the market range before the call and have a number you can defend."
+      },
+      {
+        "level": 2,
+        "title": "Timing",
+        "body": "State your notice period and availability plainly. Do not promise what you cannot deliver."
+      },
+      {
+        "level": 3,
+        "title": "Ask back",
+        "body": "Prepare two questions about the team and the process. It signals interest and gives you information."
+      }
+    ],
+    "questions": [
+      {
+        "id": "sl-1",
+        "level": 1,
+        "prompt": "When should you research salary ranges?",
+        "options": [
+          "After receiving an offer",
+          "Before the screening call",
+          "Never",
+          "During the call"
+        ],
+        "answer": 1,
+        "explanation": "Preparation avoids anchoring too low."
+      },
+      {
+        "id": "sl-2",
+        "level": 1,
+        "prompt": "A good question to ask a recruiter is:",
+        "options": [
+          "How much sick leave can I skip?",
+          "Can I leave early on Fridays?",
+          "What does the process look like from here?",
+          "Is the boss nice?"
+        ],
+        "answer": 2,
+        "explanation": "Process questions show interest and give you the timeline."
+      },
+      {
+        "id": "sl-3",
+        "level": 2,
+        "prompt": "Asked for your current salary where it is allowed to decline, you should:",
+        "options": [
+          "Lie upward",
+          "Refuse to continue",
+          "Give a random number",
+          "Redirect to the range you are targeting"
+        ],
+        "answer": 3,
+        "explanation": "Anchoring on target range protects you."
+      },
+      {
+        "id": "sl-4",
+        "level": 2,
+        "prompt": "Your notice period is 2 months. You say:",
+        "options": [
+          "My notice is two months, with some flexibility to discuss",
+          "I can start tomorrow",
+          "Notice does not matter",
+          "I will decide later"
+        ],
+        "answer": 0,
+        "explanation": "Be honest and note flexibility if real."
+      },
+      {
+        "id": "sl-5",
+        "level": 3,
+        "prompt": "The recruiter's range is below your target. Best move?",
+        "options": [
+          "Accept immediately",
+          "Share your target with reasons and ask if there is flexibility",
+          "Hang up",
+          "Insist without reasons"
+        ],
+        "answer": 1,
+        "explanation": "Calm, reasoned negotiation keeps the door open."
+      },
+      {
+        "id": "sl-6",
+        "level": 3,
+        "prompt": "Asked about relocation or visa needs you have, you should:",
+        "options": [
+          "Hide it until the offer",
+          "Guess the answer",
+          "State the situation clearly and early",
+          "Say it is not an issue"
+        ],
+        "answer": 2,
+        "explanation": "Surprises late in the process cost everyone time."
+      }
+    ]
+  }
+]

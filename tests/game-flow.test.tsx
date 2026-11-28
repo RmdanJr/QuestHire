@@ -92,7 +92,7 @@ describe("dungeon map", () => {
     expect(screen.getByText(/Sealed until every room is cleared/)).toBeInTheDocument();
     expect(screen.getByText(/1 missed question waits/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /review chamber/i })).toHaveAttribute("href", "/campaign/review");
-    expect(screen.getAllByText(/Locked/).length).toBe(2);
+    expect(screen.getAllByText(/Locked/)).toHaveLength(2);
     await user.click(screen.getByRole("button", { name: "Enter the room" }));
     expect(push).toHaveBeenCalledWith("/campaign/room");
 

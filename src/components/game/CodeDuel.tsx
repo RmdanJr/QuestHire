@@ -4,7 +4,7 @@ import { useState } from "react";
 import { GrimoirePanel, RuneButton } from "@/components/ui";
 import type { CodeProblem } from "@/lib/content/problems";
 import { runInWorker } from "@/lib/code-runner/worker";
-import type { RunSummary } from "@/lib/code-runner/run-tests";
+import type { RunSummary } from "@/lib/code-runner/types";
 
 type Props = {
   problems: readonly CodeProblem[];
@@ -75,7 +75,7 @@ export function CodeDuel({ problems, onSolved }: Readonly<Props>) {
       </div>
       {hint ? <p className="mt-3 text-ghost">Hint: {problem.hint}</p> : null}
       {result ? (
-        <div className="mt-4" role="status">
+        <output className="mt-4 block">
           {result.compileError ? (
             <p className="text-blood">Error: {result.compileError}</p>
           ) : (
@@ -92,12 +92,12 @@ export function CodeDuel({ problems, onSolved }: Readonly<Props>) {
               </ul>
             </>
           )}
-        </div>
+        </output>
       ) : null}
       {isSolved && !allSolved ? <p className="mt-3 text-ghost">Solved. The skeleton crumbles. Pick the next problem.</p> : null}
       {allSolved ? (
         <div className="mt-6">
-          <p className="text-ghost" role="status">Every problem solved. The skeleton falls.</p>
+          <output className="block text-ghost">Every problem solved. The skeleton falls.</output>
           <RuneButton className="mt-3" onClick={() => onSolved(solved.length)}>Continue</RuneButton>
         </div>
       ) : null}

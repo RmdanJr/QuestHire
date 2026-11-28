@@ -63,7 +63,7 @@ describe("composeBoss", () => {
         const ids = boss.map((b) => b.question.id);
         expect(new Set(ids).size).toBe(ids.length);
         expect(boss.length).toBeLessThanOrEqual(length);
-        expect(boss.length).toBe(Math.min(length, pools.reduce((n, p) => n + p.questions.length, 0)));
+        expect(boss).toHaveLength(Math.min(length, pools.reduce((n, p) => n + p.questions.length, 0)));
       }),
     );
   });

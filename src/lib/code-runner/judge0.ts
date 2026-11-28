@@ -1,5 +1,5 @@
 import type { CodeTest } from "@/lib/content/problems";
-import type { RunSummary } from "./run-tests";
+import type { RunSummary } from "./types";
 
 /**
  * Server-side runner for a self-hosted Judge0 CE instance (Task 10 infrastructure).

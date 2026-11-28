@@ -1,17 +1,18 @@
 import type { InterviewType, TopicDef } from "@/lib/game/types";
-import { algorithmicTopics } from "./algorithmic";
-import { behavioralTopics } from "./behavioral";
-import { liveCodingTopics } from "./live-coding";
-import { screenTopics } from "./screen";
-import { systemDesignTopics } from "./system-design";
+import algorithmic from "./data/algorithmic.json";
+import behavioral from "./data/behavioral.json";
+import liveCoding from "./data/live-coding.json";
+import screen from "./data/screen.json";
+import systemDesign from "./data/system-design.json";
 
+/** Content is plain JSON so it stays data, not code. `content.test.ts` checks its shape. */
 export const ALL_TOPICS: readonly TopicDef[] = [
-  ...screenTopics,
-  ...behavioralTopics,
-  ...systemDesignTopics,
-  ...algorithmicTopics,
-  ...liveCodingTopics,
-];
+  ...screen,
+  ...behavioral,
+  ...systemDesign,
+  ...algorithmic,
+  ...liveCoding,
+] as TopicDef[];
 
 export function topicsForType(type: InterviewType): TopicDef[] {
   return ALL_TOPICS.filter((t) => t.type === type);

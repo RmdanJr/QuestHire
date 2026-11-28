@@ -24,7 +24,7 @@ describe("createCampaign", () => {
   it("creates a plan with every topic for every interview type", () => {
     for (const type of INTERVIEW_TYPES) {
       const c = createCampaign({ ...base, type, interviewDate: "2026-12-04" });
-      expect(c.topics.length).toBe(topicsForType(type).length);
+      expect(c.topics).toHaveLength(topicsForType(type).length);
       expect(orderedTopics(c)).toHaveLength(c.topics.length);
       expect(c.company).toBe("Acme");
       expect(daysLeft(c, base.today)).toBe(6);

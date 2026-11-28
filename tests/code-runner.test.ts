@@ -1,35 +1,30 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildJsHarness, JUDGE0_JS_LANGUAGE_ID, parseJudge0Output, runOnJudge0 } from "./judge0";
-import { deepEqual, runTests } from "./run-tests";
+import { buildJsHarness, JUDGE0_JS_LANGUAGE_ID, parseJudge0Output, runOnJudge0 } from "@/lib/code-runner/judge0";
+import { runHarness } from "./run-harness";
 
 const tests = [{ args: [2, 3], expected: 5 }, { args: [1, 1], expected: 3, hidden: true }];
 
-describe("runTests", () => {
+describe("worker harness", () => {
   it("passes, fails, and hides details of hidden tests", () => {
-    const r = runTests("function add(a,b){return a+b}", "add", tests);
+    const r = runHarness("function add(a,b){return a+b}", "add", tests);
     expect(r.passed).toBe(1);
     expect(r.outcomes[0].message).toBe("Passed");
     expect(r.outcomes[1]).toMatchObject({ passed: false, hidden: true, message: "Failed a hidden test" });
-    const visible = runTests("function add(){return 0}", "add", [{ args: [1], expected: 2 }]);
+    const visible = runHarness("function add(){return 0}", "add", [{ args: [1], expected: 2 }]);
     expect(visible.outcomes[0].message).toBe("Expected 2, got 0");
   });
 
   it("reports compile errors, missing functions, thrown errors and oversized source", () => {
-    expect(runTests("function (", "add", tests).compileError).toBeTruthy();
-    expect(runTests("const x = 1", "add", tests).compileError).toMatch(/Define a function named add/);
-    const thrown = runTests("function add(){throw new Error('boom')}", "add", tests);
+    expect(runHarness("function (", "add", tests).compileError).toBeTruthy();
+    expect(runHarness("const x = 1", "add", tests).compileError).toMatch(/Define a function named add/);
+    const thrown = runHarness("function add(){throw new Error('boom')}", "add", tests);
     expect(thrown.outcomes[0].message).toBe("boom");
-    expect(runTests("x".repeat(20_001), "add", tests).compileError).toMatch(/too long/);
+    expect(runHarness("x".repeat(20_001), "add", tests).compileError).toMatch(/too long/);
   });
 
   it("does not let a test mutate the shared arguments", () => {
     const shared = [{ args: [[3, 1, 2]], expected: [1, 2, 3] }, { args: [[3, 1, 2]], expected: [1, 2, 3] }];
-    expect(runTests("function s(a){return a.sort()}", "s", shared).passed).toBe(2);
-  });
-
-  it("compares deeply", () => {
-    expect(deepEqual({ a: [1] }, { a: [1] })).toBe(true);
-    expect(deepEqual([1], [2])).toBe(false);
+    expect(runHarness("function s(a){return a.sort()}", "s", shared).passed).toBe(2);
   });
 });
 

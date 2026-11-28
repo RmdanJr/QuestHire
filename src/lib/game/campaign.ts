@@ -1,16 +1,16 @@
 import { getTopic, topicsForType } from "@/lib/content";
-import type { Question } from "./types";
 import { daysBetween } from "./dates";
 import { isCleared, updateMastery } from "./mastery";
 import { planOrder, schedule } from "./scheduler";
 import { type ScoutResult } from "./staircase";
-import {
-  type BossReport,
-  type Campaign,
-  type InterviewType,
-  type Level,
-  type RoomStage,
-  type TopicProgress,
+import type {
+  BossReport,
+  Campaign,
+  InterviewType,
+  Level,
+  Question,
+  RoomStage,
+  TopicProgress,
 } from "./types";
 import { updateStreak } from "./xp";
 import { topicWeight } from "./weights";

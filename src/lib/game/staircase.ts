@@ -58,7 +58,7 @@ export function scoutResult(state: ScoutState): ScoutResult {
   const right = state.answers.filter((a) => a.correct).length;
   const gaps = [
     ...new Set(state.answers.filter((a) => !a.correct).map((a) => a.level)),
-  ].sort() as Level[];
+  ].sort((a, b) => a - b) as Level[];
   const ratio = total === 0 ? 0 : right / total;
   const mastery = Math.round(Math.min(100, 40 * ratio + 10 * (state.level - 1)));
   const missed = state.answers.filter((a) => !a.correct).map((a) => a.questionId);

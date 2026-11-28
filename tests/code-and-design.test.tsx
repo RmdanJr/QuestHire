@@ -2,15 +2,16 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RoomClient } from "@/app/campaign/room/RoomClient";
-import { runTests } from "@/lib/code-runner/run-tests";
 import { orderedTopics } from "@/lib/game/campaign";
 import { answerQuestion, clickButton, makeCampaign, renderGame, saved, seed } from "./helpers";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
-// Web Workers do not exist in jsdom, so run the same harness in-process.
-vi.mock("@/lib/code-runner/worker", () => ({
-  runInWorker: async (source: string, fn: string, tests: Parameters<typeof runTests>[2]) => runTests(source, fn, tests),
-}));
+// Web Workers do not exist in jsdom, so run the real worker source in-process.
+vi.mock("@/lib/code-runner/worker", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/code-runner/worker")>();
+  const { runHarness: run } = await import("./run-harness");
+  return { ...actual, runInWorker: async (source: string, fn: string, tests: Parameters<typeof run>[2]) => run(source, fn, tests) };
+});
 
 const SOLUTIONS = [
   "function twoSum(n,t){const m=new Map();for(let i=0;i<n.length;i++){if(m.has(t-n[i]))return [m.get(t-n[i]),i];m.set(n[i],i);}}",
@@ -46,7 +47,7 @@ describe("code duel room", () => {
     // starter fails
     await user.click(screen.getByRole("button", { name: "Run tests" }));
     expect(await screen.findByText(/0 of 4 tests passed/)).toBeInTheDocument();
-    expect(screen.getAllByText(/Hidden test/).length).toBe(2);
+    expect(screen.getAllByText(/Hidden test/)).toHaveLength(2);
     await user.click(screen.getByRole("button", { name: /ask the archivist for a hint/i }));
     expect(screen.getByText(/Keep a map/)).toBeInTheDocument();
 

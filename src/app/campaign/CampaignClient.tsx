@@ -7,21 +7,33 @@ import { CampaignGuard } from "@/components/game/Guard";
 import { useGame } from "@/components/game/GameProvider";
 import { GrimoirePanel, Hourglass, MoonMeter, RuneButton, ScrollModal } from "@/components/ui";
 import { getTopic } from "@/lib/content";
-import { bossUnlocked, daysLeft, orderedTopics, roomStatus } from "@/lib/game/campaign";
+import { bossUnlocked, daysLeft, orderedTopics, roomStatus, type RoomStatus } from "@/lib/game/campaign";
 import { daysBetween } from "@/lib/game/dates";
 import { readiness } from "@/lib/game/readiness";
 import { INTERVIEW_TYPE_LABELS, type Campaign } from "@/lib/game/types";
 import { levelFromXp, xpForLevel } from "@/lib/game/xp";
 
 export function CampaignClient() {
-  return <CampaignGuard>{(campaign, today) => <Map campaign={campaign} today={today} />}</CampaignGuard>;
+  return <CampaignGuard>{(campaign, today) => <DungeonMap campaign={campaign} today={today} />}</CampaignGuard>;
+}
+
+function statusText(status: RoomStatus): string {
+  if (status === "cleared") return "Cleared";
+  if (status === "open") return "Open";
+  return "Locked: clear the earlier room first";
+}
+
+function statusColor(status: RoomStatus): string {
+  if (status === "cleared") return "text-ghost";
+  if (status === "open") return "text-candle";
+  return "text-parchment-dim";
 }
 
 function planDay(campaign: Campaign, topicId: string): number {
   return campaign.plan.find((d) => d.topicIds.includes(topicId))?.day ?? 1;
 }
 
-function Map({ campaign, today }: Readonly<{ campaign: Campaign; today: string }>) {
+function DungeonMap({ campaign, today }: Readonly<{ campaign: Campaign; today: string }>) {
   const { reset } = useGame();
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
@@ -32,6 +44,12 @@ function Map({ campaign, today }: Readonly<{ campaign: Campaign; today: string }
   const nextXp = xpForLevel(level + 1);
   const rooms = orderedTopics(campaign);
   const unlocked = bossUnlocked(campaign);
+  const missedCount = campaign.missed.length;
+  const missedWord = missedCount === 1 ? "question waits" : "questions wait";
+  const missedText =
+    missedCount === 0
+      ? "No missed questions yet. Anything you get wrong will wait here for a second try."
+      : `${missedCount} missed ${missedWord} for a second try.`;
 
   return (
     <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
@@ -67,16 +85,14 @@ function Map({ campaign, today }: Readonly<{ campaign: Campaign; today: string }
             const def = getTopic(room.id);
             const status = roomStatus(campaign, room.id);
             return (
-              <li key={room.id} className={`relative rounded-lg border-2 p-5 ${status === "locked" ? "border-crypt-border/50 bg-crypt opacity-80" : "border-crypt-border bg-crypt"}`}>
+              <li key={room.id} className={`relative rounded-lg border-2 bg-crypt p-5 ${status === "locked" ? "border-crypt-border/50 opacity-80" : "border-crypt-border"}`}>
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <p className="text-sm text-parchment-dim">Day {planDay(campaign, room.id)}</p>
                     <h3 className="text-xl font-semibold text-parchment">{def?.name ?? room.id}</h3>
                     <p className="text-sm text-parchment-dim">{def?.blurb}</p>
                     <p className="mt-2 text-sm">
-                      <span className={status === "cleared" ? "text-ghost" : status === "open" ? "text-candle" : "text-parchment-dim"}>
-                        {status === "cleared" ? "Cleared" : status === "open" ? "Open" : "Locked: clear the earlier room first"}
-                      </span>
+                      <span className={statusColor(status)}>{statusText(status)}</span>
                       <span className="text-parchment-dim"> · mastery {room.mastery}%</span>
                     </p>
                   </div>
@@ -107,9 +123,7 @@ function Map({ campaign, today }: Readonly<{ campaign: Campaign; today: string }
       <section aria-labelledby="review-heading" className="mt-10">
         <h2 id="review-heading" className="text-2xl font-bold text-parchment">Review chamber</h2>
         <p className="mt-1 text-parchment-dim">
-          {campaign.missed.length === 0
-            ? "No missed questions yet. Anything you get wrong will wait here for a second try."
-            : `${campaign.missed.length} missed ${campaign.missed.length === 1 ? "question waits" : "questions wait"} for a second try.`}
+          {missedText}
         </p>
         {campaign.missed.length > 0 ? <Link href="/campaign/review" className="mt-3 inline-block text-candle underline">Enter the review chamber</Link> : null}
       </section>

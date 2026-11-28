@@ -101,9 +101,9 @@ function Boss({ campaign, today }: Readonly<{ campaign: Campaign; today: string 
         <GrimoirePanel title={report.won ? "Victory: readiness report" : "Defeat: readiness report"} className="mt-6">
           <div className="flex items-center gap-6">
             <MoonMeter value={report.total === 0 ? 0 : (report.correct / report.total) * 100} label="Boss fight score" size={72} />
-            <p className="text-parchment" role="status">
+            <output className="block text-parchment">
               {report.won ? "The guardian falls." : "The guardian stands."} You answered {report.correct} of {report.total} correctly.
-            </p>
+            </output>
           </div>
           <h3 className="mt-6 text-lg font-semibold text-candle">What to improve before the real interview</h3>
           <ul className="mt-2 grid gap-3">

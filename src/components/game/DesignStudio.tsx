@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { GrimoirePanel, RuneButton } from "@/components/ui";
-import { DESIGN_ATTRIBUTION, DESIGN_PROBLEMS } from "@/lib/content/design";
+import { DESIGN_ATTRIBUTION, DESIGN_PROBLEMS, type DesignProblem, type DesignStage } from "@/lib/content/design";
 import { gradeStage, type StageGrade } from "@/lib/game/design-grade";
 import type { Critique } from "@/lib/llm/schemas";
 
@@ -11,32 +11,98 @@ type Props = {
   onFinish: (score: number) => void;
 };
 
+type CritiqueResult = { critique: Critique | null; note: string | null };
+
+async function fetchCritique(problem: DesignProblem, stage: DesignStage, answer: string): Promise<CritiqueResult> {
+  try {
+    const res = await fetch("/api/llm/critique", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ problem: problem.title, scenario: problem.scenario, stage: stage.title, answer }),
+    });
+    if (!res.ok) {
+      return { critique: null, note: "The Archivist's deeper sight is not available right now. The rubric above still applies." };
+    }
+    const data = (await res.json()) as { critique: Critique };
+    return { critique: data.critique, note: null };
+  } catch {
+    return { critique: null, note: "The Archivist could not be reached. The rubric above still applies." };
+  }
+}
+
+function Attribution() {
+  return (
+    <p className="mt-6 text-xs text-parchment-dim">
+      {DESIGN_ATTRIBUTION.text}{" "}
+      <a href={DESIGN_ATTRIBUTION.url} className="text-ghost underline" target="_blank" rel="noreferrer">
+        System Design Primer ({DESIGN_ATTRIBUTION.license})
+      </a>
+    </p>
+  );
+}
+
+function StageFeedback({ grade, isLast, onNext }: Readonly<{ grade: StageGrade; isLast: boolean; onNext: () => void }>) {
+  return (
+    <output className="mt-4 block">
+      <span className={`block ${grade.passed ? "text-ghost" : "text-blood"}`}>
+        {grade.passed ? "Stage cleared." : "Not enough yet."} You covered {grade.hit.length} of {grade.hit.length + grade.missed.length} key points.
+      </span>
+      {grade.hit.length > 0 ? <span className="mt-1 block text-sm text-parchment-dim">Covered: {grade.hit.join(", ")}</span> : null}
+      {grade.missed.length > 0 ? <span className="mt-1 block text-sm text-parchment-dim">Missing: {grade.missed.join(", ")}</span> : null}
+      {grade.passed ? (
+        <RuneButton className="mt-3" onClick={onNext}>{isLast ? "Finish the design" : "Next stage"}</RuneButton>
+      ) : null}
+    </output>
+  );
+}
+
+function CritiqueView({ critique }: Readonly<{ critique: Critique }>) {
+  return (
+    <output className="mt-4 block rounded-md border border-crypt-border p-3">
+      <span className="block text-candle">Archivist score: {critique.score} of 10</span>
+      {critique.strengths.length > 0 ? <span className="mt-1 block text-sm text-parchment">Strengths: {critique.strengths.join(" ")}</span> : null}
+      {critique.gaps.length > 0 ? <span className="mt-1 block text-sm text-parchment">Gaps: {critique.gaps.join(" ")}</span> : null}
+      <span className="mt-1 block text-sm text-ghost">Follow-up: {critique.followUp}</span>
+    </output>
+  );
+}
+
+function DesignDone({ problem, scores, onFinish }: Readonly<{ problem: DesignProblem; scores: number[]; onFinish: (score: number) => void }>) {
+  const average = scores.reduce((a, b) => a + b, 0) / scores.length;
+  return (
+    <GrimoirePanel title="Design complete">
+      <output className="block text-parchment">
+        You cleared every stage of &ldquo;{problem.title}&rdquo; with an average rubric match of {Math.round(average * 100)}%.
+      </output>
+      <RuneButton className="mt-6" onClick={() => onFinish(average)}>Continue</RuneButton>
+      <Attribution />
+    </GrimoirePanel>
+  );
+}
+
 export function DesignStudio({ onFinish }: Readonly<Props>) {
   const [problemId, setProblemId] = useState(DESIGN_PROBLEMS[0].id);
-  const problem = DESIGN_PROBLEMS.find((p) => p.id === problemId) ?? DESIGN_PROBLEMS[0];
   const [stageIndex, setStageIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [grade, setGrade] = useState<StageGrade | null>(null);
-  const [critique, setCritique] = useState<Critique | null>(null);
-  const [critiqueNote, setCritiqueNote] = useState<string | null>(null);
+  const [critique, setCritique] = useState<CritiqueResult>({ critique: null, note: null });
   const [scores, setScores] = useState<number[]>([]);
+
+  const problem = DESIGN_PROBLEMS.find((p) => p.id === problemId) ?? DESIGN_PROBLEMS[0];
   const stage = problem.stages[stageIndex];
-  const finished = scores.length === problem.stages.length;
+  if (scores.length === problem.stages.length) return <DesignDone problem={problem} scores={scores} onFinish={onFinish} />;
+
+  const clearFeedback = () => {
+    setGrade(null);
+    setCritique({ critique: null, note: null });
+  };
 
   function pickProblem(id: string) {
     setProblemId(id);
     setStageIndex(0);
     setScores([]);
     setAnswer("");
-    setGrade(null);
-    setCritique(null);
-    setCritiqueNote(null);
-  }
-
-  function submit() {
-    setGrade(gradeStage(answer, stage.keyPoints));
-    setCritique(null);
-    setCritiqueNote(null);
+    clearFeedback();
   }
 
   function next() {
@@ -44,43 +110,15 @@ export function DesignStudio({ onFinish }: Readonly<Props>) {
     setScores([...scores, grade.ratio]);
     setStageIndex(stageIndex + 1);
     setAnswer("");
-    setGrade(null);
-    setCritique(null);
-    setCritiqueNote(null);
+    clearFeedback();
   }
 
   async function askArchivist() {
-    setCritiqueNote("The Archivist is reading...");
-    try {
-      const res = await fetch("/api/llm/critique", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ problem: problem.title, scenario: problem.scenario, stage: stage.title, answer }),
-      });
-      if (!res.ok) {
-        setCritiqueNote("The Archivist's deeper sight is not available right now. The rubric above still applies.");
-        return;
-      }
-      const data = (await res.json()) as { critique: Critique };
-      setCritique(data.critique);
-      setCritiqueNote(null);
-    } catch {
-      setCritiqueNote("The Archivist could not be reached. The rubric above still applies.");
-    }
+    setCritique({ critique: null, note: "The Archivist is reading..." });
+    setCritique(await fetchCritique(problem, stage, answer));
   }
 
-  if (finished) {
-    const average = scores.reduce((a, b) => a + b, 0) / scores.length;
-    return (
-      <GrimoirePanel title="Design complete">
-        <p className="text-parchment" role="status">
-          You cleared every stage of &ldquo;{problem.title}&rdquo; with an average rubric match of {Math.round(average * 100)}%.
-        </p>
-        <RuneButton className="mt-6" onClick={() => onFinish(average)}>Continue</RuneButton>
-        <Attribution />
-      </GrimoirePanel>
-    );
-  }
+  const tooShort = answer.trim().length < 20;
 
   return (
     <GrimoirePanel title={`Design Studio: ${problem.title}`}>
@@ -106,44 +144,13 @@ export function DesignStudio({ onFinish }: Readonly<Props>) {
         placeholder="Write like you would speak to the interviewer. Name components, numbers and trade-offs."
       />
       <div className="mt-3 flex flex-wrap gap-3">
-        <RuneButton onClick={submit} disabled={answer.trim().length < 20}>Submit stage</RuneButton>
-        <RuneButton variant="ghost" onClick={askArchivist} disabled={answer.trim().length < 20}>Ask the Archivist (AI)</RuneButton>
+        <RuneButton onClick={() => { setGrade(gradeStage(answer, stage.keyPoints)); setCritique({ critique: null, note: null }); }} disabled={tooShort}>Submit stage</RuneButton>
+        <RuneButton variant="ghost" onClick={askArchivist} disabled={tooShort}>Ask the Archivist (AI)</RuneButton>
       </div>
-      {grade ? (
-        <div className="mt-4" role="status">
-          <p className={grade.passed ? "text-ghost" : "text-blood"}>
-            {grade.passed ? "Stage cleared." : "Not enough yet."} You covered {grade.hit.length} of {grade.hit.length + grade.missed.length} key points.
-          </p>
-          {grade.hit.length > 0 ? <p className="mt-1 text-sm text-parchment-dim">Covered: {grade.hit.join(", ")}</p> : null}
-          {grade.missed.length > 0 ? <p className="mt-1 text-sm text-parchment-dim">Missing: {grade.missed.join(", ")}</p> : null}
-          {grade.passed ? (
-            <RuneButton className="mt-3" onClick={next}>
-              {stageIndex === problem.stages.length - 1 ? "Finish the design" : "Next stage"}
-            </RuneButton>
-          ) : null}
-        </div>
-      ) : null}
-      {critiqueNote ? <p className="mt-3 text-sm text-parchment-dim" role="status">{critiqueNote}</p> : null}
-      {critique ? (
-        <div className="mt-4 rounded-md border border-crypt-border p-3" role="status">
-          <p className="text-candle">Archivist score: {critique.score} of 10</p>
-          {critique.strengths.length > 0 ? <p className="mt-1 text-sm text-parchment">Strengths: {critique.strengths.join(" ")}</p> : null}
-          {critique.gaps.length > 0 ? <p className="mt-1 text-sm text-parchment">Gaps: {critique.gaps.join(" ")}</p> : null}
-          <p className="mt-1 text-sm text-ghost">Follow-up: {critique.followUp}</p>
-        </div>
-      ) : null}
+      {grade ? <StageFeedback grade={grade} isLast={stageIndex === problem.stages.length - 1} onNext={next} /> : null}
+      {critique.note ? <output className="mt-3 block text-sm text-parchment-dim">{critique.note}</output> : null}
+      {critique.critique ? <CritiqueView critique={critique.critique} /> : null}
       <Attribution />
     </GrimoirePanel>
-  );
-}
-
-function Attribution() {
-  return (
-    <p className="mt-6 text-xs text-parchment-dim">
-      {DESIGN_ATTRIBUTION.text}{" "}
-      <a href={DESIGN_ATTRIBUTION.url} className="text-ghost underline" target="_blank" rel="noreferrer">
-        System Design Primer ({DESIGN_ATTRIBUTION.license})
-      </a>
-    </p>
   );
 }

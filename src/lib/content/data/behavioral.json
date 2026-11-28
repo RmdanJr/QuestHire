@@ -1,0 +1,337 @@
+[
+  {
+    "id": "beh-star",
+    "type": "behavioral",
+    "kind": "quiz",
+    "name": "The STAR Method",
+    "blurb": "Structure stories: Situation, Task, Action, Result.",
+    "keywords": [
+      "leadership",
+      "ownership",
+      "impact",
+      "deliver",
+      "initiative"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Four beats",
+        "body": "Situation and Task in two sentences, Action in most of the answer, Result at the end with a number."
+      },
+      {
+        "level": 2,
+        "title": "I, not we",
+        "body": "Interviewers score what you did. Say 'I' for your actions and 'we' for the team outcome."
+      },
+      {
+        "level": 3,
+        "title": "Close the loop",
+        "body": "End with the result and one lesson. Practice one story you can bend to many questions."
+      }
+    ],
+    "questions": [
+      {
+        "id": "bs-1",
+        "level": 1,
+        "prompt": "What does STAR stand for?",
+        "options": [
+          "Skill, Team, Action, Review",
+          "Situation, Task, Action, Result",
+          "Story, Time, Answer, Rating",
+          "Setup, Tools, Approach, Review"
+        ],
+        "answer": 1,
+        "explanation": "It is the standard behavioral answer frame."
+      },
+      {
+        "id": "bs-2",
+        "level": 1,
+        "prompt": "Which part should take the most time?",
+        "options": [
+          "Situation",
+          "Task",
+          "Action",
+          "Small talk"
+        ],
+        "answer": 2,
+        "explanation": "Your actions are what is being evaluated."
+      },
+      {
+        "id": "bs-3",
+        "level": 2,
+        "prompt": "Which sentence is best for the Result?",
+        "options": [
+          "It went fine",
+          "Everyone was happy",
+          "I think it worked",
+          "Latency dropped 40% and support tickets fell by half"
+        ],
+        "answer": 3,
+        "explanation": "Specific, measurable outcomes."
+      },
+      {
+        "id": "bs-4",
+        "level": 2,
+        "prompt": "Describing a team win, you should:",
+        "options": [
+          "Say what you personally did",
+          "Only say we",
+          "Claim all credit",
+          "Stay vague"
+        ],
+        "answer": 0,
+        "explanation": "Be clear about your own contribution."
+      },
+      {
+        "id": "bs-5",
+        "level": 3,
+        "prompt": "One prepared story must answer many questions. What helps most?",
+        "options": [
+          "Memorise it word for word",
+          "Pick a rich story and emphasise a different angle each time",
+          "Prepare one story per exact question",
+          "Avoid reuse"
+        ],
+        "answer": 1,
+        "explanation": "A few rich stories flex across questions."
+      },
+      {
+        "id": "bs-6",
+        "level": 3,
+        "prompt": "Your result was mixed. Best approach?",
+        "options": [
+          "Hide the bad part",
+          "Exaggerate",
+          "Report it honestly and explain what you learned",
+          "Change the story"
+        ],
+        "answer": 2,
+        "explanation": "Honesty plus learning shows maturity."
+      }
+    ]
+  },
+  {
+    "id": "beh-teamwork",
+    "type": "behavioral",
+    "kind": "quiz",
+    "name": "Teamwork and Conflict",
+    "blurb": "Show how you work with difficult situations and people.",
+    "keywords": [
+      "team",
+      "collaborat",
+      "conflict",
+      "mentor",
+      "stakeholder",
+      "cross-functional"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Stay on the issue",
+        "body": "Describe the disagreement as a problem to solve, not a person to blame."
+      },
+      {
+        "level": 2,
+        "title": "Seek the other view",
+        "body": "Show that you listened first and understood their constraint."
+      },
+      {
+        "level": 3,
+        "title": "Land the outcome",
+        "body": "Finish with what was decided, how you disagreed and committed, and what you changed after."
+      }
+    ],
+    "questions": [
+      {
+        "id": "bt-1",
+        "level": 1,
+        "prompt": "A teammate disagrees with your approach. First step?",
+        "options": [
+          "Escalate to the manager",
+          "Ignore them",
+          "Listen to understand their reasoning",
+          "Insist harder"
+        ],
+        "answer": 2,
+        "explanation": "Understanding comes before persuasion."
+      },
+      {
+        "id": "bt-2",
+        "level": 1,
+        "prompt": "How should you talk about a former colleague in a conflict story?",
+        "options": [
+          "Blame them",
+          "Mock them",
+          "Name and shame",
+          "Neutrally, focusing on the issue"
+        ],
+        "answer": 3,
+        "explanation": "Interviewers hear how you will talk about them later."
+      },
+      {
+        "id": "bt-3",
+        "level": 2,
+        "prompt": "Two stakeholders want opposite things. Best action?",
+        "options": [
+          "Clarify goals and propose options with trade-offs",
+          "Pick the louder one",
+          "Do nothing",
+          "Choose randomly"
+        ],
+        "answer": 0,
+        "explanation": "Facilitate a decision with data."
+      },
+      {
+        "id": "bt-4",
+        "level": 2,
+        "prompt": "'Disagree and commit' means:",
+        "options": [
+          "Never disagree",
+          "Voice your view, then support the decision",
+          "Quietly sabotage",
+          "Keep arguing"
+        ],
+        "answer": 1,
+        "explanation": "Healthy debate, then aligned execution."
+      },
+      {
+        "id": "bt-5",
+        "level": 3,
+        "prompt": "You were wrong in a conflict. What do you say?",
+        "options": [
+          "It was nobody's fault",
+          "I was right really",
+          "I was wrong, here is what I changed afterwards",
+          "I avoid conflict"
+        ],
+        "answer": 2,
+        "explanation": "Ownership is a strong signal."
+      },
+      {
+        "id": "bt-6",
+        "level": 3,
+        "prompt": "A teammate is underperforming. Strong answer shows:",
+        "options": [
+          "Public criticism",
+          "Doing their work silently",
+          "Reporting at once",
+          "Early, private, supportive feedback and clear expectations"
+        ],
+        "answer": 3,
+        "explanation": "Support first, escalate only if needed."
+      }
+    ]
+  },
+  {
+    "id": "beh-growth",
+    "type": "behavioral",
+    "kind": "quiz",
+    "name": "Failure and Growth",
+    "blurb": "Talk about mistakes, feedback and learning.",
+    "keywords": [
+      "learn",
+      "growth",
+      "feedback",
+      "adapt",
+      "ambiguity",
+      "failure"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Pick a real failure",
+        "body": "Choose something with real stakes but not a character flaw. Own it in the first sentence."
+      },
+      {
+        "level": 2,
+        "title": "Show the fix",
+        "body": "What did you change in your process so it will not repeat?"
+      },
+      {
+        "level": 3,
+        "title": "Feedback in action",
+        "body": "Give an example where you received critical feedback and acted on it, with a visible result."
+      }
+    ],
+    "questions": [
+      {
+        "id": "bg-1",
+        "level": 1,
+        "prompt": "Asked about a failure, you should:",
+        "options": [
+          "Say you never fail",
+          "Own it and explain the lesson",
+          "Blame the team",
+          "Pick a trivial one"
+        ],
+        "answer": 1,
+        "explanation": "Credible self-awareness matters."
+      },
+      {
+        "id": "bg-2",
+        "level": 1,
+        "prompt": "Which is a poor 'weakness' answer?",
+        "options": [
+          "A real skill gap and how I am improving it",
+          "A specific habit I am fixing",
+          "I work too hard and care too much",
+          "A skill I am learning"
+        ],
+        "answer": 2,
+        "explanation": "Fake weaknesses sound evasive."
+      },
+      {
+        "id": "bg-3",
+        "level": 2,
+        "prompt": "How do you show you learned from a mistake?",
+        "options": [
+          "Say you felt bad",
+          "Say it will not happen",
+          "Change topic",
+          "Describe a process change you made after it"
+        ],
+        "answer": 3,
+        "explanation": "Behavior change is the evidence."
+      },
+      {
+        "id": "bg-4",
+        "level": 2,
+        "prompt": "Receiving critical feedback, a good story shows:",
+        "options": [
+          "You listened, acted and the result improved",
+          "You argued",
+          "You ignored it",
+          "You cried"
+        ],
+        "answer": 0,
+        "explanation": "Feedback responses are scored on action."
+      },
+      {
+        "id": "bg-5",
+        "level": 3,
+        "prompt": "Asked about working in ambiguity, best structure?",
+        "options": [
+          "I ask my manager everything",
+          "How you clarified goals, made assumptions explicit and iterated",
+          "I wait for specs",
+          "I avoid it"
+        ],
+        "answer": 1,
+        "explanation": "Show how you create clarity."
+      },
+      {
+        "id": "bg-6",
+        "level": 3,
+        "prompt": "You failed because of a decision you made with limited data. Strong answer:",
+        "options": [
+          "It was impossible to know",
+          "My manager decided",
+          "Explain the decision logic, the miss and the safeguard you added",
+          "I would not change anything"
+        ],
+        "answer": 2,
+        "explanation": "Decision quality under uncertainty, with a learned safeguard."
+      }
+    ]
+  }
+]

@@ -12,7 +12,7 @@ export function CampaignGuard({ children }: Readonly<{ children: (campaign: Camp
   if (!ready) {
     return (
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
-        <p role="status" className="text-parchment-dim">Lighting the candles...</p>
+        <output className="block text-parchment-dim">Lighting the candles...</output>
       </main>
     );
   }

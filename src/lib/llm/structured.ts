@@ -13,12 +13,11 @@ export class LLMValidationError extends Error {
 
 /** Pull a JSON object out of text that may be wrapped in a code fence or prose. */
 export function extractJson(text: string): unknown {
-  const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(text);
-  const candidate = fenced ? fenced[1] : text;
-  const start = candidate.indexOf("{");
-  const end = candidate.lastIndexOf("}");
+  // The first "{" to the last "}" covers plain, fenced and prose-wrapped replies without backtracking.
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
   if (start === -1 || end <= start) throw new Error("No JSON object found");
-  return JSON.parse(candidate.slice(start, end + 1));
+  return JSON.parse(text.slice(start, end + 1));
 }
 
 export type StructuredResult<T> = {

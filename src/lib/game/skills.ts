@@ -26,7 +26,7 @@ function escapeRegExp(value: string): string {
 export function extractSkills(text: string): string[] {
   const lower = text.toLowerCase();
   const found = SKILL_WORDS.filter((word) => {
-    const pattern = new RegExp(String.raw`(?<![a-z0-9+#])${escapeRegExp(word)}(?![a-z0-9+#])`);
+    const pattern = new RegExp(`(?<![a-z0-9+#])${escapeRegExp(word)}(?![a-z0-9+#])`);
     return pattern.test(lower);
   });
   return found.map((w) => SKILL_LABELS[w]);
