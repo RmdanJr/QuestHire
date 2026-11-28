@@ -21,8 +21,14 @@ export default function Home() {
 
       <div className="relative mt-10 flex flex-wrap items-center justify-center gap-4">
         <Link
-          href="/gallery"
+          href="/summon"
           className="inline-flex items-center justify-center rounded-md bg-candle px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-void transition-colors hover:bg-ember"
+        >
+          Begin the quest
+        </Link>
+        <Link
+          href="/gallery"
+          className="inline-flex items-center justify-center rounded-md border border-crypt-border px-6 py-3 font-display text-sm font-semibold uppercase tracking-wider text-parchment transition-colors hover:bg-crypt-raised"
         >
           Enter the library
         </Link>
