@@ -1,0 +1,11 @@
+{
+  "sounds": [
+    { "id": "correct", "file": "/sound/correct.mp3", "use": "Right answer", "source": "Interface Sounds (confirmation_002)", "author": "Kenney", "license": "CC0-1.0", "url": "https://opengameart.org/content/interface-sounds" },
+    { "id": "wrong", "file": "/sound/wrong.mp3", "use": "Wrong answer, a candle snuffs", "source": "Interface Sounds (error_004)", "author": "Kenney", "license": "CC0-1.0", "url": "https://opengameart.org/content/interface-sounds" },
+    { "id": "page", "file": "/sound/page.mp3", "use": "Turning a lore scroll", "source": "RPG Audio (bookFlip2)", "author": "Kenney", "license": "CC0-1.0", "url": "https://opengameart.org/content/50-rpg-sound-effects" },
+    { "id": "door", "file": "/sound/door.mp3", "use": "Opening the boss door", "source": "RPG Audio (doorOpen_1)", "author": "Kenney", "license": "CC0-1.0", "url": "https://opengameart.org/content/50-rpg-sound-effects" },
+    { "id": "relic", "file": "/sound/relic.mp3", "use": "Room cleared, relic earned, victory", "source": "RPG Audio (handleCoins)", "author": "Kenney", "license": "CC0-1.0", "url": "https://opengameart.org/content/50-rpg-sound-effects" },
+    { "id": "defeat", "file": "/sound/defeat.mp3", "use": "Losing a fight", "source": "RPG Audio (creak1)", "author": "Kenney", "license": "CC0-1.0", "url": "https://opengameart.org/content/50-rpg-sound-effects" },
+    { "id": "ambient", "file": "/sound/ambient.mp3", "use": "Background loop", "source": "Dungeon Ambience (dungeon002)", "author": "yd", "license": "CC0-1.0", "url": "https://opengameart.org/content/dungeon-ambience" }
+  ]
+}

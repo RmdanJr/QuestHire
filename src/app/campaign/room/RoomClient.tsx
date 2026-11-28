@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { Art } from "@/components/art/Art";
+import { SceneBackground } from "@/components/art/SceneBackground";
 import { CodeDuel } from "@/components/game/CodeDuel";
 import { DesignStudio } from "@/components/game/DesignStudio";
 import { useGame } from "@/components/game/GameProvider";
@@ -15,8 +17,11 @@ import { problemsForTopic } from "@/lib/content/problems";
 import {
   battleQuestions, checkQuestions, completeScout, finishBattle, finishCheck, finishLore, finishProject, orderedTopics,
 } from "@/lib/game/campaign";
+import { guardianArt } from "@/lib/art";
 import { GUARDIANS } from "@/lib/game/report";
 import type { Campaign, TopicDef, TopicProgress } from "@/lib/game/types";
+
+const SCENES: Record<TopicDef["kind"], string> = { quiz: "bg-battle", code: "bg-code-duel", design: "bg-design-studio" };
 
 export function RoomClient() {
   return <CampaignGuard>{(campaign, today) => <Room campaign={campaign} today={today} />}</CampaignGuard>;
@@ -32,9 +37,9 @@ function Shell({ title, children }: Readonly<{ title: string; children: ReactNod
   );
 }
 
-type RoomProps = { def: TopicDef; progress: TopicProgress; today: string; taunt: string };
+type RoomProps = { def: TopicDef; progress: TopicProgress; today: string; taunt: string; portrait: string };
 
-function QuizRoom({ def, progress, today, taunt }: Readonly<RoomProps>) {
+function QuizRoom({ def, progress, today, taunt, portrait }: Readonly<RoomProps>) {
   const { update } = useGame();
   const [battleTry, setBattleTry] = useState(0);
 
@@ -52,6 +57,7 @@ function QuizRoom({ def, progress, today, taunt }: Readonly<RoomProps>) {
         questions={battleQuestions(def.questions, progress.gaps)}
         maxHp={3}
         taunt={taunt}
+        portrait={portrait}
         finishLabel="Face the mastery check"
         onFinish={(state) => {
           update((c) => finishBattle(c, def.id, state, today));
@@ -66,13 +72,14 @@ function QuizRoom({ def, progress, today, taunt }: Readonly<RoomProps>) {
       title={`Mastery check: ${def.name}`}
       questions={checkQuestions(def.questions)}
       maxHp={2}
+      portrait={portrait}
       finishLabel="Claim the room"
       onFinish={(state) => update((c) => finishCheck(c, def.id, state, today))}
     />
   );
 }
 
-function CodeRoom({ def, today, taunt }: Readonly<Omit<RoomProps, "progress">>) {
+function CodeRoom({ def, today, taunt, portrait }: Readonly<Omit<RoomProps, "progress">>) {
   const { update } = useGame();
   const [defended, setDefended] = useState(false);
   const [defendTry, setDefendTry] = useState(0);
@@ -86,6 +93,7 @@ function CodeRoom({ def, today, taunt }: Readonly<Omit<RoomProps, "progress">>) 
       questions={def.questions}
       maxHp={2}
       taunt={taunt}
+      portrait={portrait}
       finishLabel="Claim the room"
       onFinish={(state) => {
         if (state.status === "won") update((c) => finishProject(c, def.id, 1, true, today));
@@ -136,7 +144,9 @@ function Room({ campaign, today }: Readonly<{ campaign: Campaign; today: string 
   if (progress.stage === "cleared") {
     return (
       <Shell title={def.name}>
+        <SceneBackground id="bg-battle" />
         <GrimoirePanel title="Room cleared">
+          <Art id="relic" className="mx-auto mb-4 w-32" eager />
           <output className="block text-ghost">The guardian dissolves into dust. You earned a relic and mastery of {progress.mastery}%.</output>
           <Link href="/campaign" className="mt-4 inline-block text-candle underline">Back to the map</Link>
         </GrimoirePanel>
@@ -145,13 +155,15 @@ function Room({ campaign, today }: Readonly<{ campaign: Campaign; today: string 
   }
 
   const taunt = GUARDIANS[campaign.type].taunt;
+  const portrait = guardianArt(campaign.type);
   let body: ReactNode;
-  if (def.kind === "quiz") body = <QuizRoom def={def} progress={progress} today={today} taunt={taunt} />;
-  else if (def.kind === "code") body = <CodeRoom def={def} today={today} taunt={taunt} />;
+  if (def.kind === "quiz") body = <QuizRoom def={def} progress={progress} today={today} taunt={taunt} portrait={portrait} />;
+  else if (def.kind === "code") body = <CodeRoom def={def} today={today} taunt={taunt} portrait={portrait} />;
   else body = <DesignStudio onFinish={(score) => update((c) => finishProject(c, def.id, score, true, today))} />;
 
   return (
     <Shell title={def.name}>
+      <SceneBackground id={SCENES[def.kind]} />
       <p className="mb-4 text-parchment-dim">{def.blurb}</p>
       {def.kind === "quiz" ? null : <Scrolls def={def} />}
       {body}

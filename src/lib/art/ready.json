@@ -1,0 +1,238 @@
+{
+  "assets": [
+    {
+      "id": "archivist",
+      "file": "/art/archivist.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "1",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "bg-battle",
+      "file": "/art/bg-battle.webp",
+      "width": 1280,
+      "height": 720,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "bg-boss",
+      "file": "/art/bg-boss.webp",
+      "width": 1280,
+      "height": 720,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "3",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "bg-code-duel",
+      "file": "/art/bg-code-duel.webp",
+      "width": 1280,
+      "height": 720,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "3",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "bg-design-studio",
+      "file": "/art/bg-design-studio.webp",
+      "width": 1280,
+      "height": 720,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "1",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "bg-landing",
+      "file": "/art/bg-landing.webp",
+      "width": 1280,
+      "height": 720,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "3",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "bg-map",
+      "file": "/art/bg-map.webp",
+      "width": 1280,
+      "height": 720,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "3",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "bg-review",
+      "file": "/art/bg-review.webp",
+      "width": 1280,
+      "height": 720,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "bg-summon",
+      "file": "/art/bg-summon.webp",
+      "width": 1280,
+      "height": 720,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "boss-door",
+      "file": "/art/boss-door.webp",
+      "width": 768,
+      "height": 1152,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "1",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "costume-backend",
+      "file": "/art/costume-backend.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "costume-data",
+      "file": "/art/costume-data.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "costume-frontend",
+      "file": "/art/costume-frontend.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "costume-generic",
+      "file": "/art/costume-generic.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "3",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "costume-manager",
+      "file": "/art/costume-manager.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "3",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "defeat",
+      "file": "/art/defeat.webp",
+      "width": 1280,
+      "height": 720,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "guardian-algorithmic",
+      "file": "/art/guardian-algorithmic.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "3",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "guardian-behavioral",
+      "file": "/art/guardian-behavioral.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "guardian-live-coding",
+      "file": "/art/guardian-live-coding.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "1",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "guardian-screen",
+      "file": "/art/guardian-screen.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "1",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "guardian-system-design",
+      "file": "/art/guardian-system-design.webp",
+      "width": 768,
+      "height": 1024,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "relic",
+      "file": "/art/relic.webp",
+      "width": 256,
+      "height": 256,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "1",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "room-cleared",
+      "file": "/art/room-cleared.webp",
+      "width": 256,
+      "height": 256,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "room-locked",
+      "file": "/art/room-locked.webp",
+      "width": 256,
+      "height": 256,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "room-open",
+      "file": "/art/room-open.webp",
+      "width": 256,
+      "height": 256,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "1",
+      "generatedOn": "2026-11-28"
+    },
+    {
+      "id": "victory",
+      "file": "/art/victory.webp",
+      "width": 1280,
+      "height": 720,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    }
+  ]
+}

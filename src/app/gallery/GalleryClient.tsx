@@ -9,6 +9,11 @@ import {
   RuneButton,
   ScrollModal,
 } from "@/components/ui";
+import { Art } from "@/components/art/Art";
+import { useSound } from "@/components/sound/SoundProvider";
+import { allArt } from "@/lib/art";
+import soundManifest from "@/lib/sound/manifest.json";
+import type { SoundEffect } from "@/lib/sound";
 
 export function GalleryClient() {
   const [hp, setHp] = useState(5);
@@ -60,6 +65,23 @@ export function GalleryClient() {
         </GrimoirePanel>
       </div>
 
+      <section aria-labelledby="art-heading" className="mt-14">
+        <h2 id="art-heading" className="text-2xl font-bold text-candle">Illustrations</h2>
+        <p className="mt-1 text-parchment-dim">
+          AI-generated with xAI Grok Imagine and curated for QuestHire. Credits in CREDITS.md.
+        </p>
+        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {allArt().map((a) => (
+            <li key={a.id} className="rounded-md border border-crypt-border bg-crypt p-2">
+              <Art id={a.id} alt={a.alt || `${a.id} (decorative)`} sizes="(min-width: 1024px) 240px, 45vw" />
+              <p className="mt-2 font-mono text-xs text-parchment-dim">{a.id}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <SoundBoard />
+
       <ScrollModal
         open={open}
         onClose={() => setOpen(false)}
@@ -72,5 +94,34 @@ export function GalleryClient() {
         </p>
       </ScrollModal>
     </main>
+  );
+}
+
+function SoundBoard() {
+  const { enabled, setEnabled, play } = useSound();
+  const effects = soundManifest.sounds.filter((s) => s.id !== "ambient");
+  return (
+    <section aria-labelledby="sound-heading" className="mt-14">
+      <h2 id="sound-heading" className="text-2xl font-bold text-candle">Sound</h2>
+      <p className="mt-1 text-parchment-dim">
+        Off by default. {enabled ? "The ambient loop is playing." : "Turn sound on to hear the effects and the ambient loop."} All files are CC0.
+      </p>
+      {enabled ? null : (
+        <RuneButton className="mt-4" onClick={() => setEnabled(true)}>Turn sound on</RuneButton>
+      )}
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        {effects.map((s) => (
+          <li key={s.id} className="flex items-center justify-between gap-3 rounded-md border border-crypt-border bg-crypt p-3">
+            <span className="text-parchment">
+              {s.use}
+              <span className="block text-xs text-parchment-dim">{s.source} by {s.author}</span>
+            </span>
+            <RuneButton variant="ghost" disabled={!enabled} onClick={() => play(s.id as SoundEffect)}>
+              Play<span className="sr-only"> {s.use}</span>
+            </RuneButton>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
