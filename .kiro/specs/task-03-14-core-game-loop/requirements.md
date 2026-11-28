@@ -4,7 +4,8 @@ Written alongside delivery, not before it. It records what the reduced core loop
 
 ## Requirement 1: Summon a campaign
 **User story:** As a candidate, I want to enter my resume, interview details and job description, so that I get a plan for my interview.
-1. WHEN the player pastes or uploads a .txt or .md resume, THE SYSTEM SHALL list the skills found as editable badges.
+1. WHEN the player pastes or uploads a PDF, DOCX, TXT or MD resume, THE SYSTEM SHALL extract its text in the browser and list the skills found as editable badges.
+   - IF the file is over 5 MB, is a legacy .doc, does not match its extension, or contains no text, THEN THE SYSTEM SHALL explain why and suggest pasting the text.
 2. WHEN the player pastes an invite email, THE SYSTEM SHALL fill company, date and interview type where it can recognise them.
 3. THE SYSTEM SHALL require company, role and a date between today and one year ahead.
 4. THE SYSTEM SHALL keep all entered data in the browser.
@@ -29,4 +30,4 @@ Written alongside delivery, not before it. It records what the reduced core loop
 4. THE SYSTEM SHALL compose the boss fight from all rooms, weighted by topic weight, and show a report with the weakest topics first.
 
 ## Out of scope for this spec
-Art and sound, accounts, database, PDF parsing, EC2 Judge0, Blind 75 dataset, model spike.
+Art and sound, accounts, database, OCR for scanned PDFs, EC2 Judge0, Blind 75 dataset, model spike.
