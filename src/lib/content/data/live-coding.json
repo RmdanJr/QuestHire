@@ -109,6 +109,123 @@
         ],
         "answer": 2,
         "explanation": "Do not leak internals."
+      },
+      {
+        "id": "la-7",
+        "level": 1,
+        "prompt": "HTTP status for a resource that does not exist?",
+        "options": [
+          "200",
+          "401",
+          "503",
+          "404"
+        ],
+        "answer": 3,
+        "explanation": "404 Not Found."
+      },
+      {
+        "id": "la-8",
+        "level": 1,
+        "prompt": "Which method usually creates a resource?",
+        "options": [
+          "POST",
+          "GET",
+          "DELETE",
+          "HEAD"
+        ],
+        "answer": 0,
+        "explanation": "POST submits new data."
+      },
+      {
+        "id": "la-9",
+        "level": 1,
+        "prompt": "JSON request bodies should be sent with which header?",
+        "options": [
+          "Accept: text/html",
+          "Content-Type: application/json",
+          "Cache-Control: no-store",
+          "Content-Type: image/png"
+        ],
+        "answer": 1,
+        "explanation": "The header tells the server how to parse the body."
+      },
+      {
+        "id": "la-10",
+        "level": 2,
+        "prompt": "401 versus 403 means:",
+        "options": [
+          "Server error versus client error",
+          "Not found versus moved",
+          "Too many requests versus timeout",
+          "Not authenticated versus authenticated but not allowed"
+        ],
+        "answer": 3,
+        "explanation": "401 asks who you are; 403 says you may not."
+      },
+      {
+        "id": "la-11",
+        "level": 2,
+        "prompt": "Paginating a large list is best done with:",
+        "options": [
+          "A limit and a cursor or offset",
+          "Returning everything at once",
+          "Random sampling",
+          "Splitting by alphabet"
+        ],
+        "answer": 0,
+        "explanation": "Pages keep responses fast and bounded."
+      },
+      {
+        "id": "la-12",
+        "level": 2,
+        "prompt": "Where should secrets like API keys live in a service?",
+        "options": [
+          "Hard-coded in source",
+          "In environment variables or a secret store",
+          "In the public README",
+          "In query strings"
+        ],
+        "answer": 1,
+        "explanation": "Never commit secrets."
+      },
+      {
+        "id": "la-13",
+        "level": 3,
+        "prompt": "A client retries a POST after a timeout. How do you avoid duplicates?",
+        "options": [
+          "Ignore retries",
+          "Tell clients never to retry",
+          "Accept an idempotency key and return the first result",
+          "Create a new record each time"
+        ],
+        "answer": 2,
+        "explanation": "Idempotency keys make retries safe."
+      },
+      {
+        "id": "la-14",
+        "level": 3,
+        "prompt": "Rate limiting an endpoint typically returns:",
+        "options": [
+          "500 with a stack trace",
+          "200 with an empty body",
+          "302 to the homepage",
+          "429 with a Retry-After header"
+        ],
+        "answer": 3,
+        "explanation": "429 Too Many Requests tells clients to back off."
+      },
+      {
+        "id": "la-15",
+        "level": 3,
+        "prompt": "You must change a response field used by old clients. Safest approach?",
+        "options": [
+          "Add the new field, keep the old one, deprecate it later",
+          "Rename it immediately",
+          "Remove it without notice",
+          "Change its type silently"
+        ],
+        "answer": 0,
+        "explanation": "Additive changes avoid breaking existing clients."
       }
     ]
   },
@@ -221,6 +338,123 @@
         ],
         "answer": 1,
         "explanation": "Tests should describe intended behaviour."
+      },
+      {
+        "id": "lt-7",
+        "level": 1,
+        "prompt": "An assertion in a test checks:",
+        "options": [
+          "How fast the code compiles",
+          "Which developer wrote the code",
+          "That an actual value matches the expected one",
+          "That the test file exists"
+        ],
+        "answer": 2,
+        "explanation": "Assertions encode the expected behaviour."
+      },
+      {
+        "id": "lt-8",
+        "level": 1,
+        "prompt": "What does a failing test right after you write it (TDD) show?",
+        "options": [
+          "The test is broken",
+          "The code is perfect",
+          "You should delete it",
+          "The test can catch the missing behaviour"
+        ],
+        "answer": 3,
+        "explanation": "Red first proves the test checks something real."
+      },
+      {
+        "id": "lt-9",
+        "level": 1,
+        "prompt": "A quick way to inspect a value while debugging:",
+        "options": [
+          "Log it or use a debugger breakpoint",
+          "Restart the computer",
+          "Rename the variable",
+          "Delete the function"
+        ],
+        "answer": 0,
+        "explanation": "Seeing real values beats guessing."
+      },
+      {
+        "id": "lt-10",
+        "level": 2,
+        "prompt": "Mocking a dependency in a unit test is useful when:",
+        "options": [
+          "The real one is slow, random or external",
+          "You want to test the dependency itself",
+          "The code has no dependencies",
+          "You need to slow the test down"
+        ],
+        "answer": 0,
+        "explanation": "Mocks keep unit tests fast and deterministic."
+      },
+      {
+        "id": "lt-11",
+        "level": 2,
+        "prompt": "A boundary test for 'age must be 18 or over' should try:",
+        "options": [
+          "Only 50",
+          "17, 18 and 19",
+          "Only negative numbers",
+          "Only very large numbers"
+        ],
+        "answer": 1,
+        "explanation": "Bugs cluster at the edges of ranges."
+      },
+      {
+        "id": "lt-12",
+        "level": 2,
+        "prompt": "Under time pressure in a live interview, which tests come first?",
+        "options": [
+          "Every possible input",
+          "Only performance tests",
+          "The main example, then the trickiest edge case",
+          "No tests until the end"
+        ],
+        "answer": 2,
+        "explanation": "Prioritise the tests that catch the most likely bugs."
+      },
+      {
+        "id": "lt-13",
+        "level": 3,
+        "prompt": "Binary search over commits to find a regression is called:",
+        "options": [
+          "Refactoring",
+          "Linting",
+          "Profiling",
+          "Bisecting"
+        ],
+        "answer": 3,
+        "explanation": "git bisect halves the range each step."
+      },
+      {
+        "id": "lt-14",
+        "level": 3,
+        "prompt": "A test passes alone but fails in the full suite. First suspect?",
+        "options": [
+          "State leaking between tests",
+          "The language version",
+          "Your keyboard",
+          "The test name"
+        ],
+        "answer": 0,
+        "explanation": "Shared globals or unreset mocks cause order-dependent failures."
+      },
+      {
+        "id": "lt-15",
+        "level": 3,
+        "prompt": "You fix a bug. What should you add before moving on?",
+        "options": [
+          "A comment saying fixed",
+          "A test that fails without the fix and passes with it",
+          "Nothing, it works now",
+          "A new feature"
+        ],
+        "answer": 1,
+        "explanation": "A regression test keeps the bug from coming back."
       }
     ]
   },

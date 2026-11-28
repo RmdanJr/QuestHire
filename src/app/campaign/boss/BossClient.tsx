@@ -37,6 +37,7 @@ function Boss({ campaign, today }: Readonly<{ campaign: Campaign; today: string 
       topicId: t.id,
       weight: t.weight,
       questions: getTopic(t.id)?.questions ?? [],
+      seen: t.seen,
     }));
     return composeBoss(pools, ready);
   });

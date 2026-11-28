@@ -44,6 +44,7 @@ export function createCampaign(input: CampaignInput): Campaign {
     gaps: [],
     scoutPerfect: false,
     lastPracticed: null,
+    seen: [],
   }));
   return {
     id: input.id,
@@ -84,6 +85,11 @@ export function bossUnlocked(campaign: Campaign): boolean {
   return campaign.topics.length > 0 && campaign.topics.every((t) => t.stage === "cleared");
 }
 
+function addSeen(campaign: Campaign, topicId: string, ids: readonly string[]): string[] {
+  const current = campaign.topics.find((t) => t.id === topicId)?.seen ?? [];
+  return [...new Set([...current, ...ids])];
+}
+
 function patchTopic(campaign: Campaign, id: string, patch: Partial<TopicProgress>): Campaign {
   return { ...campaign, topics: campaign.topics.map((t) => (t.id === id ? { ...t, ...patch } : t)) };
 }
@@ -106,6 +112,7 @@ export function completeScout(campaign: Campaign, topicId: string, result: Scout
     gaps: result.gaps,
     scoutPerfect: result.perfect,
     lastPracticed: today,
+    seen: addSeen(campaign, topicId, result.asked),
   });
   return practised(patched, xp, result.missed, today);
 }
@@ -123,6 +130,7 @@ export function finishBattle(campaign: Campaign, topicId: string, battle: Battle
     stage: won ? "check" : "battle",
     mastery: won ? mastery : topic.mastery,
     lastPracticed: today,
+    seen: addSeen(campaign, topicId, battle.log.map((l) => l.questionId)),
   });
   return practised(patched, battle.xp, battle.missed, today);
 }
@@ -136,6 +144,7 @@ export function finishCheck(campaign: Campaign, topicId: string, battle: BattleS
     stage: cleared ? "cleared" : "battle",
     mastery,
     lastPracticed: today,
+    seen: addSeen(campaign, topicId, battle.log.map((l) => l.questionId)),
   });
   return practised(patched, battle.xp, battle.missed, today);
 }
@@ -157,16 +166,39 @@ export function finishBoss(campaign: Campaign, report: BossReport, xp: number, m
   return practised({ ...campaign, boss: report }, xp, missed, today);
 }
 
-/** Five questions for the practice battle: gap levels first, then the rest from easy to hard. */
-export function battleQuestions(questions: readonly Question[], gaps: readonly Level[], count = 5): Question[] {
-  const inGap = questions.filter((q) => gaps.includes(q.level));
-  const rest = questions.filter((q) => !gaps.includes(q.level)).sort((a, b) => a.level - b.level);
-  return [...inGap, ...rest].slice(0, count);
+/**
+ * Freshness rank: never-shown questions first, then ones the player got wrong (worth a second try),
+ * then ones already answered right. Repeats only happen once a room runs out of new questions.
+ */
+function freshness(q: Question, seen: readonly string[], missed: readonly string[]): number {
+  if (!seen.includes(q.id)) return 0;
+  return missed.includes(q.id) ? 1 : 2;
 }
 
-/** Mastery check: the three hardest questions. */
-export function checkQuestions(questions: readonly Question[]): Question[] {
-  return [...questions].sort((a, b) => b.level - a.level).slice(0, 3);
+/** Practice battle: fresh questions first; within that, gap levels first, then easy to hard. */
+export function battleQuestions(
+  questions: readonly Question[],
+  gaps: readonly Level[],
+  seen: readonly string[] = [],
+  missed: readonly string[] = [],
+  count = 5,
+): Question[] {
+  const gapRank = (q: Question) => (gaps.includes(q.level) ? 0 : 1);
+  return [...questions]
+    .sort((a, b) => freshness(a, seen, missed) - freshness(b, seen, missed) || gapRank(a) - gapRank(b) || a.level - b.level)
+    .slice(0, count);
+}
+
+/** Mastery check: fresh questions first, hardest first within each group. */
+export function checkQuestions(
+  questions: readonly Question[],
+  seen: readonly string[] = [],
+  missed: readonly string[] = [],
+  count = 3,
+): Question[] {
+  return [...questions]
+    .sort((a, b) => freshness(a, seen, missed) - freshness(b, seen, missed) || b.level - a.level)
+    .slice(0, count);
 }
 
 /** Review chamber: questions answered right leave the missed list, wrong ones stay or return. */

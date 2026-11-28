@@ -109,6 +109,123 @@
         ],
         "answer": 0,
         "explanation": "Same signature means same group."
+      },
+      {
+        "id": "ah-7",
+        "level": 1,
+        "prompt": "What does a hash function do?",
+        "options": [
+          "Sorts an array",
+          "Maps a key to a bucket index",
+          "Encrypts a password forever",
+          "Counts loop iterations"
+        ],
+        "answer": 1,
+        "explanation": "Hashing turns a key into a position."
+      },
+      {
+        "id": "ah-8",
+        "level": 1,
+        "prompt": "Best structure to count how often each word appears?",
+        "options": [
+          "A sorted array",
+          "A stack",
+          "A hash map from word to count",
+          "A queue"
+        ],
+        "answer": 2,
+        "explanation": "Increment a counter per key in O(1) on average."
+      },
+      {
+        "id": "ah-9",
+        "level": 1,
+        "prompt": "Checking if an array has duplicates in O(n) uses:",
+        "options": [
+          "Nested loops",
+          "Binary search",
+          "Recursion only",
+          "A hash set"
+        ],
+        "answer": 3,
+        "explanation": "Add each item to a set and stop on the first repeat."
+      },
+      {
+        "id": "ah-10",
+        "level": 2,
+        "prompt": "Prefix sums let you find the sum of any subarray in:",
+        "options": [
+          "O(n^2) every time",
+          "O(1) after O(n) setup",
+          "O(log n) always",
+          "O(n) per query with no setup"
+        ],
+        "answer": 1,
+        "explanation": "Store running totals and subtract two of them."
+      },
+      {
+        "id": "ah-11",
+        "level": 2,
+        "prompt": "Valid anagram check for two strings is efficient with:",
+        "options": [
+          "Generating all permutations",
+          "Sorting the alphabet",
+          "Counting characters in a map or fixed array",
+          "Recursion over every pair"
+        ],
+        "answer": 2,
+        "explanation": "Equal character counts mean anagrams."
+      },
+      {
+        "id": "ah-12",
+        "level": 2,
+        "prompt": "Moving zeros to the end of an array in place uses:",
+        "options": [
+          "A hash map",
+          "A heap",
+          "Sorting the whole array",
+          "Two pointers"
+        ],
+        "answer": 3,
+        "explanation": "One pointer writes non-zeros, the other scans."
+      },
+      {
+        "id": "ah-13",
+        "level": 3,
+        "prompt": "Subarray sum equals k (with negatives) is solved in O(n) with:",
+        "options": [
+          "Prefix sums stored in a hash map of counts",
+          "Sliding window only",
+          "Sorting then two pointers",
+          "Brute force with pruning"
+        ],
+        "answer": 0,
+        "explanation": "Count earlier prefixes equal to current minus k."
+      },
+      {
+        "id": "ah-14",
+        "level": 3,
+        "prompt": "Worst-case hash map lookup can degrade to O(n) because of:",
+        "options": [
+          "Using string keys",
+          "Many keys colliding into one bucket",
+          "Having too few keys",
+          "Reading values twice"
+        ],
+        "answer": 1,
+        "explanation": "Good hashing and resizing keep collisions rare."
+      },
+      {
+        "id": "ah-15",
+        "level": 3,
+        "prompt": "Longest consecutive sequence in O(n) uses:",
+        "options": [
+          "Sorting first",
+          "A stack of all numbers",
+          "A set, starting counts only at numbers with no predecessor",
+          "Dynamic programming over pairs"
+        ],
+        "answer": 2,
+        "explanation": "Each run is walked once from its start."
       }
     ]
   },
@@ -222,6 +339,123 @@
         ],
         "answer": 3,
         "explanation": "Merge sort splits evenly always."
+      },
+      {
+        "id": "ac-7",
+        "level": 1,
+        "prompt": "Accessing an array element by index is:",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n^2)"
+        ],
+        "answer": 0,
+        "explanation": "Arrays give direct access by offset."
+      },
+      {
+        "id": "ac-8",
+        "level": 1,
+        "prompt": "Looping over n items once, doing O(1) work each time, is:",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(n^2)",
+          "O(log n)"
+        ],
+        "answer": 1,
+        "explanation": "Linear work for one pass."
+      },
+      {
+        "id": "ac-9",
+        "level": 1,
+        "prompt": "In Big O, O(2n) simplifies to:",
+        "options": [
+          "O(2)",
+          "O(n^2)",
+          "O(n)",
+          "O(log n)"
+        ],
+        "answer": 2,
+        "explanation": "Constants are dropped."
+      },
+      {
+        "id": "ac-10",
+        "level": 2,
+        "prompt": "DFS on a graph with V vertices and E edges takes:",
+        "options": [
+          "O(V * E)",
+          "O(V^2) always",
+          "O(V + E)",
+          "O(log V)"
+        ],
+        "answer": 2,
+        "explanation": "Each vertex and edge is visited once."
+      },
+      {
+        "id": "ac-11",
+        "level": 2,
+        "prompt": "Inserting into a balanced binary search tree is:",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(n log n)",
+          "O(log n)"
+        ],
+        "answer": 3,
+        "explanation": "Height stays logarithmic."
+      },
+      {
+        "id": "ac-12",
+        "level": 2,
+        "prompt": "A min-heap gives the smallest element in:",
+        "options": [
+          "O(1), with O(log n) to remove it",
+          "O(n) to find it",
+          "O(n log n) to find it",
+          "O(1) to remove it"
+        ],
+        "answer": 0,
+        "explanation": "The root is the minimum; removal re-heapifies."
+      },
+      {
+        "id": "ac-13",
+        "level": 3,
+        "prompt": "Naive recursive Fibonacci is O(2^n). Memoisation makes it:",
+        "options": [
+          "O(log n)",
+          "O(n)",
+          "O(n^2)",
+          "Still O(2^n)"
+        ],
+        "answer": 1,
+        "explanation": "Each value is computed once."
+      },
+      {
+        "id": "ac-14",
+        "level": 3,
+        "prompt": "Finding the k largest items of n with a heap of size k takes:",
+        "options": [
+          "O(n^2)",
+          "O(k^2)",
+          "O(n log k)",
+          "O(log n)"
+        ],
+        "answer": 2,
+        "explanation": "Each item may push and pop a small heap."
+      },
+      {
+        "id": "ac-15",
+        "level": 3,
+        "prompt": "Two-sum on a sorted array: which is best?",
+        "options": [
+          "Nested loops, O(n^2)",
+          "Hash map, O(n) space, required",
+          "Sort again, O(n log n)",
+          "Two pointers, O(n) time and O(1) space"
+        ],
+        "answer": 3,
+        "explanation": "Sorted order lets you move pointers inward without extra memory."
       }
     ]
   },

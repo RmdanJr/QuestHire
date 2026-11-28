@@ -3,7 +3,13 @@ import type { Question } from "./types";
 export const BOSS_LENGTH = 8;
 export const BOSS_HP = 4;
 
-export type BossPool = { topicId: string; weight: number; questions: readonly Question[] };
+export type BossPool = {
+  topicId: string;
+  weight: number;
+  questions: readonly Question[];
+  /** Questions already shown in this room. The boss asks fresh ones first. */
+  seen?: readonly string[];
+};
 
 /**
  * Pick the final-boss questions. Heavier topics get more questions (round robin by weight),
@@ -22,7 +28,8 @@ export function composeBoss(
       topicId: p.topicId,
       weight: p.weight,
       left: [...p.questions].sort((a, b) =>
-        hardFirst ? b.level - a.level : a.level - b.level,
+        Number(p.seen?.includes(a.id) ?? false) - Number(p.seen?.includes(b.id) ?? false) ||
+        (hardFirst ? b.level - a.level : a.level - b.level),
       ),
       taken: 0,
     }));

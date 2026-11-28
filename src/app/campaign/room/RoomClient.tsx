@@ -40,9 +40,9 @@ function Shell({ title, children }: Readonly<{ title: string; children: ReactNod
   );
 }
 
-type RoomProps = { def: TopicDef; progress: TopicProgress; today: string; taunt: string; portrait: string };
+type RoomProps = { def: TopicDef; progress: TopicProgress; today: string; taunt: string; portrait: string; missed: readonly string[] };
 
-function QuizRoom({ def, progress, today, taunt, portrait }: Readonly<RoomProps>) {
+function QuizRoom({ def, progress, today, taunt, portrait, missed }: Readonly<RoomProps>) {
   const { update } = useGame();
   const [battleTry, setBattleTry] = useState(0);
 
@@ -57,7 +57,7 @@ function QuizRoom({ def, progress, today, taunt, portrait }: Readonly<RoomProps>
       <QuizBattle
         key={`battle-${battleTry}`}
         title={`Battle: ${def.name}`}
-        questions={battleQuestions(def.questions, progress.gaps)}
+        questions={battleQuestions(def.questions, progress.gaps, progress.seen, missed)}
         maxHp={3}
         taunt={taunt}
         portrait={portrait}
@@ -73,7 +73,7 @@ function QuizRoom({ def, progress, today, taunt, portrait }: Readonly<RoomProps>
     <QuizBattle
       key="check"
       title={`Mastery check: ${def.name}`}
-      questions={checkQuestions(def.questions)}
+      questions={checkQuestions(def.questions, progress.seen, missed)}
       maxHp={2}
       portrait={portrait}
       finishLabel="Claim the room"
@@ -82,7 +82,7 @@ function QuizRoom({ def, progress, today, taunt, portrait }: Readonly<RoomProps>
   );
 }
 
-function CodeRoom({ def, today, taunt, portrait }: Readonly<Omit<RoomProps, "progress">>) {
+function CodeRoom({ def, today, taunt, portrait }: Readonly<Omit<RoomProps, "progress" | "missed">>) {
   const { update } = useGame();
   const [defended, setDefended] = useState(false);
   const [defendTry, setDefendTry] = useState(0);
@@ -160,7 +160,7 @@ function Room({ campaign, today }: Readonly<{ campaign: Campaign; today: string 
   const taunt = GUARDIANS[campaign.type].taunt;
   const portrait = guardianArt(campaign.type);
   let body: ReactNode;
-  if (def.kind === "quiz") body = <QuizRoom def={def} progress={progress} today={today} taunt={taunt} portrait={portrait} />;
+  if (def.kind === "quiz") body = <QuizRoom def={def} progress={progress} today={today} taunt={taunt} portrait={portrait} missed={campaign.missed} />;
   else if (def.kind === "code") body = <CodeRoom def={def} today={today} taunt={taunt} portrait={portrait} />;
   else body = <DesignStudio onFinish={(score) => update((c) => finishProject(c, def.id, score, true, today))} />;
 

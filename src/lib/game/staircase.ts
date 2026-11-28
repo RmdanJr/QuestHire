@@ -51,6 +51,8 @@ export type ScoutResult = {
   mastery: number;
   /** Ids of the questions answered wrong, for the review chamber. */
   missed: string[];
+  /** Ids of every question asked, so the battle and check can avoid them. */
+  asked: string[];
 };
 
 export function scoutResult(state: ScoutState): ScoutResult {
@@ -62,5 +64,5 @@ export function scoutResult(state: ScoutState): ScoutResult {
   const ratio = total === 0 ? 0 : right / total;
   const mastery = Math.round(Math.min(100, 40 * ratio + 10 * (state.level - 1)));
   const missed = state.answers.filter((a) => !a.correct).map((a) => a.questionId);
-  return { level: state.level, perfect: total > 0 && right === total, gaps, mastery, missed };
+  return { level: state.level, perfect: total > 0 && right === total, gaps, mastery, missed, asked: [...state.asked] };
 }

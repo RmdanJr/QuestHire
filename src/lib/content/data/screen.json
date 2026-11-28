@@ -105,6 +105,123 @@
         ],
         "answer": 2,
         "explanation": "A pitch is a conversation opener, not a recital."
+      },
+      {
+        "id": "sp-7",
+        "level": 1,
+        "prompt": "What is the main goal of a recruiter screen?",
+        "options": [
+          "Test advanced coding skills",
+          "Negotiate the final offer",
+          "Meet the whole engineering team",
+          "Check basic fit and interest before the team invests time"
+        ],
+        "answer": 3,
+        "explanation": "Screens filter for fit, motivation and logistics."
+      },
+      {
+        "id": "sp-8",
+        "level": 1,
+        "prompt": "How should you close your introduction?",
+        "options": [
+          "Say why this role is your next step",
+          "List your hobbies in detail",
+          "Ask how long the call will take",
+          "Repeat your job title"
+        ],
+        "answer": 0,
+        "explanation": "Ending on the role ties your story to their opening."
+      },
+      {
+        "id": "sp-9",
+        "level": 1,
+        "prompt": "How many proof points fit well in a short pitch?",
+        "options": [
+          "None, keep it vague",
+          "Two or three",
+          "Ten or more",
+          "Only your education"
+        ],
+        "answer": 1,
+        "explanation": "A few strong examples are memorable; a long list blurs together."
+      },
+      {
+        "id": "sp-10",
+        "level": 2,
+        "prompt": "The recruiter is not technical. How do you describe your work?",
+        "options": [
+          "With the full tech stack and acronyms",
+          "By reading your resume aloud",
+          "By saying it is too complex to explain",
+          "In terms of the outcome for users or the business"
+        ],
+        "answer": 3,
+        "explanation": "Plain outcomes travel further than jargon with non-technical listeners."
+      },
+      {
+        "id": "sp-11",
+        "level": 2,
+        "prompt": "You changed careers into software. How do you frame it?",
+        "options": [
+          "As a strength that brings a different view to the team",
+          "As something to apologise for",
+          "By leaving it out completely",
+          "By saying the old job was terrible"
+        ],
+        "answer": 0,
+        "explanation": "A deliberate, positive framing turns a pivot into an asset."
+      },
+      {
+        "id": "sp-12",
+        "level": 2,
+        "prompt": "Which detail best shows ownership in a pitch?",
+        "options": [
+          "I was on a team that did a migration",
+          "I led the migration and wrote the rollout plan",
+          "Migrations happened at my company",
+          "I know what a migration is"
+        ],
+        "answer": 1,
+        "explanation": "Ownership is about what you drove, not what was nearby."
+      },
+      {
+        "id": "sp-13",
+        "level": 3,
+        "prompt": "Your experience is mostly at one company. How do you show range?",
+        "options": [
+          "Claim experience you do not have",
+          "Say range does not matter",
+          "Describe different problems and roles you took on there",
+          "List every team you ever met"
+        ],
+        "answer": 2,
+        "explanation": "Depth at one place can still show variety of challenges."
+      },
+      {
+        "id": "sp-14",
+        "level": 3,
+        "prompt": "The recruiter asks for a weakness during the pitch. Best move?",
+        "options": [
+          "Say you have no weaknesses",
+          "Change the subject to salary",
+          "Name a strength disguised as a weakness",
+          "Name a real one briefly and say how you are improving it"
+        ],
+        "answer": 3,
+        "explanation": "Short, honest and forward-looking keeps trust."
+      },
+      {
+        "id": "sp-15",
+        "level": 3,
+        "prompt": "You have two minutes left and have not mentioned a key skill from the job description. You:",
+        "options": [
+          "Tie it in briefly when answering their next question",
+          "Interrupt them to list it",
+          "Skip it and hope they ask",
+          "Email it after the call instead of saying it"
+        ],
+        "answer": 0,
+        "explanation": "Weave key matches into answers rather than forcing a monologue."
       }
     ]
   },
@@ -216,6 +333,123 @@
         ],
         "answer": 3,
         "explanation": "Own the difference and show direction."
+      },
+      {
+        "id": "sm-7",
+        "level": 1,
+        "prompt": "Where is a good place to learn what the company does?",
+        "options": [
+          "Its product pages and recent news",
+          "Only anonymous rumour sites",
+          "A competitor's ads",
+          "Nowhere, they will explain"
+        ],
+        "answer": 0,
+        "explanation": "Primary sources give you real details to mention."
+      },
+      {
+        "id": "sm-8",
+        "level": 1,
+        "prompt": "What does a screener hope to hear about why you are leaving?",
+        "options": [
+          "Complaints about your manager",
+          "A move toward something, not only away from something",
+          "That you were bored of everything",
+          "Nothing at all"
+        ],
+        "answer": 1,
+        "explanation": "Positive direction sounds like motivation, not escape."
+      },
+      {
+        "id": "sm-9",
+        "level": 1,
+        "prompt": "Is it fine to say you want to learn in the role?",
+        "options": [
+          "No, never admit gaps",
+          "Only if they ask twice",
+          "Yes, if you also show what you bring",
+          "Only in writing"
+        ],
+        "answer": 2,
+        "explanation": "Growth plus contribution is a balanced answer."
+      },
+      {
+        "id": "sm-10",
+        "level": 2,
+        "prompt": "Which shows the most genuine interest in the company?",
+        "options": [
+          "Saying the company is well known",
+          "Saying you applied to many places",
+          "Mentioning a recent feature and why it caught your eye",
+          "Saying the office looks nice"
+        ],
+        "answer": 2,
+        "explanation": "Specific, recent details are hard to fake."
+      },
+      {
+        "id": "sm-11",
+        "level": 2,
+        "prompt": "The company's mission is unfamiliar to you. What do you do?",
+        "options": [
+          "Pretend you know it well",
+          "Say missions are marketing",
+          "Ignore it in your answers",
+          "Read about it and link it to something you care about"
+        ],
+        "answer": 3,
+        "explanation": "A real link between their mission and your values lands best."
+      },
+      {
+        "id": "sm-12",
+        "level": 2,
+        "prompt": "Asked 'where do you see yourself in five years', a strong answer:",
+        "options": [
+          "Shows a direction that fits growth inside this role",
+          "Says you will have left",
+          "Names their manager's job",
+          "Says you have no idea at all"
+        ],
+        "answer": 0,
+        "explanation": "Show ambition that is compatible with the role."
+      },
+      {
+        "id": "sm-13",
+        "level": 3,
+        "prompt": "You have a competing offer. Should you mention it in the screen?",
+        "options": [
+          "Always, to force a higher offer",
+          "Only if timelines matter, stated calmly and without pressure",
+          "Never, even if you must decide soon",
+          "Lie about having several more"
+        ],
+        "answer": 1,
+        "explanation": "Share it when it affects scheduling; do not use it as a threat."
+      },
+      {
+        "id": "sm-14",
+        "level": 3,
+        "prompt": "The role is more junior than your last one. How do you explain your interest?",
+        "options": [
+          "Say you just need any job",
+          "Hide your last title",
+          "Explain what the role offers you and why that matters now",
+          "Say you will be bored but will try"
+        ],
+        "answer": 2,
+        "explanation": "A clear reason for the move removes the screener's doubt."
+      },
+      {
+        "id": "sm-15",
+        "level": 3,
+        "prompt": "You disagree with something the company did publicly. In the screen you:",
+        "options": [
+          "Argue about it with the recruiter",
+          "Pretend to love everything they do",
+          "End the call without saying why",
+          "Keep the focus on the role and raise it later if it matters to you"
+        ],
+        "answer": 3,
+        "explanation": "A screen is not the place to debate; decide later whether it is a dealbreaker."
       }
     ]
   },
@@ -328,6 +562,123 @@
         ],
         "answer": 2,
         "explanation": "Surprises late in the process cost everyone time."
+      },
+      {
+        "id": "sl-7",
+        "level": 1,
+        "prompt": "When the recruiter explains the next steps, you should:",
+        "options": [
+          "Assume you know the process",
+          "Ask for the offer right away",
+          "Only listen for salary",
+          "Note the stages and expected timeline"
+        ],
+        "answer": 3,
+        "explanation": "Knowing the stages helps you prepare and follow up."
+      },
+      {
+        "id": "sl-8",
+        "level": 1,
+        "prompt": "A good time to send a thank-you note is:",
+        "options": [
+          "Within a day of the call",
+          "A month later",
+          "Never, it is not done",
+          "Only if you get rejected"
+        ],
+        "answer": 0,
+        "explanation": "A short, prompt note keeps you top of mind."
+      },
+      {
+        "id": "sl-9",
+        "level": 1,
+        "prompt": "If you need interview adjustments (for example extra time), you should:",
+        "options": [
+          "Say nothing and struggle",
+          "Ask the recruiter early so they can arrange it",
+          "Mention it at the final round",
+          "Ask the interviewer mid-question"
+        ],
+        "answer": 1,
+        "explanation": "Early requests let the company prepare properly."
+      },
+      {
+        "id": "sl-10",
+        "level": 2,
+        "prompt": "The recruiter asks for your salary expectations first. A good reply:",
+        "options": [
+          "Refuse to answer anything",
+          "Name the lowest number you would take",
+          "Say whatever they think is fair",
+          "Give a researched range and say you are flexible on the full package"
+        ],
+        "answer": 3,
+        "explanation": "A range anchors the talk without boxing you in."
+      },
+      {
+        "id": "sl-11",
+        "level": 2,
+        "prompt": "The job is listed as hybrid. What should you confirm?",
+        "options": [
+          "How many days are in the office and where",
+          "Nothing, hybrid means fully remote",
+          "Only the parking situation",
+          "Whether they have free snacks"
+        ],
+        "answer": 0,
+        "explanation": "Hybrid means different things at different companies."
+      },
+      {
+        "id": "sl-12",
+        "level": 2,
+        "prompt": "You cannot make the proposed interview slot. You:",
+        "options": [
+          "Ignore the email",
+          "Offer two or three alternative times promptly",
+          "Accept and then not show up",
+          "Ask them to wait a month"
+        ],
+        "answer": 1,
+        "explanation": "Quick alternatives keep the process moving."
+      },
+      {
+        "id": "sl-13",
+        "level": 3,
+        "prompt": "The recruiter's range is fine but equity is unclear. You ask:",
+        "options": [
+          "Nothing, equity never matters",
+          "For the company's bank details",
+          "How equity is granted and how it vests",
+          "To skip equity and double the salary"
+        ],
+        "answer": 2,
+        "explanation": "Vesting and grant terms decide what equity is really worth."
+      },
+      {
+        "id": "sl-14",
+        "level": 3,
+        "prompt": "You are asked to start sooner than your notice period allows. You:",
+        "options": [
+          "Agree and break your contract",
+          "Refuse to discuss dates at all",
+          "Tell them notice periods are fake",
+          "Explain your obligation and propose the earliest realistic date"
+        ],
+        "answer": 3,
+        "explanation": "Honouring commitments signals you will honour theirs too."
+      },
+      {
+        "id": "sl-15",
+        "level": 3,
+        "prompt": "At the end, the recruiter asks if you have questions. The best question is:",
+        "options": [
+          "What would success look like in this role after six months?",
+          "Do I have to work hard here?",
+          "How soon can I get promoted to manager?",
+          "Can I skip the technical interviews?"
+        ],
+        "answer": 0,
+        "explanation": "It shows focus on impact and tells you what they value."
       }
     ]
   }

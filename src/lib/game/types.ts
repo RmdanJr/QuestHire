@@ -63,6 +63,8 @@ export type TopicProgress = {
   scoutPerfect: boolean;
   /** yyyy-mm-dd of the last practice, used for decay. */
   lastPracticed: string | null;
+  /** Ids of questions already shown in this room, so later stages can avoid repeats. */
+  seen: string[];
 };
 
 export type PlanDay = { day: number; topicIds: string[] };
