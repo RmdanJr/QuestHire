@@ -61,5 +61,5 @@ A running record of how Kiro was used to build QuestHire. It feeds the Kiroween 
 - **Steering:** the roadmap, structure and tech files told the agent where rules, content and components go and which tasks to cut first.
 - **Specs:** `.kiro/specs/task-03-14-core-game-loop` records requirements, design and tasks for the reduced core loop. It was written alongside delivery, not before it.
 - **Property-based tests (fast-check):** scheduler (every topic once, days in range, heavier topics first), scout staircase, mastery, XP and level, streaks and date math, readiness, battle state machine, boss composition, topic weights.
-- **Playwright power:** planned for checking the Amplify PR preview in a real browser, because the sandbox cannot keep a dev server alive between commands.
+- **Playwright power:** drove the Amplify PR preview end to end (summon, map, code duel, infinite-loop time limit) and took screenshots, because the sandbox cannot keep a dev server alive between commands.
 - **Sub-agents, hooks, MCP:** not used this session.

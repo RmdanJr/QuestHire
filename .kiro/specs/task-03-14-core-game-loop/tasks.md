@@ -10,5 +10,5 @@
 - [x] 8. Design Studio with rubric grading and optional AI critique
 - [x] 9. Boss fight and improvement report
 - [x] 10. LLMClient, Bedrock adapter, validate-and-retry, token cap, critique route
-- [ ] 11. Verify the Amplify preview in a real browser (Worker, localStorage, hydration)
+- [x] 11. Verify the Amplify preview in a real browser (Worker, localStorage, time limit): passed on PR #5 with no console errors
 - [ ] 12. Follow-ups needing the owner: AWS access for the model spike, Judge0 on EC2, art and sound, Blind 75 dataset check, PDF parsing

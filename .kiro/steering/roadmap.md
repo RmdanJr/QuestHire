@@ -15,7 +15,7 @@ This file is the source of truth for the build plan. A new chat can be asked to 
   - Task 10: Judge0 client and harness exist with mocked tests. Not done: EC2. Code runs in a browser Web Worker with a 2 s limit instead.
   - Task 11: 3 original problems (not the Blind 75 dataset). Task 13: 2 original problems plus a defend quiz. Task 12: 3 primer-adapted scenarios graded by a keyword rubric, with optional AI critique.
 - **Not started:** Task 2 (art and sound), Task 15 (polish, demo video, write-up, submission).
-- **Next:** merge the PR, check the Amplify preview in a real browser, then Task 2 and Task 15.
+- **Next:** merge PR #5 (all checks green, preview verified), then Task 2 and Task 15. `effect` is pinned to 3.22.5 through `overrides` in `package.json` to fix GHSA-7589-6fvf-x4pw; remove the override once Prisma ships a patched `@prisma/config`.
 - **Live app:** https://main.d1dlm8l72zqe87.amplifyapp.com (`/`, `/gallery`, `/api/health`; new pages after the PR merges).
 - **Every PR gets** two required CI checks ("Lint, test and build (Node 24)" and "Amplify compatibility (Node 22)"), SonarQube Cloud and GitGuardian checks, and an Amplify preview at `https://pr-<number>.d1dlm8l72zqe87.amplifyapp.com` (deleted when the PR closes). A PR opened before previews existed needs a close and reopen to get one.
 
