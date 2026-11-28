@@ -4,6 +4,8 @@ import { useState } from "react";
 import { CandleHp, GrimoirePanel, RuneButton } from "@/components/ui";
 import { answer, currentQuestion, ratio, startBattle, type BattleState } from "@/lib/game/battle";
 import type { Question } from "@/lib/game/types";
+import { Art } from "@/components/art/Art";
+import { useSound } from "@/components/sound/SoundProvider";
 import { AnswerOptions } from "./AnswerOptions";
 
 type Props = {
@@ -14,6 +16,8 @@ type Props = {
   taunt?: string;
   onFinish: (state: BattleState) => void;
   finishLabel?: string;
+  /** Art id of the guardian shown beside the fight. */
+  portrait?: string;
 };
 
 function BattleResult({ state, finishLabel, onFinish }: Readonly<{ state: BattleState; finishLabel: string; onFinish: () => void }>) {
@@ -32,7 +36,8 @@ function BattleResult({ state, finishLabel, onFinish }: Readonly<{ state: Battle
 }
 
 /** Turn-based fight: a wrong answer snuffs a candle, losing the last one ends the fight. */
-export function QuizBattle({ title, questions, maxHp, taunt, onFinish, finishLabel = "Continue" }: Readonly<Props>) {
+export function QuizBattle({ title, questions, maxHp, taunt, onFinish, finishLabel = "Continue", portrait }: Readonly<Props>) {
+  const { play } = useSound();
   const [state, setState] = useState<BattleState>(() => startBattle(questions, maxHp));
   const [picked, setPicked] = useState<number | null>(null);
 
@@ -52,12 +57,17 @@ export function QuizBattle({ title, questions, maxHp, taunt, onFinish, finishLab
 
   function choose(index: number) {
     if (picked !== null) return;
+    const next = answer(state, index);
     setPicked(index);
-    setState((s) => answer(s, index));
+    setState(next);
+    play(next.correct > state.correct ? "correct" : "wrong");
+    if (next.status === "lost") play("defeat");
+    else if (next.status === "won") play("relic");
   }
 
   return (
     <GrimoirePanel title={title}>
+      {portrait ? <Art id={portrait} className="float-right mb-3 ml-4 w-28 sm:w-36" eager /> : null}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <CandleHp current={state.hp} max={state.maxHp} label="Your candles" />
         <p className="text-sm text-parchment-dim" aria-live="polite">

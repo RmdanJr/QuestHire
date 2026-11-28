@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { SceneBackground } from "@/components/art/SceneBackground";
 import { useGame } from "@/components/game/GameProvider";
 import { CampaignGuard } from "@/components/game/Guard";
 import { QuizBattle } from "@/components/game/QuizBattle";
@@ -24,6 +25,7 @@ function Review({ campaign, today }: Readonly<{ campaign: Campaign; today: strin
 
   return (
     <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
+      <SceneBackground id="bg-review" />
       <Link href="/campaign" className="text-sm text-parchment-dim underline hover:text-candle">Back to the map</Link>
       <h1 className="mt-3 mb-6 text-3xl font-bold text-candle">Review chamber</h1>
       {questions.length === 0 ? (

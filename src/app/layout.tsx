@@ -3,6 +3,7 @@ import { Cinzel, Geist_Mono, Spectral } from "next/font/google";
 import "./globals.css";
 import { GameProvider } from "@/components/game/GameProvider";
 import { SiteHeader } from "@/components/game/SiteHeader";
+import { SoundProvider } from "@/components/sound/SoundProvider";
 
 const cinzel = Cinzel({
   variable: "--font-cinzel",
@@ -41,10 +42,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <GameProvider>
-          <SiteHeader />
-          {children}
-        </GameProvider>
+        <SoundProvider>
+          <GameProvider>
+            <SiteHeader />
+            {children}
+          </GameProvider>
+        </SoundProvider>
       </body>
     </html>
   );

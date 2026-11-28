@@ -2,10 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Art } from "@/components/art/Art";
+import { SceneBackground } from "@/components/art/SceneBackground";
 import { useGame } from "@/components/game/GameProvider";
+import { useSound } from "@/components/sound/SoundProvider";
 import { CampaignGuard } from "@/components/game/Guard";
 import { QuizBattle } from "@/components/game/QuizBattle";
 import { GrimoirePanel, MoonMeter, RuneButton } from "@/components/ui";
+import { guardianArt } from "@/lib/art";
 import { getTopic } from "@/lib/content";
 import { BOSS_HP, composeBoss } from "@/lib/game/boss";
 import { bossUnlocked, finishBoss } from "@/lib/game/campaign";
@@ -19,6 +23,7 @@ export function BossClient() {
 
 function Boss({ campaign, today }: Readonly<{ campaign: Campaign; today: string }>) {
   const { update } = useGame();
+  const { play } = useSound();
   const [fight, setFight] = useState<number | null>(null);
   const [report, setReport] = useState<BossReport | null>(campaign.boss);
   const guardian = GUARDIANS[campaign.type];
@@ -36,6 +41,7 @@ function Boss({ campaign, today }: Readonly<{ campaign: Campaign; today: string 
   if (!bossUnlocked(campaign)) {
     return (
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
+        <SceneBackground id="bg-boss" />
         <GrimoirePanel title="The door is sealed">
           <p className="text-parchment">Clear every room before facing {campaign.company}.</p>
           <Link href="/campaign" className="mt-4 inline-block text-candle underline">Back to the map</Link>
@@ -49,6 +55,7 @@ function Boss({ campaign, today }: Readonly<{ campaign: Campaign; today: string 
   if (fight !== null) {
     return (
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
+        <SceneBackground id="bg-boss" />
         <h1 className="mb-2 text-3xl font-bold text-candle">{guardian.name}</h1>
         <p className="mb-6 text-parchment-dim">Guarding the door of {campaign.company}.</p>
         <QuizBattle
@@ -57,6 +64,7 @@ function Boss({ campaign, today }: Readonly<{ campaign: Campaign; today: string 
           questions={questions}
           maxHp={BOSS_HP}
           taunt={guardian.taunt}
+          portrait={guardianArt(campaign.type)}
           finishLabel="See the report"
           onFinish={(state) => {
             const byTopic = new Map<string, { correct: number; total: number }>();
@@ -85,20 +93,23 @@ function Boss({ campaign, today }: Readonly<{ campaign: Campaign; today: string 
 
   return (
     <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
+        <SceneBackground id="bg-boss" />
       <Link href="/campaign" className="text-sm text-parchment-dim underline hover:text-candle">Back to the map</Link>
       <h1 className="mt-3 text-3xl font-bold text-candle">The door of {campaign.company}</h1>
       <GrimoirePanel title={guardian.name} className="mt-6">
+        <Art id={guardianArt(campaign.type)} className="float-right mb-3 ml-4 w-32 sm:w-40" eager />
         <p className="italic text-rune">&ldquo;{guardian.taunt}&rdquo;</p>
         <p className="mt-3 text-parchment">
           {composed.length} questions drawn from every room, weighted toward what the job description asks for. You have {BOSS_HP} candles.
         </p>
-        <RuneButton className="mt-4" onClick={() => setFight((n) => (n ?? 0) + 1)}>
+        <RuneButton className="mt-4" onClick={() => { play("door"); setFight((n) => (n ?? 0) + 1); }}>
           {report ? "Fight again" : "Face the boss"}
         </RuneButton>
       </GrimoirePanel>
 
       {report ? (
         <GrimoirePanel title={report.won ? "Victory: readiness report" : "Defeat: readiness report"} className="mt-6">
+          <Art id={report.won ? "victory" : "defeat"} className="mb-4" />
           <div className="flex items-center gap-6">
             <MoonMeter value={report.total === 0 ? 0 : (report.correct / report.total) * 100} label="Boss fight score" size={72} />
             <output className="block text-parchment">

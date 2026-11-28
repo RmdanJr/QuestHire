@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Art } from "@/components/art/Art";
+import { SceneBackground } from "@/components/art/SceneBackground";
 import { CampaignGuard } from "@/components/game/Guard";
 import { useGame } from "@/components/game/GameProvider";
 import { GrimoirePanel, Hourglass, MoonMeter, RuneButton, ScrollModal } from "@/components/ui";
+import { costumeFor } from "@/lib/art";
 import { getTopic } from "@/lib/content";
 import { bossUnlocked, daysLeft, orderedTopics, roomStatus, type RoomStatus } from "@/lib/game/campaign";
 import { daysBetween } from "@/lib/game/dates";
@@ -27,6 +30,18 @@ function statusColor(status: RoomStatus): string {
   if (status === "cleared") return "text-ghost";
   if (status === "open") return "text-candle";
   return "text-parchment-dim";
+}
+
+/** The boss door with the company name on its plaque. The name is real text over the image. */
+function BossDoor({ company, sealed }: Readonly<{ company: string; sealed: boolean }>) {
+  return (
+    <div className={`relative mx-auto w-40 sm:w-48 ${sealed ? "opacity-70 grayscale-[40%]" : ""}`}>
+      <Art id="boss-door" alt="" />
+      <span className="absolute inset-x-[22%] top-[21%] truncate rounded-sm bg-void/60 px-1 py-0.5 font-display text-xs font-semibold uppercase tracking-wider text-candle sm:text-sm">
+        {company}
+      </span>
+    </div>
+  );
 }
 
 function planDay(campaign: Campaign, topicId: string): number {
@@ -61,7 +76,16 @@ function DungeonMap({ campaign, today }: Readonly<{ campaign: Campaign; today: s
         <RuneButton variant="ghost" onClick={() => setConfirming(true)}>Abandon quest</RuneButton>
       </div>
 
-      <section aria-label="Your status" className="mt-8 grid gap-4 sm:grid-cols-4">
+      <SceneBackground id="bg-map" />
+      <section aria-label="Your costume" className="mt-6 flex items-center gap-4 rounded-lg border border-crypt-border bg-crypt/80 p-4">
+        <Art id={costumeFor(campaign.role)} className="w-20 shrink-0" eager />
+        <p className="text-parchment">
+          <span className="block font-display text-sm uppercase tracking-widest text-parchment-dim">Your costume</span>
+          {campaign.role}{campaign.skills.length > 0 ? `, stitched with ${campaign.skills.slice(0, 4).join(", ")}` : ""}
+        </p>
+      </section>
+
+      <section aria-label="Your status" className="mt-6 grid gap-4 sm:grid-cols-4">
         <GrimoirePanel title="Time" headingLevel={2}>
           <Hourglass daysLeft={left} totalDays={total} />
         </GrimoirePanel>
@@ -87,7 +111,8 @@ function DungeonMap({ campaign, today }: Readonly<{ campaign: Campaign; today: s
             return (
               <li key={room.id} className={`relative rounded-lg border-2 bg-crypt p-5 ${status === "locked" ? "border-crypt-border/50 opacity-80" : "border-crypt-border"}`}>
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
+                  <Art id={`room-${status}`} alt="" className="w-16 shrink-0" />
+                  <div className="flex-1">
                     <p className="text-sm text-parchment-dim">Day {planDay(campaign, room.id)}</p>
                     <h3 className="text-xl font-semibold text-parchment">{def?.name ?? room.id}</h3>
                     <p className="text-sm text-parchment-dim">{def?.blurb}</p>
@@ -109,7 +134,8 @@ function DungeonMap({ campaign, today }: Readonly<{ campaign: Campaign; today: s
         </ol>
 
         <div className={`mt-6 rounded-lg border-2 p-6 text-center ${unlocked ? "border-candle bg-crypt-raised" : "border-crypt-border/50 bg-crypt"}`}>
-          <h3 className="text-2xl font-bold text-candle">The door of {campaign.company}</h3>
+          <BossDoor company={campaign.company} sealed={!unlocked} />
+          <h3 className="mt-4 text-2xl font-bold text-candle">The door of {campaign.company}</h3>
           <p className="mt-1 text-parchment-dim">
             {unlocked ? "Every room is cleared. The final boss waits." : "Sealed until every room is cleared."}
           </p>

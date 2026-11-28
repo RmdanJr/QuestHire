@@ -1,8 +1,11 @@
 import Link from "next/link";
+import { Art } from "@/components/art/Art";
+import { SceneBackground } from "@/components/art/SceneBackground";
 
 export default function Home() {
   return (
     <main id="main" className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
+      <SceneBackground id="bg-landing" />
       {/* Decorative fog layers: hidden from assistive tech, still under reduced motion */}
       <div aria-hidden="true" className="fog pointer-events-none absolute inset-x-0 top-1/3 h-48 bg-gradient-to-r from-transparent via-rune/10 to-transparent blur-2xl" />
       <div aria-hidden="true" className="fog pointer-events-none absolute inset-x-0 bottom-10 h-40 bg-gradient-to-r from-transparent via-ghost/10 to-transparent blur-2xl [animation-delay:-10s]" />
@@ -40,7 +43,15 @@ export default function Home() {
         </a>
       </div>
 
-      <ul className="relative mt-16 grid max-w-3xl gap-6 text-left sm:grid-cols-3">
+      <figure className="relative mt-14 flex max-w-xl items-center gap-5 text-left">
+        <Art id="archivist" className="w-24 shrink-0 sm:w-28" />
+        <figcaption className="text-parchment">
+          <span className="font-display text-candle">The Archivist</span> guides you through the stacks:
+          lore scrolls for what you do not know yet, hints when you are stuck.
+        </figcaption>
+      </figure>
+
+      <ul className="relative mt-12 grid max-w-3xl gap-6 text-left sm:grid-cols-3">
         {[
           ["Candles", "Your hit points. Wrong answers snuff them out."],
           ["Hourglass", "The days left until the real interview."],

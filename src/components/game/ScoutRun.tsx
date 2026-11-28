@@ -8,6 +8,7 @@ import {
 } from "@/lib/game/staircase";
 import type { Question } from "@/lib/game/types";
 import { xpForAnswer } from "@/lib/game/xp";
+import { useSound } from "@/components/sound/SoundProvider";
 import { AnswerOptions } from "./AnswerOptions";
 
 type Props = {
@@ -31,6 +32,7 @@ function ScoutSummary({ result, onContinue }: Readonly<{ result: ScoutResult; on
 
 /** Adaptive placement: starts at level 2, climbs on right answers, falls on wrong ones. No candles at stake. */
 export function ScoutRun({ topicName, pool, onDone }: Readonly<Props>) {
+  const { play } = useSound();
   const [state, setState] = useState<ScoutState>(startScout);
   const [xp, setXp] = useState(0);
   const [feedback, setFeedback] = useState<{ question: Question; picked: number } | null>(null);
@@ -49,6 +51,7 @@ export function ScoutRun({ topicName, pool, onDone }: Readonly<Props>) {
   function choose(index: number) {
     if (feedback || !shown) return;
     const correct = index === shown.answer;
+    play(correct ? "correct" : "wrong");
     setState((s) => answerScout(s, shown, correct));
     setXp((v) => v + xpForAnswer(shown.level, correct, 0));
     setFeedback({ question: shown, picked: index });
