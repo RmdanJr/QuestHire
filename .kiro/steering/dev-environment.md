@@ -31,6 +31,11 @@ The developer machine is **Windows with PowerShell 5**. These cost real time onc
 - **Vitest config is ESM:** use `import.meta.dirname`, not `__dirname`.
 - `npm install` warns about install scripts not covered by allowScripts; CI uses `npm ci --ignore-scripts` plus an explicit `npm run db:generate`.
 
+## AWS CLI and SSM Run Command
+- Multi-line commands to `aws ssm send-command` are easiest as a JSON file (`--parameters file://...`, `{"commands":[...]}` with LF line endings). Passing scripts inline through PowerShell mangles `$` and quotes.
+- Run Command history keeps the full command text for about 30 days. Never put a secret in a command; generate it on the instance or deliver it another way.
+- Judge0 gotchas (Task 10): `judge0.conf` must be readable by uid 1000 inside the containers, or Judge0 silently falls back to `localhost` for Postgres and Redis; CE 1.13.1 has JavaScript as id 63 (Node 12), not 93; use `base64_encoded=true`.
+
 ## Git and GitHub
 - Repo-local git email is `RmdanJrx@gmail.com`; the global one is a work address. Never change global config, and check `git log --format=%ae` before pushing.
 - `main` is protected: the CI checks "Lint, test and build (Node 24)" and "Amplify compatibility (Node 22)" must pass. Required checks match the job `name:` in `ci.yml`, so renaming a job means updating branch protection in the same change. Work on branches and merge through PRs.

@@ -48,6 +48,7 @@ Workspace skills (`SKILL.md` plus a `scripts/` folder), the documented place for
 | [`pr-checks`](skills/pr-checks/SKILL.md) | `npm run ci:watch`, `npm run sonar:issues` | Watches the CI run for the current commit; reports the Sonar quality gate and open issues |
 | [`art-pipeline`](skills/art-pipeline/SKILL.md) | `npm run art:generate`, `art:promote`, `art:check` | Generates candidates with Grok Imagine (dev only, cost cap), promotes picks to WebP, checks art and sound budgets, licenses and credits (`art:check` is part of `npm run check`) |
 | [`submission-guard`](skills/submission-guard/SKILL.md) | `npm run check:submission` | `/.kiro` tracked, LICENSE present, `.local/` ignored (also part of `npm run check`) |
+| [`judge0-ops`](skills/judge0-ops/SKILL.md) | `npm run judge0:start`, `judge0:stop`, `judge0:status` | Starts, stops or shows the Judge0 EC2 instance (Task 10); start waits for `/system_info` |
 
 ## hooks/
 | Hook | Trigger | What it does |
