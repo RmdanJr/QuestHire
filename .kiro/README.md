@@ -24,6 +24,19 @@ Everything Kiro uses to build QuestHire. This folder must stay committed (Kirowe
 | [`task-01-foundation-and-design-system`](specs/task-01-foundation-and-design-system) | done |
 | [`task-02-art-pipeline`](specs/task-02-art-pipeline) | art and sound delivered; requirements corrected after delivery, no design or tasks |
 | [`task-03-14-core-game-loop`](specs/task-03-14-core-game-loop) | built, verified on the PR preview |
+| [`task-03-llm-client-and-model-spike`](specs/task-03-llm-client-and-model-spike) | per-task spec, see its status line |
+| [`task-04-auth-guest-and-wardrobe`](specs/task-04-auth-guest-and-wardrobe) | per-task spec, see its status line |
+| [`task-05-summoning-circle`](specs/task-05-summoning-circle) | per-task spec, see its status line |
+| [`task-06-plan-and-dungeon-map`](specs/task-06-plan-and-dungeon-map) | per-task spec, see its status line |
+| [`task-07-battle-engine`](specs/task-07-battle-engine) | per-task spec, see its status line |
+| [`task-08-topic-learning-loop`](specs/task-08-topic-learning-loop) | per-task spec, see its status line |
+| [`task-09-gamification-and-progress`](specs/task-09-gamification-and-progress) | per-task spec, see its status line |
+| [`task-10-judge0-and-code-runner`](specs/task-10-judge0-and-code-runner) | per-task spec, see its status line |
+| [`task-11-problem-bank-and-algorithmic-encounter`](specs/task-11-problem-bank-and-algorithmic-encounter) | per-task spec, see its status line |
+| [`task-12-system-design-encounter`](specs/task-12-system-design-encounter) | per-task spec, see its status line |
+| [`task-13-live-coding-encounter`](specs/task-13-live-coding-encounter) | per-task spec, see its status line |
+| [`task-14-boss-fight-and-finale`](specs/task-14-boss-fight-and-finale) | per-task spec, see its status line |
+| [`task-15-polish-deploy-and-submission`](specs/task-15-polish-deploy-and-submission) | per-task spec, see its status line |
 
 New specs follow `task-NN-<name>` to match the roadmap.
 
