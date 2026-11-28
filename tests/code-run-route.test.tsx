@@ -180,8 +180,8 @@ describe("runCode (client)", () => {
   const problem = CODE_PROBLEMS[0];
   const summary = { compileError: null, outcomes: [], passed: 4, total: 4 };
   it("uses the server result when the route answers", async () => {
-    const f = vi.fn(async (_url: string, _init?: RequestInit) => Response.json({ ...summary, runner: "judge0" }));
-    expect(await runCode(problem, TWO_SUM, f as unknown as typeof fetch)).toMatchObject({ runner: "judge0", passed: 4 });
+    const f = vi.fn<typeof fetch>(async () => Response.json({ ...summary, runner: "judge0" }));
+    expect(await runCode(problem, TWO_SUM, f)).toMatchObject({ runner: "judge0", passed: 4 });
     expect(JSON.parse(String(f.mock.calls[0][1]?.body))).toEqual({ problemId: "two-sum", language: "javascript", source: TWO_SUM });
   });
   it.each([
