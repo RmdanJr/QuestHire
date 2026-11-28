@@ -1,0 +1,313 @@
+[
+  {
+    "id": "live-api",
+    "type": "live-coding",
+    "kind": "quiz",
+    "name": "Building Small Services",
+    "blurb": "Structure endpoints, validation and errors.",
+    "keywords": [
+      "api",
+      "rest",
+      "backend",
+      "service",
+      "node",
+      "endpoint",
+      "http"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Shape the contract",
+        "body": "Decide inputs, outputs and error cases before writing the handler."
+      },
+      {
+        "level": 2,
+        "title": "Validate at the edge",
+        "body": "Check input where it enters. Return clear 4xx errors, never crash on bad data."
+      },
+      {
+        "level": 3,
+        "title": "Keep logic pure",
+        "body": "Put business rules in plain functions so they are easy to test."
+      }
+    ],
+    "questions": [
+      {
+        "id": "la-1",
+        "level": 1,
+        "prompt": "HTTP status for invalid client input?",
+        "options": [
+          "200",
+          "400",
+          "500",
+          "302"
+        ],
+        "answer": 1,
+        "explanation": "4xx means the client erred."
+      },
+      {
+        "id": "la-2",
+        "level": 1,
+        "prompt": "A GET request should be:",
+        "options": [
+          "Used to delete data",
+          "Always cached forever",
+          "Safe and without side effects",
+          "Secret"
+        ],
+        "answer": 2,
+        "explanation": "GET reads, it does not change state."
+      },
+      {
+        "id": "la-3",
+        "level": 2,
+        "prompt": "Where should input validation happen?",
+        "options": [
+          "Only in the database",
+          "Never",
+          "Only in the UI",
+          "At the boundary where data enters"
+        ],
+        "answer": 3,
+        "explanation": "Reject bad data early."
+      },
+      {
+        "id": "la-4",
+        "level": 2,
+        "prompt": "Idempotent PUT means:",
+        "options": [
+          "Repeating it leaves the same final state",
+          "It can only run once",
+          "It is slow",
+          "It deletes data"
+        ],
+        "answer": 0,
+        "explanation": "Retries are safe."
+      },
+      {
+        "id": "la-5",
+        "level": 3,
+        "prompt": "Best way to structure a small service for live coding?",
+        "options": [
+          "One giant function",
+          "Pure functions for logic, a thin handler for I/O",
+          "Logic inside the router file only",
+          "Global mutable state everywhere"
+        ],
+        "answer": 1,
+        "explanation": "Separation makes testing and talking easy."
+      },
+      {
+        "id": "la-6",
+        "level": 3,
+        "prompt": "Handling an unexpected error in a handler:",
+        "options": [
+          "Return the stack trace",
+          "Crash the server",
+          "Return a safe 500 and log details internally",
+          "Ignore it"
+        ],
+        "answer": 2,
+        "explanation": "Do not leak internals."
+      }
+    ]
+  },
+  {
+    "id": "live-testing",
+    "type": "live-coding",
+    "kind": "quiz",
+    "name": "Tests and Debugging",
+    "blurb": "Write quick tests and find bugs under pressure.",
+    "keywords": [
+      "test",
+      "tdd",
+      "debug",
+      "quality",
+      "review",
+      "unit"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Test the happy path first",
+        "body": "One passing example proves the shape; then add edge cases."
+      },
+      {
+        "level": 2,
+        "title": "Debug methodically",
+        "body": "Reproduce, narrow down, form a hypothesis, check it. Say each step aloud."
+      },
+      {
+        "level": 3,
+        "title": "Read the error",
+        "body": "Read the full message and stack trace before changing code."
+      }
+    ],
+    "questions": [
+      {
+        "id": "lt-1",
+        "level": 1,
+        "prompt": "First step when you hit a bug?",
+        "options": [
+          "Reproduce it reliably",
+          "Rewrite everything",
+          "Blame the framework",
+          "Ignore it"
+        ],
+        "answer": 0,
+        "explanation": "You cannot fix what you cannot repeat."
+      },
+      {
+        "id": "lt-2",
+        "level": 1,
+        "prompt": "A unit test should be:",
+        "options": [
+          "Slow and shared-state",
+          "Fast and independent of other tests",
+          "Manual",
+          "Random"
+        ],
+        "answer": 1,
+        "explanation": "Isolation keeps results trustworthy."
+      },
+      {
+        "id": "lt-3",
+        "level": 2,
+        "prompt": "Which test case is often forgotten?",
+        "options": [
+          "Everything works",
+          "Large happy path",
+          "Empty or null input",
+          "The weather"
+        ],
+        "answer": 2,
+        "explanation": "Edges catch real bugs."
+      },
+      {
+        "id": "lt-4",
+        "level": 2,
+        "prompt": "While debugging live, you should:",
+        "options": [
+          "Silently change code",
+          "Randomly delete lines",
+          "Give up",
+          "Narrate your hypothesis and check it"
+        ],
+        "answer": 3,
+        "explanation": "The interviewer judges your process."
+      },
+      {
+        "id": "lt-5",
+        "level": 3,
+        "prompt": "A test fails intermittently. Likely cause?",
+        "options": [
+          "Shared state, timing or randomness",
+          "Solar flares",
+          "A typo in the test name",
+          "A wrong font"
+        ],
+        "answer": 0,
+        "explanation": "Flaky tests hide hidden dependencies."
+      },
+      {
+        "id": "lt-6",
+        "level": 3,
+        "prompt": "Best response when tests pass but behaviour seems wrong?",
+        "options": [
+          "Delete the tests",
+          "Add a test that captures the missing case",
+          "Assume it is fine",
+          "Rewrite in another language"
+        ],
+        "answer": 1,
+        "explanation": "Tests should describe intended behaviour."
+      }
+    ]
+  },
+  {
+    "id": "live-build",
+    "type": "live-coding",
+    "kind": "code",
+    "name": "Build and Defend",
+    "blurb": "Implement a small feature, then explain your design.",
+    "keywords": [
+      "pair",
+      "implement",
+      "feature",
+      "refactor",
+      "clean code",
+      "maintain"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Start simple",
+        "body": "Get a working version first, then improve naming and structure."
+      },
+      {
+        "level": 2,
+        "title": "Talk while typing",
+        "body": "Share your plan and trade-offs so the interviewer can follow."
+      },
+      {
+        "level": 3,
+        "title": "Defend, do not defend",
+        "body": "Explain why you chose this design, and welcome alternatives."
+      }
+    ],
+    "questions": [
+      {
+        "id": "lb-1",
+        "level": 1,
+        "prompt": "In live coding, a good first move is:",
+        "options": [
+          "Write the perfect solution silently",
+          "Ask to skip",
+          "Plan out loud, then implement the simplest version",
+          "Copy from memory"
+        ],
+        "answer": 2,
+        "explanation": "Interviewers evaluate communication and approach."
+      },
+      {
+        "id": "lb-2",
+        "level": 2,
+        "prompt": "Interviewer suggests a different approach. You:",
+        "options": [
+          "Dismiss it",
+          "Ignore it",
+          "Agree blindly",
+          "Weigh it openly and discuss trade-offs"
+        ],
+        "answer": 3,
+        "explanation": "Collaboration is scored."
+      },
+      {
+        "id": "lb-3",
+        "level": 2,
+        "prompt": "Naming matters because:",
+        "options": [
+          "Readers understand intent faster",
+          "It saves memory",
+          "It speeds code",
+          "It hides bugs"
+        ],
+        "answer": 0,
+        "explanation": "Clear names reduce explanation."
+      },
+      {
+        "id": "lb-4",
+        "level": 3,
+        "prompt": "Asked 'why this design?' you should:",
+        "options": [
+          "Say it just works",
+          "State the constraints, alternatives and the trade-off you chose",
+          "Say it is the only way",
+          "Say you copied it"
+        ],
+        "answer": 1,
+        "explanation": "Reasoned choices demonstrate seniority."
+      }
+    ]
+  }
+]

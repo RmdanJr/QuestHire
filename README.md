@@ -14,7 +14,17 @@ Built for the **Kiroween 2026 Costume Contest**. Every spooky element has a job:
 
 ## Status
 
-Work in progress. Task 1 (foundation and design system) is in place: the themed landing page, a component gallery at `/gallery`, the `/api/health` endpoint, and automated contrast checks. Game features land in later tasks.
+The core game loop is playable end to end, in the browser, with no account and no AWS needed:
+
+1. **Summoning circle** (`/summon`): paste or upload a resume (skills become editable badges), paste an invite email, pick the interview type, date and company, and optionally paste the job description.
+2. **Dungeon map** (`/campaign`): the plan spreads rooms over the days left, heavier topics first. Hourglass, readiness moon, level and streak sit on top.
+3. **Rooms** (`/campaign/room`): Scout (adaptive placement), Lore scrolls for gaps, Battle (candles are hit points), Mastery check. Code and design rooms use a code duel and a staged design studio.
+4. **Review chamber** (`/campaign/review`): missed questions wait for a second try.
+5. **Final boss** (`/campaign/boss`): questions from every room, weighted by the job description, then a "what to improve" report.
+
+All five interview types have content: screen, behavioral, system design, algorithmic coding and live coding. Progress is saved in the browser (`localStorage`).
+
+Not built yet: art and sound (Task 2), auth and a database, PDF resume parsing, the Bedrock model spike and IAM role (Task 3 needs AWS access), Judge0 on EC2 (Task 10), the Blind 75 dataset, and short-answer grading by a model. The `LLMClient`, Bedrock adapter and Judge0 client are written and tested but not wired to real infrastructure. See `.kiro/steering/roadmap.md`.
 
 ## Getting started
 
@@ -37,7 +47,7 @@ Open http://localhost:3000. The component kit is at http://localhost:3000/galler
 
 ## Stack
 
-Next.js (App Router, TypeScript), Tailwind, Framer Motion, Prisma + Postgres, Zod, Vitest and fast-check.
+Next.js (App Router, TypeScript), Tailwind, Framer Motion, Zod, Vitest and fast-check. Prisma + Postgres and the AWS Bedrock SDK are installed but optional.
 
 ## Accessibility
 
@@ -50,6 +60,7 @@ The `/.kiro` directory holds the steering files, hooks and specs used to build t
 ## Credits and licenses
 
 - Code: MIT, see [LICENSE](LICENSE).
-- Planned content sources, with attribution added when each is used:
-  - System design problems adapted from [system-design-primer](https://github.com/donnemartin/system-design-primer) by Donne Martin, licensed CC BY 4.0.
-  - Algorithm problems from the `newfacade/LeetCodeDataset` on Hugging Face, downloaded at setup and not committed to this repository.
+- Content sources:
+  - The Design Studio scenarios (paste service, social timeline, web crawler) follow ideas from the [system-design-primer](https://github.com/donnemartin/system-design-primer) by Donne Martin, licensed CC BY 4.0. The wording and rubrics are our own adaptation. Attribution is shown in the app.
+  - Interview questions, lore scrolls and the five coding problems are original to this project.
+  - Planned: algorithm problems from the `newfacade/LeetCodeDataset` on Hugging Face, downloaded at setup and not committed to this repository. Not used yet.

@@ -8,13 +8,20 @@ This file is the source of truth for the build plan. A new chat can be asked to 
 
 ## Current status (update this section)
 - **Deadline:** Kiroween 2026 submission, Dec 4, 2026, 2:00 PM PT (Costume Contest category).
-- **Done:** Task 1 (foundation and design system), plus CI hardening, SonarQube Cloud cleanup, coverage gate, and the first AWS Amplify deploy.
-- **Next:** Task 2 (art pipeline) or Task 3 (Bedrock LLM client and model spike). AWS access is ready for Task 3.
-- **Live app:** https://main.d1dlm8l72zqe87.amplifyapp.com (`/`, `/gallery`, `/api/health`).
+- **Done:** Task 1 (foundation and design system), CI hardening, SonarQube Cloud cleanup, coverage gate, the first AWS Amplify deploy, and (branch `feat/core-game-loop`) a playable core loop: Tasks 5, 6, 7, 8, 9 and 14 in full for all five interview types, plus reduced versions of 3, 4, 10, 11, 12 and 13. Details below.
+- **Reduced or partly built:**
+  - Task 3: `LLMClient`, Bedrock Converse adapter, Zod validate-and-retry wrapper, token cap and `/api/llm/critique` exist with mocked tests. Not done: model spike, IAM role, schema warm-up (need AWS access).
+  - Task 4: wardrobe takes pasted text or .txt/.md and extracts skills. Not done: auth, guest sessions, S3, PDF parsing.
+  - Task 10: Judge0 client and harness exist with mocked tests. Not done: EC2. Code runs in a browser Web Worker with a 2 s limit instead.
+  - Task 11: 3 original problems (not the Blind 75 dataset). Task 13: 2 original problems plus a defend quiz. Task 12: 3 primer-adapted scenarios graded by a keyword rubric, with optional AI critique.
+- **Not started:** Task 2 (art and sound), Task 15 (polish, demo video, write-up, submission).
+- **Next:** merge PR #5 (all checks green, preview verified), then Task 2 and Task 15. `effect` is pinned to 3.22.5 through `overrides` in `package.json` to fix GHSA-7589-6fvf-x4pw; remove the override once Prisma ships a patched `@prisma/config`.
+- **Live app:** https://main.d1dlm8l72zqe87.amplifyapp.com (`/`, `/gallery`, `/api/health`; new pages after the PR merges).
 - **Every PR gets** two required CI checks ("Lint, test and build (Node 24)" and "Amplify compatibility (Node 22)"), SonarQube Cloud and GitGuardian checks, and an Amplify preview at `https://pr-<number>.d1dlm8l72zqe87.amplifyapp.com` (deleted when the PR closes). A PR opened before previews existed needs a close and reopen to get one.
 
 ### What exists today
 - Next.js 16 (App Router, Cache Components on), TypeScript, Tailwind 4, Framer Motion, Prisma 7 (empty schema), Zod 4, Vitest 5 + fast-check.
+- Game rules in `src/lib/game/` (scheduler, staircase, mastery, XP, streak, readiness, battle, boss, campaign reducers), content in `src/lib/content/`, game components in `src/components/game/`, pages `/summon`, `/campaign`, `/campaign/room`, `/campaign/boss`, `/campaign/review`. State lives in `localStorage` through `GameProvider`.
 - Design tokens with contrast tests (`src/design`), component kit in `src/components/ui` (CandleHp, Hourglass, GrimoirePanel, RuneButton, MoonMeter, ScrollModal; meters are visually hidden native `<meter>` elements), landing page, `/gallery`, `/api/health`.
 - CI (`.github/workflows/ci.yml`), two jobs, both required by branch protection on `main`: **"Lint, test and build (Node 24)"** runs `npm ci --ignore-scripts`, Prisma generate, `npm run check` (typecheck, lint, tests with coverage gate, prisma validate, submission guard), prod `npm audit` and the build; **"Amplify compatibility (Node 22)"** runs the tests and build on Node 22, the version Amplify uses. Renaming a job means updating branch protection too. The optional SonarQube Cloud scan step needs a `SONAR_TOKEN` secret (not set yet).
 - Coverage gate in `vitest.config.mts`: statements 80, branches 80, functions 80, lines 85.

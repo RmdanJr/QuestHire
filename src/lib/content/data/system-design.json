@@ -1,0 +1,316 @@
+[
+  {
+    "id": "sd-requirements",
+    "type": "system-design",
+    "kind": "quiz",
+    "name": "Requirements and Estimates",
+    "blurb": "Clarify scope and do back-of-the-envelope math.",
+    "keywords": [
+      "design",
+      "architecture",
+      "scale",
+      "distributed",
+      "throughput",
+      "latency"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Ask first",
+        "body": "Split requirements into functional (what it does) and non-functional (scale, latency, availability) before drawing anything."
+      },
+      {
+        "level": 2,
+        "title": "Estimate",
+        "body": "Daily users times actions gives requests per day. Divide by about 100,000 seconds a day for average requests per second, then multiply by 2 to 3 for peak."
+      },
+      {
+        "level": 3,
+        "title": "State assumptions",
+        "body": "Write numbers on the board, round hard, and say which ones you would validate."
+      }
+    ],
+    "questions": [
+      {
+        "id": "sr-1",
+        "level": 1,
+        "prompt": "What should you do first in a system design interview?",
+        "options": [
+          "Draw the database",
+          "Pick a cloud vendor",
+          "Write code",
+          "Clarify requirements and scope"
+        ],
+        "answer": 3,
+        "explanation": "Scope drives every design choice."
+      },
+      {
+        "id": "sr-2",
+        "level": 1,
+        "prompt": "Which is a non-functional requirement?",
+        "options": [
+          "The service should respond within 200 ms",
+          "Users can post photos",
+          "Users can log in",
+          "Users can follow others"
+        ],
+        "answer": 0,
+        "explanation": "Latency is a quality attribute."
+      },
+      {
+        "id": "sr-3",
+        "level": 2,
+        "prompt": "10 million requests per day is about how many per second on average?",
+        "options": [
+          "About 10",
+          "About 100",
+          "About 10,000",
+          "About 1 million"
+        ],
+        "answer": 1,
+        "explanation": "10,000,000 / ~86,400 is roughly 115 per second."
+      },
+      {
+        "id": "sr-4",
+        "level": 2,
+        "prompt": "Why estimate peak load?",
+        "options": [
+          "Interviewers like numbers",
+          "To reduce cost to zero",
+          "Capacity must handle spikes, not just the average",
+          "To skip design"
+        ],
+        "answer": 2,
+        "explanation": "Peak is often 2 to 3 times average."
+      },
+      {
+        "id": "sr-5",
+        "level": 3,
+        "prompt": "A service stores 1 KB per record and gets 1 million new records a day. Storage per year?",
+        "options": [
+          "About 365 MB",
+          "About 36 TB",
+          "About 3 GB",
+          "About 365 GB"
+        ],
+        "answer": 3,
+        "explanation": "1 KB x 1M = 1 GB a day; x 365 is about 365 GB."
+      },
+      {
+        "id": "sr-6",
+        "level": 3,
+        "prompt": "The interviewer gives vague scope. Best response?",
+        "options": [
+          "Propose assumptions, confirm them, and move on",
+          "Wait for details",
+          "Refuse to proceed",
+          "Design everything"
+        ],
+        "answer": 0,
+        "explanation": "Show initiative with explicit assumptions."
+      }
+    ]
+  },
+  {
+    "id": "sd-storage",
+    "type": "system-design",
+    "kind": "quiz",
+    "name": "Data and Storage",
+    "blurb": "Pick stores, caches and partitioning schemes.",
+    "keywords": [
+      "database",
+      "sql",
+      "nosql",
+      "cache",
+      "redis",
+      "postgres",
+      "storage",
+      "sharding",
+      "replication"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "SQL or NoSQL",
+        "body": "SQL fits relational data and transactions. NoSQL fits huge scale with simple access patterns."
+      },
+      {
+        "level": 2,
+        "title": "Cache",
+        "body": "Cache read-heavy hot data. Pick a policy such as cache-aside and say how entries expire."
+      },
+      {
+        "level": 3,
+        "title": "Partition",
+        "body": "Shard by a key with even spread. Mention hot keys and replication for availability."
+      }
+    ],
+    "questions": [
+      {
+        "id": "ss-1",
+        "level": 1,
+        "prompt": "A cache is most useful for:",
+        "options": [
+          "Read-heavy, frequently reused data",
+          "Rarely read data",
+          "Write-only logs",
+          "One-time uploads"
+        ],
+        "answer": 0,
+        "explanation": "Caching pays when reads repeat."
+      },
+      {
+        "id": "ss-2",
+        "level": 1,
+        "prompt": "Which store suits strict transactions between accounts?",
+        "options": [
+          "A plain in-memory cache",
+          "A relational database",
+          "A CDN",
+          "A message queue"
+        ],
+        "answer": 1,
+        "explanation": "ACID transactions come from relational stores."
+      },
+      {
+        "id": "ss-3",
+        "level": 2,
+        "prompt": "What is 'cache-aside'?",
+        "options": [
+          "Cache writes to DB on its own",
+          "DB pushes to cache always",
+          "App checks the cache, reads the database on a miss and fills the cache",
+          "Cache never expires"
+        ],
+        "answer": 2,
+        "explanation": "The application manages the cache loading."
+      },
+      {
+        "id": "ss-4",
+        "level": 2,
+        "prompt": "Replication primarily improves:",
+        "options": [
+          "Write ordering",
+          "Disk size",
+          "Encryption",
+          "Availability and read capacity"
+        ],
+        "answer": 3,
+        "explanation": "Replicas serve reads and survive failures."
+      },
+      {
+        "id": "ss-5",
+        "level": 3,
+        "prompt": "What is a 'hot key' problem in sharding?",
+        "options": [
+          "One shard gets disproportionate traffic",
+          "Keys are too long",
+          "Keys are secret",
+          "Keys expire"
+        ],
+        "answer": 0,
+        "explanation": "Uneven distribution overloads a shard."
+      },
+      {
+        "id": "ss-6",
+        "level": 3,
+        "prompt": "Eventual consistency means:",
+        "options": [
+          "Writes are rejected",
+          "Replicas converge over time and reads may be stale",
+          "All reads are instantly fresh",
+          "Data is lost"
+        ],
+        "answer": 1,
+        "explanation": "A trade-off for availability and latency."
+      }
+    ]
+  },
+  {
+    "id": "sd-studio",
+    "type": "system-design",
+    "kind": "design",
+    "name": "The Design Studio",
+    "blurb": "Design a real system in stages and defend it.",
+    "keywords": [
+      "microservice",
+      "queue",
+      "kafka",
+      "load balanc",
+      "api",
+      "reliab",
+      "availability"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Stages",
+        "body": "Requirements, estimates, components, data model, then scale and trade-offs. Finish each stage before the next."
+      },
+      {
+        "level": 2,
+        "title": "Name the trade-off",
+        "body": "For each choice say what you gain and what you pay."
+      },
+      {
+        "level": 3,
+        "title": "Failure modes",
+        "body": "End with what breaks first and how you would detect and recover."
+      }
+    ],
+    "questions": [
+      {
+        "id": "sdz-1",
+        "level": 1,
+        "prompt": "In what order do you usually design?",
+        "options": [
+          "Scale first",
+          "Requirements, estimates, components, data, scale",
+          "Database first",
+          "UI first"
+        ],
+        "answer": 1,
+        "explanation": "Each stage builds on the last."
+      },
+      {
+        "id": "sdz-2",
+        "level": 2,
+        "prompt": "A load balancer mainly provides:",
+        "options": [
+          "Data storage",
+          "User auth",
+          "Spreading traffic and removing single points of failure",
+          "Code review"
+        ],
+        "answer": 2,
+        "explanation": "Distributing requests across servers."
+      },
+      {
+        "id": "sdz-3",
+        "level": 2,
+        "prompt": "A message queue helps by:",
+        "options": [
+          "Making calls faster",
+          "Removing the database",
+          "Encrypting data",
+          "Decoupling producers from slow consumers"
+        ],
+        "answer": 3,
+        "explanation": "Absorbs bursts and decouples services."
+      },
+      {
+        "id": "sdz-4",
+        "level": 3,
+        "prompt": "Best way to end a design answer?",
+        "options": [
+          "Review bottlenecks and failure modes",
+          "Stop abruptly",
+          "Redraw from scratch",
+          "Ask for the answer"
+        ],
+        "answer": 0,
+        "explanation": "Self-critique shows seniority."
+      }
+    ]
+  }
+]

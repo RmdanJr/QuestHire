@@ -21,6 +21,7 @@ Everything Kiro uses to build QuestHire. This folder must stay committed (Kirowe
 | Spec | Status |
 |---|---|
 | [`task-01-foundation-and-design-system`](specs/task-01-foundation-and-design-system) | done |
+| [`task-03-14-core-game-loop`](specs/task-03-14-core-game-loop) | built, verified on the PR preview |
 
 New specs follow `task-NN-<name>` to match the roadmap.
 

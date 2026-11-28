@@ -1,0 +1,314 @@
+[
+  {
+    "id": "algo-hashing",
+    "type": "algorithmic",
+    "kind": "quiz",
+    "name": "Arrays and Hash Maps",
+    "blurb": "Trade memory for time with hash maps and two pointers.",
+    "keywords": [
+      "algorithm",
+      "data structure",
+      "array",
+      "hash",
+      "string",
+      "leetcode",
+      "coding"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Hash map lookup",
+        "body": "A hash map gives average O(1) lookup. Use it to remember what you have seen."
+      },
+      {
+        "level": 2,
+        "title": "Two pointers",
+        "body": "On sorted arrays, move two pointers inward to find pairs in O(n)."
+      },
+      {
+        "level": 3,
+        "title": "Sliding window",
+        "body": "Keep a window and a running state. Grow the right edge, shrink the left when invalid."
+      }
+    ],
+    "questions": [
+      {
+        "id": "ah-1",
+        "level": 1,
+        "prompt": "Average time for a hash map lookup?",
+        "options": [
+          "O(n)",
+          "O(log n)",
+          "O(n log n)",
+          "O(1)"
+        ],
+        "answer": 3,
+        "explanation": "Hashing jumps to a bucket."
+      },
+      {
+        "id": "ah-2",
+        "level": 1,
+        "prompt": "Best structure to check 'seen before' quickly?",
+        "options": [
+          "Hash set",
+          "Array scan",
+          "Linked list",
+          "Stack"
+        ],
+        "answer": 0,
+        "explanation": "Sets give constant-time membership."
+      },
+      {
+        "id": "ah-3",
+        "level": 2,
+        "prompt": "Two Sum on an unsorted array in O(n) uses:",
+        "options": [
+          "Nested loops",
+          "A hash map of value to index",
+          "Sorting only",
+          "Recursion"
+        ],
+        "answer": 1,
+        "explanation": "Store complement lookups as you go."
+      },
+      {
+        "id": "ah-4",
+        "level": 2,
+        "prompt": "Two pointers fits best when the array is:",
+        "options": [
+          "Random",
+          "Empty",
+          "Sorted",
+          "A tree"
+        ],
+        "answer": 2,
+        "explanation": "Order lets you decide which pointer to move."
+      },
+      {
+        "id": "ah-5",
+        "level": 3,
+        "prompt": "Longest substring without repeating chars is best solved with:",
+        "options": [
+          "Brute-force all substrings in O(n^3)",
+          "Sorting the string",
+          "Binary search",
+          "A sliding window and a set or map"
+        ],
+        "answer": 3,
+        "explanation": "A window with a last-seen map gives O(n)."
+      },
+      {
+        "id": "ah-6",
+        "level": 3,
+        "prompt": "Group anagrams efficiently by:",
+        "options": [
+          "Using a sorted-string or count signature as the key",
+          "Comparing every pair",
+          "Reversing strings",
+          "Hashing length only"
+        ],
+        "answer": 0,
+        "explanation": "Same signature means same group."
+      }
+    ]
+  },
+  {
+    "id": "algo-complexity",
+    "type": "algorithmic",
+    "kind": "quiz",
+    "name": "Complexity and Patterns",
+    "blurb": "Analyse Big O and choose the right pattern.",
+    "keywords": [
+      "complexity",
+      "optimi",
+      "performance",
+      "recursion",
+      "tree",
+      "graph",
+      "dynamic"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Count the loops",
+        "body": "One loop is O(n), nested loops O(n^2). Halving each step is O(log n)."
+      },
+      {
+        "level": 2,
+        "title": "Space counts too",
+        "body": "Say your extra memory. A hash map adds O(n) space for faster time."
+      },
+      {
+        "level": 3,
+        "title": "Pick a pattern",
+        "body": "Sorted? binary search. Pairs? hash or two pointers. Tree? DFS or BFS. Overlapping subproblems? DP."
+      }
+    ],
+    "questions": [
+      {
+        "id": "ac-1",
+        "level": 1,
+        "prompt": "Binary search on a sorted array is:",
+        "options": [
+          "O(n)",
+          "O(1)",
+          "O(log n)",
+          "O(n^2)"
+        ],
+        "answer": 2,
+        "explanation": "Halves the range each step."
+      },
+      {
+        "id": "ac-2",
+        "level": 1,
+        "prompt": "Two nested loops over n items is:",
+        "options": [
+          "O(n)",
+          "O(log n)",
+          "O(1)",
+          "O(n^2)"
+        ],
+        "answer": 3,
+        "explanation": "n times n."
+      },
+      {
+        "id": "ac-3",
+        "level": 2,
+        "prompt": "BFS is typically used to:",
+        "options": [
+          "Find shortest paths in unweighted graphs",
+          "Sort arrays",
+          "Compute hashes",
+          "Balance trees"
+        ],
+        "answer": 0,
+        "explanation": "Level-by-level exploration."
+      },
+      {
+        "id": "ac-4",
+        "level": 2,
+        "prompt": "Recursion on a tree of height h uses stack space:",
+        "options": [
+          "O(1) always",
+          "O(h)",
+          "O(n^2)",
+          "O(2^n)"
+        ],
+        "answer": 1,
+        "explanation": "Depth of the call stack."
+      },
+      {
+        "id": "ac-5",
+        "level": 3,
+        "prompt": "Dynamic programming applies when:",
+        "options": [
+          "Data is sorted",
+          "Input is small",
+          "There are overlapping subproblems and optimal substructure",
+          "Graph has cycles"
+        ],
+        "answer": 2,
+        "explanation": "Memoise repeated work."
+      },
+      {
+        "id": "ac-6",
+        "level": 3,
+        "prompt": "Which sort is O(n log n) worst case?",
+        "options": [
+          "Bubble sort",
+          "Naive quick sort",
+          "Insertion sort",
+          "Merge sort"
+        ],
+        "answer": 3,
+        "explanation": "Merge sort splits evenly always."
+      }
+    ]
+  },
+  {
+    "id": "algo-duel",
+    "type": "algorithmic",
+    "kind": "code",
+    "name": "The Code Duel",
+    "blurb": "Solve real problems against hidden tests.",
+    "keywords": [
+      "python",
+      "javascript",
+      "typescript",
+      "java",
+      "implementation",
+      "coding"
+    ],
+    "lore": [
+      {
+        "level": 1,
+        "title": "Restate and test",
+        "body": "Restate the problem, walk through the sample, then write code."
+      },
+      {
+        "level": 2,
+        "title": "Edge cases",
+        "body": "Empty input, one element, duplicates and large values."
+      },
+      {
+        "level": 3,
+        "title": "Explain as you go",
+        "body": "Say the complexity and why before you finish."
+      }
+    ],
+    "questions": [
+      {
+        "id": "ad-1",
+        "level": 1,
+        "prompt": "Before coding, you should:",
+        "options": [
+          "Start typing immediately",
+          "Ask for the answer",
+          "Skip edge cases",
+          "Restate the problem and confirm examples"
+        ],
+        "answer": 3,
+        "explanation": "Alignment prevents wasted work."
+      },
+      {
+        "id": "ad-2",
+        "level": 2,
+        "prompt": "Which edge case matters for most array problems?",
+        "options": [
+          "Empty or single-element input",
+          "Very long names",
+          "Unicode",
+          "Time zones"
+        ],
+        "answer": 0,
+        "explanation": "Boundaries break naive loops."
+      },
+      {
+        "id": "ad-3",
+        "level": 2,
+        "prompt": "Your solution passes samples but fails hidden tests. First check:",
+        "options": [
+          "The editor",
+          "Edge cases and constraints",
+          "The font",
+          "Your internet"
+        ],
+        "answer": 1,
+        "explanation": "Hidden tests probe boundaries."
+      },
+      {
+        "id": "ad-4",
+        "level": 3,
+        "prompt": "After solving, what adds the most value?",
+        "options": [
+          "Say nothing",
+          "Rewrite from scratch",
+          "State time and space complexity and discuss improvements",
+          "Hide the code"
+        ],
+        "answer": 2,
+        "explanation": "Analysis completes the answer."
+      }
+    ]
+  }
+]
