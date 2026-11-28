@@ -37,7 +37,7 @@ function BossDoor({ company, sealed }: Readonly<{ company: string; sealed: boole
   return (
     <div className={`relative mx-auto w-40 sm:w-48 ${sealed ? "opacity-70 grayscale-[40%]" : ""}`}>
       <Art id="boss-door" alt="" />
-      <span className="absolute inset-x-[22%] top-[21%] truncate rounded-sm bg-void/60 px-1 py-0.5 font-display text-xs font-semibold uppercase tracking-wider text-candle sm:text-sm">
+      <span className="absolute inset-x-[30%] top-[27%] truncate text-center rounded-sm bg-void/60 px-1 py-0.5 font-display text-xs font-semibold uppercase tracking-wider text-candle sm:text-sm">
         {company}
       </span>
     </div>
