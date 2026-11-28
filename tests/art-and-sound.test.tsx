@@ -1,13 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Art } from "@/components/art/Art";
 import { SceneBackground } from "@/components/art/SceneBackground";
 import { SoundProvider, useSound } from "@/components/sound/SoundProvider";
-import { SoundToggle } from "@/components/sound/SoundToggle";
 import { allArt, artInfo, costumeFor, guardianArt } from "@/lib/art";
 import { INTERVIEW_TYPES } from "@/lib/game/types";
-import { loadSoundPref, saveSoundPref, SOUND_PREF_KEY, soundFile } from "@/lib/sound";
+import { soundFile } from "@/lib/sound";
 
 vi.mock("@/lib/art/ready.json", () => ({
   default: {
@@ -81,42 +80,30 @@ describe("Art component", () => {
   });
 });
 
-describe("sound preference", () => {
-  it("is off by default and remembers the choice", () => {
-    const data = new Map<string, string>();
-    const store = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) };
-    expect(loadSoundPref(store)).toBe(false);
-    saveSoundPref(store, true);
-    expect(data.get(SOUND_PREF_KEY)).toBe("on");
-    expect(loadSoundPref(store)).toBe(true);
-  });
-
-  it("survives blocked storage and knows every file", () => {
-    const blocked = { getItem: () => { throw new Error("x"); }, setItem: () => { throw new Error("x"); } };
-    expect(loadSoundPref(blocked)).toBe(false);
-    expect(() => saveSoundPref(blocked, true)).not.toThrow();
+describe("sound files", () => {
+  it("knows every file and rejects unknown ids", () => {
     expect(soundFile("ambient")).toBe("/sound/ambient.mp3");
     expect(() => soundFile("nope" as never)).toThrow("Unknown sound");
   });
 });
 
-describe("SoundProvider and toggle", () => {
-  const created: { src: string; loop: boolean; volume: number; play: ReturnType<typeof vi.fn>; pause: ReturnType<typeof vi.fn> }[] = [];
+describe("SoundProvider", () => {
+  type Fake = { src: string; loop: boolean; volume: number; play: ReturnType<typeof vi.fn>; pause: ReturnType<typeof vi.fn> };
+  const created: Fake[] = [];
 
-  beforeEach(() => {
+  function stubAudio(play: () => Promise<void>) {
     created.length = 0;
-    window.localStorage.clear();
     class FakeAudio {
       loop = false;
       volume = 1;
-      play = vi.fn(() => Promise.reject(new Error("autoplay blocked")));
+      play = vi.fn(play);
       pause = vi.fn();
       constructor(public src: string) {
-        created.push(this);
+        created.push(this as unknown as Fake);
       }
     }
     vi.stubGlobal("Audio", FakeAudio);
-  });
+  }
   afterEach(() => vi.unstubAllGlobals());
 
   function Player() {
@@ -124,56 +111,49 @@ describe("SoundProvider and toggle", () => {
     return <button type="button" onClick={() => play("correct")}>ding</button>;
   }
 
-  it("plays nothing while off, starts the ambient loop when turned on and stops it when off", async () => {
+  it("starts the ambient loop right away when the browser allows it and never pauses on tab switch", async () => {
+    stubAudio(() => Promise.resolve());
     const user = userEvent.setup();
-    render(<SoundProvider><SoundToggle /><Player /></SoundProvider>);
-    const toggle = screen.getByRole("button", { name: /sound off/i });
-    expect(toggle).toHaveAttribute("aria-pressed", "false");
-    await user.click(screen.getByRole("button", { name: "ding" }));
-    expect(created).toHaveLength(0);
-
-    await user.click(toggle);
-    expect(screen.getByRole("button", { name: /sound on/i })).toHaveAttribute("aria-pressed", "true");
-    expect(window.localStorage.getItem(SOUND_PREF_KEY)).toBe("on");
+    const { unmount } = render(<SoundProvider><Player /></SoundProvider>);
     const ambient = created[0];
     expect(ambient).toMatchObject({ src: "/sound/ambient.mp3", loop: true, volume: 0.25 });
-    expect(ambient.play).toHaveBeenCalled();
-
-    await user.click(screen.getByRole("button", { name: "ding" }));
-    expect(created[1].src).toBe("/sound/correct.mp3");
+    expect(ambient.play).toHaveBeenCalledTimes(1);
 
     Object.defineProperty(document, "hidden", { configurable: true, value: true });
     document.dispatchEvent(new Event("visibilitychange"));
-    expect(ambient.pause).toHaveBeenCalled();
+    expect(ambient.pause).not.toHaveBeenCalled();
     Object.defineProperty(document, "hidden", { configurable: true, value: false });
-    document.dispatchEvent(new Event("visibilitychange"));
+
+    await user.click(screen.getByRole("button", { name: "ding" }));
+    expect(created[1]).toMatchObject({ src: "/sound/correct.mp3", volume: 0.6 });
+    expect(created[1].play).toHaveBeenCalled();
+
+    unmount();
+    expect(ambient.pause).toHaveBeenCalled();
+  });
+
+  it("waits for the first user gesture when autoplay is blocked, then stops listening", async () => {
+    let allowed = false;
+    stubAudio(() => (allowed ? Promise.resolve() : Promise.reject(new Error("NotAllowedError"))));
+    render(<SoundProvider><Player /></SoundProvider>);
+    const ambient = created[0];
+    await vi.waitFor(() => expect(ambient.play).toHaveBeenCalledTimes(1));
+
+    allowed = true;
+    window.dispatchEvent(new Event("pointerdown"));
+    await vi.waitFor(() => expect(ambient.play).toHaveBeenCalledTimes(2));
+    window.dispatchEvent(new Event("keydown"));
+    await Promise.resolve();
     expect(ambient.play).toHaveBeenCalledTimes(2);
-
-    await user.click(screen.getByRole("button", { name: /sound on/i }));
-    expect(ambient.pause).toHaveBeenCalledTimes(2);
   });
 
-  it("restores a saved choice and copes with play() throwing", async () => {
-    window.localStorage.setItem(SOUND_PREF_KEY, "on");
-    class ThrowingAudio {
-      loop = false;
-      volume = 1;
-      pause = vi.fn();
-      play() { throw new Error("not implemented"); }
-    }
-    vi.stubGlobal("Audio", ThrowingAudio);
-    render(<SoundProvider><SoundToggle /></SoundProvider>);
-    expect(await screen.findByRole("button", { name: /sound on/i })).toBeInTheDocument();
-  });
-
-  it("works without a provider as a silent default", () => {
+  it("offers a silent default outside the provider and has no toggle", () => {
     function Bare() {
-      const { enabled, play, setEnabled } = useSound();
-      play("wrong");
-      setEnabled(true);
-      return <p>{enabled ? "on" : "off"}</p>;
+      useSound().play("wrong");
+      return <p>quiet</p>;
     }
     render(<Bare />);
-    expect(screen.getByText("off")).toBeInTheDocument();
+    expect(screen.getByText("quiet")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /sound/i })).toBeNull();
   });
 });

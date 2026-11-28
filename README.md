@@ -24,7 +24,7 @@ The core game loop is playable end to end, in the browser, with no account and n
 
 All five interview types have content: screen, behavioral, system design, algorithmic coding and live coding. Progress is saved in the browser (`localStorage`).
 
-Art and sound are in: 26 illustrations made with xAI Grok Imagine and curated for the game, plus CC0 sound effects and an ambient loop behind a header toggle (off by default). See [CREDITS.md](CREDITS.md).
+Art and sound are in: 26 illustrations made with xAI Grok Imagine and curated for the game, plus CC0 sound effects and an ambient loop. Sound is always on: browsers only allow audio after the first click or key press, and the loop keeps playing in background tabs. See [CREDITS.md](CREDITS.md).
 
 Not built yet: auth and a database, text recognition for scanned PDFs, the Bedrock model spike and IAM role (Task 3 needs AWS access), Judge0 on EC2 (Task 10), the Blind 75 dataset, and short-answer grading by a model. The `LLMClient`, Bedrock adapter and Judge0 client are written and tested but not wired to real infrastructure. See `.kiro/steering/roadmap.md`.
 

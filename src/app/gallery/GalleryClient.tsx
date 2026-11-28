@@ -98,17 +98,14 @@ export function GalleryClient() {
 }
 
 function SoundBoard() {
-  const { enabled, setEnabled, play } = useSound();
+  const { play } = useSound();
   const effects = soundManifest.sounds.filter((s) => s.id !== "ambient");
   return (
     <section aria-labelledby="sound-heading" className="mt-14">
       <h2 id="sound-heading" className="text-2xl font-bold text-candle">Sound</h2>
       <p className="mt-1 text-parchment-dim">
-        Off by default. {enabled ? "The ambient loop is playing." : "Turn sound on to hear the effects and the ambient loop."} All files are CC0.
+        Sound is always on. The ambient loop starts with your first click or key press. All files are CC0.
       </p>
-      {enabled ? null : (
-        <RuneButton className="mt-4" onClick={() => setEnabled(true)}>Turn sound on</RuneButton>
-      )}
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {effects.map((s) => (
           <li key={s.id} className="flex items-center justify-between gap-3 rounded-md border border-crypt-border bg-crypt p-3">
@@ -116,7 +113,7 @@ function SoundBoard() {
               {s.use}
               <span className="block text-xs text-parchment-dim">{s.source} by {s.author}</span>
             </span>
-            <RuneButton variant="ghost" disabled={!enabled} onClick={() => play(s.id as SoundEffect)}>
+            <RuneButton variant="ghost" onClick={() => play(s.id as SoundEffect)}>
               Play<span className="sr-only"> {s.use}</span>
             </RuneButton>
           </li>
