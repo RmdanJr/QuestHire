@@ -13,25 +13,24 @@ type SoundContextValue = {
 
 const SoundContext = createContext<SoundContextValue>({ enabled: false, setEnabled: () => {}, play: () => {} });
 
-function safePlay(audio: HTMLAudioElement) {
+/** Autoplay rules can reject play(), and some environments throw. A missed sound is never worth an error. */
+async function safePlay(audio: HTMLAudioElement): Promise<void> {
   try {
-    const result = audio.play();
-    // Autoplay rules can reject play(); a missed sound is never an error worth showing.
-    if (result && typeof result.catch === "function") result.catch(() => {});
+    await audio.play();
   } catch {
-    // Some environments (tests, old browsers) do not implement media playback.
+    // Ignored on purpose: sound is decoration.
   }
 }
 
 /** Sound is off by default, remembered per browser, and never loads files until turned on. */
 export function SoundProvider({ children }: Readonly<{ children: ReactNode }>) {
-  const [enabled, setEnabledState] = useState(false);
+  const [enabled, setEnabled] = useState(false);
   const ambient = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     // Reading browser storage has to happen after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setEnabledState(loadSoundPref(window.localStorage));
+    setEnabled(loadSoundPref(window.localStorage));
   }, []);
 
   useEffect(() => {
@@ -46,14 +45,17 @@ export function SoundProvider({ children }: Readonly<{ children: ReactNode }>) {
       ambient.current = audio;
     }
     const loop = ambient.current;
-    safePlay(loop);
-    const onVisibility = () => (document.hidden ? loop.pause() : safePlay(loop));
+    void safePlay(loop);
+    const onVisibility = () => {
+      if (document.hidden) loop.pause();
+      else void safePlay(loop);
+    };
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [enabled]);
 
-  const setEnabled = useCallback((on: boolean) => {
-    setEnabledState(on);
+  const choose = useCallback((on: boolean) => {
+    setEnabled(on);
     saveSoundPref(window.localStorage, on);
   }, []);
 
@@ -62,12 +64,12 @@ export function SoundProvider({ children }: Readonly<{ children: ReactNode }>) {
       if (!enabled) return;
       const audio = new Audio(soundFile(id));
       audio.volume = EFFECT_VOLUME;
-      safePlay(audio);
+      void safePlay(audio);
     },
     [enabled],
   );
 
-  const value = useMemo(() => ({ enabled, setEnabled, play }), [enabled, setEnabled, play]);
+  const value = useMemo(() => ({ enabled, setEnabled: choose, play }), [enabled, choose, play]);
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
 }
 

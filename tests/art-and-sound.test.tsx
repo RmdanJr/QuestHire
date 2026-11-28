@@ -61,7 +61,8 @@ describe("Art component", () => {
 
   it("shows a labelled placeholder until art exists, hidden when decorative, nothing for unknown ids", () => {
     const { container } = render(<><Art id="boss-door" /><Art id="relic" alt="" /><Art id="nope" /></>);
-    expect(screen.getByRole("img", { name: /carved door/ })).not.toHaveAttribute("src");
+    expect(screen.getByText(/carved door/)).toHaveClass("sr-only");
+    expect(screen.queryByRole("img")).toBeNull();
     expect(container.querySelectorAll('[aria-hidden="true"]').length).toBeGreaterThanOrEqual(1);
   });
 

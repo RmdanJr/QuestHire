@@ -17,10 +17,10 @@ export function LoreReader({ scrolls, gaps, onDone }: Readonly<Props>) {
   const relevant = gaps.length > 0 ? scrolls.filter((s) => gaps.includes(s.level)) : scrolls;
   const list = relevant.length > 0 ? relevant : scrolls;
   const { play } = useSound();
-  const [index, setIndexState] = useState(0);
-  const setIndex = (n: number) => {
+  const [index, setIndex] = useState(0);
+  const turnTo = (n: number) => {
     play("page");
-    setIndexState(n);
+    setIndex(n);
   };
   const scroll = list[index];
   if (!scroll) return null;
@@ -33,11 +33,11 @@ export function LoreReader({ scrolls, gaps, onDone }: Readonly<Props>) {
       <h3 className="mt-2 text-xl font-semibold text-candle">{scroll.title}</h3>
       <p className="mt-3 text-lg text-parchment">{scroll.body}</p>
       <div className="mt-6 flex gap-3">
-        {index > 0 ? <RuneButton variant="ghost" onClick={() => setIndex(index - 1)}>Previous</RuneButton> : null}
+        {index > 0 ? <RuneButton variant="ghost" onClick={() => turnTo(index - 1)}>Previous</RuneButton> : null}
         {isLast ? (
           <RuneButton onClick={onDone}>Go to battle</RuneButton>
         ) : (
-          <RuneButton onClick={() => setIndex(index + 1)}>Next scroll</RuneButton>
+          <RuneButton onClick={() => turnTo(index + 1)}>Next scroll</RuneButton>
         )}
       </div>
     </GrimoirePanel>

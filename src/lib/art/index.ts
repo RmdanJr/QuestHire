@@ -49,7 +49,8 @@ const COSTUMES: { id: string; words: RegExp }[] = [
   { id: "costume-manager", words: /\b(lead|manager|head|director|principal|staff|architect|vp|cto)\b/i },
   { id: "costume-data", words: /\b(data|ml|machine learning|ai|analyst|scientist|analytics)\b/i },
   { id: "costume-frontend", words: /\b(front[- ]?end|ui|ux|design(er)?|web|mobile|ios|android)\b/i },
-  { id: "costume-backend", words: /\b(back[- ]?end|platform|infra(structure)?|devops|sre|cloud|systems?|api|full[- ]?stack|software|engineer|developer)\b/i },
+  { id: "costume-backend", words: /\b(back[- ]?end|platform|infra(structure)?|devops|sre|cloud|systems?|api)\b/i },
+  { id: "costume-backend", words: /\b(full[- ]?stack|software|engineer|developer|programmer)\b/i },
 ];
 
 /** The wardrobe costume for a role title. More specific roles win over the generic engineer match. */

@@ -22,14 +22,9 @@ export function Art({ id, className, alt, eager = false, sizes = "(min-width: 76
   const frame = ["overflow-hidden rounded-md border border-crypt-border bg-crypt-raised", className].filter(Boolean).join(" ");
   if (!info.src) {
     return (
-      <div
-        className={`${frame} flex items-center justify-center`}
-        style={{ aspectRatio: `${info.width} / ${info.height}` }}
-        role={label ? "img" : undefined}
-        aria-label={label || undefined}
-        aria-hidden={label ? undefined : true}
-      >
+      <div className={`${frame} flex items-center justify-center`} style={{ aspectRatio: `${info.width} / ${info.height}` }}>
         <span aria-hidden="true" className="font-display text-3xl text-crypt-border">✦</span>
+        {label ? <span className="sr-only">{label}</span> : null}
       </div>
     );
   }
