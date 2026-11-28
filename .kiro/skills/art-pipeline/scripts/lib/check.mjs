@@ -7,6 +7,14 @@ import { OUTPUT, TOTAL_ART_BUDGET_BYTES } from "./prompts.mjs";
 const KINDS = Object.keys(OUTPUT);
 const ALLOWED_SOUND_LICENSES = ["CC0-1.0"];
 
+/** Requirement 3.6: minimum committed images (the shipped set has 26). */
+export const MIN_ART_IMAGES = 26;
+/** Requirements 3.2 to 3.5: one costume per role, the Archivist, the boss door, a map and a battle backdrop. */
+export const REQUIRED_ART_IDS = [
+  "costume-backend", "costume-frontend", "costume-data", "costume-manager", "costume-generic",
+  "archivist", "boss-door", "bg-map", "bg-battle",
+];
+
 /**
  * @param {{
  *   manifest: { assets: { id: string, kind: string, aspect: string, alt: string, subject: string }[] },
@@ -27,6 +35,13 @@ export function findAssetProblems({ manifest, ready, sounds, fileSize, credits }
     if (!KINDS.includes(a.kind)) problems.push(`${a.id}: unknown kind "${a.kind}"`);
     if (!a.subject || a.subject.length < 20) problems.push(`${a.id}: subject prompt is missing or too short`);
     if (a.kind !== "scene" && !a.alt && !a.id.startsWith("room-")) problems.push(`${a.id}: needs alt text`);
+  }
+
+  for (const id of REQUIRED_ART_IDS) {
+    if (!ids.includes(id)) problems.push(`Set coverage: manifest lacks "${id}"`);
+  }
+  if (manifest.assets.length < MIN_ART_IMAGES) {
+    problems.push(`Set coverage: ${manifest.assets.length} images, at least ${MIN_ART_IMAGES} required`);
   }
 
   let total = 0;

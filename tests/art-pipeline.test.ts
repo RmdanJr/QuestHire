@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { checkAssets } from "../.kiro/skills/art-pipeline/scripts/check-assets.mjs";
-import { findAssetProblems } from "../.kiro/skills/art-pipeline/scripts/lib/check.mjs";
+import { findAssetProblems, MIN_ART_IMAGES, REQUIRED_ART_IDS } from "../.kiro/skills/art-pipeline/scripts/lib/check.mjs";
 import {
   buildPrompt, estimateCost, NEGATIVE, OUTPUT, parseArgs, selectAssets, STYLE, ticksToUsd,
 } from "../.kiro/skills/art-pipeline/scripts/lib/prompts.mjs";
@@ -46,8 +46,13 @@ describe("prompts", () => {
 
 type Facts = Parameters<typeof findAssetProblems>[0];
 
+const fullSet = (): Facts["manifest"]["assets"] => [
+  "hero", ...REQUIRED_ART_IDS,
+  ...Array.from({ length: MIN_ART_IMAGES - REQUIRED_ART_IDS.length - 1 }, (_, i) => `extra-${i}`),
+].map((id) => ({ id, kind: "portrait", aspect: "3:4", alt: "A hero", subject: "a brave hero holding a lantern" }));
+
 const base = (): Facts => ({
-  manifest: { assets: [{ id: "hero", kind: "portrait", aspect: "3:4", alt: "A hero", subject: "a brave hero holding a lantern" }] },
+  manifest: { assets: fullSet() },
   ready: { assets: [{ id: "hero", file: "/art/hero.webp", model: "m", chosen: "1" }] },
   sounds: { sounds: [{ id: "s", file: "/sound/s.mp3", license: "CC0-1.0", url: "https://x/s", author: "k" }] },
   credits: "AI-generated art. Sound from https://x/s",
@@ -60,6 +65,21 @@ const base = (): Facts => ({
 describe("findAssetProblems", () => {
   it("passes a healthy set", () => {
     expect(findAssetProblems(base())).toEqual([]);
+  });
+
+  it.each(REQUIRED_ART_IDS)("fails when %s is missing from the set", (id) => {
+    const facts = base();
+    facts.manifest.assets = facts.manifest.assets.map((a) => (a.id === id ? { ...a, id: "renamed" } : a));
+    expect(findAssetProblems(facts)).toContain(`Set coverage: manifest lacks "${id}"`);
+  });
+
+  it("fails below the minimum image count and passes at it", () => {
+    const facts = base();
+    expect(facts.manifest.assets).toHaveLength(MIN_ART_IMAGES);
+    facts.manifest.assets.pop();
+    expect(findAssetProblems(facts)).toContain(
+      `Set coverage: ${MIN_ART_IMAGES - 1} images, at least ${MIN_ART_IMAGES} required`,
+    );
   });
 
   it("flags manifest problems", () => {
@@ -130,5 +150,40 @@ describe("checkAssets on disk", () => {
     const problems = checkAssets(dir);
     expect(problems).toContain("CREDITS.md must say the art is AI-generated");
     expect(problems.some((p: string) => p.endsWith("is missing"))).toBe(true);
+  });
+});
+
+import fc from "fast-check";
+
+describe("manifest round trip", () => {
+  const word = fc.stringMatching(/^[a-z][a-z0-9-]{2,12}$/);
+  const entry = fc.record({
+    kind: fc.constantFrom("portrait", "scene", "icon"),
+    aspect: fc.constantFrom("3:4", "16:9", "1:1"),
+    alt: word,
+    subject: fc.stringMatching(/^[a-z ]{20,60}$/),
+  });
+  const validFacts = fc.uniqueArray(word, { minLength: 1, maxLength: 8 }).chain((ids) =>
+    fc.tuple(...ids.map(() => entry)).map((entries): Facts => ({
+      manifest: { assets: ids.map((id, i) => ({ id, ...entries[i] })) },
+      ready: { assets: ids.map((id) => ({ id, file: `/art/${id}.webp`, model: "m", chosen: "1" })) },
+      sounds: { sounds: [{ id: "s", file: "/sound/s.mp3", license: "CC0-1.0", url: "https://x/s", author: "k" }] },
+      credits: "AI-generated art. Sound from https://x/s",
+      fileSize: (p: string): number | null => (p.startsWith("/art/") ? 1000 : p === "/sound/s.mp3" ? 10 : null),
+    })),
+  );
+
+  // Feature: art-pipeline, round trip. Validates: Requirements 9.6
+  it("serializes, parses and validates to an equal manifest", () => {
+    fc.assert(
+      fc.property(validFacts, (facts) => {
+        const parsed = JSON.parse(JSON.stringify(facts.manifest));
+        expect(parsed).toEqual(facts.manifest);
+        // Set coverage (requirements 3.2 to 3.6) is tested separately; this checks the per-entry rules.
+        const problems = findAssetProblems({ ...facts, manifest: parsed }).filter((p: string) => !p.startsWith("Set coverage:"));
+        expect(problems).toEqual([]);
+      }),
+      { numRuns: 100 },
+    );
   });
 });
