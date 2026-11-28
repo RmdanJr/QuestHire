@@ -20,6 +20,9 @@ One style for every image so the set reads as one storybook. The prompt template
 | `scene` | 16:9 | up to 1600 px wide WebP (1280 from 1K output) | Wide establishing shot, darker in the center and top so overlaid text stays readable |
 | `icon` | 1:1 | 256 px WebP | Single object, centered, plain dark background |
 
+## App icon
+`app-icon` is the brand mark: an amber flame in a keyhole on a purple medallion with a teal rim. Judge candidates at 16 and 32 px, not full size. Rebuild the tab and home-screen icons with `npm run art:icons -- <n>`.
+
 ## Rules
 - Scenes sit behind text under a dark overlay (`SceneBackground`), so contrast comes from the tokens, not the image. Never put text inside images; the boss door plaque is blank and the app overlays the company name.
 - Decorative scenes use empty `alt`. Portraits and icons that carry meaning have `alt` text in the manifest.

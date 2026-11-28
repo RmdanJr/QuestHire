@@ -20,6 +20,7 @@
     "postinstall": "prisma generate",
     "art:generate": "node --env-file-if-exists=.local/xai.env .kiro/skills/art-pipeline/scripts/generate.mjs",
     "art:promote": "node .kiro/skills/art-pipeline/scripts/promote.mjs",
+    "art:icons": "node .kiro/skills/art-pipeline/scripts/make-icons.mjs",
     "art:check": "node .kiro/skills/art-pipeline/scripts/check-assets.mjs"
   },
   "dependencies": {

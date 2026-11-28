@@ -1,6 +1,15 @@
 {
   "assets": [
     {
+      "id": "app-icon",
+      "file": "/art/app-icon.webp",
+      "width": 256,
+      "height": 256,
+      "model": "grok-imagine-image-2.0",
+      "chosen": "2",
+      "generatedOn": "2026-11-28"
+    },
+    {
       "id": "archivist",
       "file": "/art/archivist.webp",
       "width": 768,
