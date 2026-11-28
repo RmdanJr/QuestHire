@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { GrimoirePanel, RuneButton } from "@/components/ui";
 import type { CodeProblem } from "@/lib/content/problems";
-import { runInWorker } from "@/lib/code-runner/worker";
-import type { RunSummary } from "@/lib/code-runner/types";
+import { runCode, type RunOutcome } from "@/lib/code-runner/run";
 
 type Props = {
   problems: readonly CodeProblem[];
@@ -12,12 +11,12 @@ type Props = {
   onSolved: (solved: number) => void;
 };
 
-/** Code editor and test runner. Code runs in a Web Worker in the browser, with a 2 second limit. */
+/** Code editor and test runner. Code runs on the Judge0 server when it is awake, otherwise in a browser Web Worker with a 2 second limit. */
 export function CodeDuel({ problems, onSolved }: Readonly<Props>) {
   const [index, setIndex] = useState(0);
   const [sources, setSources] = useState<Record<string, string>>({});
   const [solved, setSolved] = useState<string[]>([]);
-  const [result, setResult] = useState<RunSummary | null>(null);
+  const [result, setResult] = useState<RunOutcome | null>(null);
   const [running, setRunning] = useState(false);
   const [hint, setHint] = useState(false);
 
@@ -28,7 +27,7 @@ export function CodeDuel({ problems, onSolved }: Readonly<Props>) {
 
   async function run() {
     setRunning(true);
-    const summary = await runInWorker(source, problem.functionName, problem.tests);
+    const summary = await runCode(problem, source);
     setResult(summary);
     setRunning(false);
     if (!summary.compileError && summary.passed === summary.total && !solved.includes(problem.id)) {
@@ -76,6 +75,9 @@ export function CodeDuel({ problems, onSolved }: Readonly<Props>) {
       {hint ? <p className="mt-3 text-ghost">Hint: {problem.hint}</p> : null}
       {result ? (
         <output className="mt-4 block">
+          <p className="text-sm text-parchment-dim">
+            Ran on: {result.runner === "judge0" ? "Judge0 server" : "your browser (Web Worker)"}
+          </p>
           {result.compileError ? (
             <p className="text-blood">Error: {result.compileError}</p>
           ) : (
