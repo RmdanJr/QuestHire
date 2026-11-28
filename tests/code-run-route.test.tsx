@@ -79,13 +79,13 @@ describe("SlidingWindowLimiter", () => {
     expect(l.allow("a", 1260)).toBe(false);
   });
   it("never allows more than the limit within one window (property)", () => {
-    fc.assert(
+    expect(() => fc.assert(
       fc.property(fc.array(fc.integer({ min: 0, max: 5000 }), { maxLength: 60 }), fc.integer({ min: 1, max: 8 }), (times, limit) => {
         const l = new SlidingWindowLimiter(limit, 1000);
         const allowed = [...times].sort((a, b) => a - b).filter((t) => l.allow("k", t));
         return allowed.every((t) => allowed.filter((u) => u >= t && u < t + 1000).length <= limit);
       }),
-    );
+    )).not.toThrow();
   });
   it("evicts the oldest key beyond maxKeys", () => {
     const l = new SlidingWindowLimiter(1, 1000, 2);
