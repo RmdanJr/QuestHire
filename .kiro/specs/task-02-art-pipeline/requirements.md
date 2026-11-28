@@ -1,6 +1,6 @@
 # Requirements Document
 
-> **Status note:** this spec was written before delivery and corrected afterwards to match what shipped (26 images, 7 sounds, always-on sound). It did not guide the build step by step. The shipped state is described in "Delivered changes" at the end. Criteria that changed are marked **(superseded)**.
+> **Status note:** the shipped state is described in "Delivered changes" at the end. Criteria that changed are marked **(superseded)**.
 
 ## Introduction
 

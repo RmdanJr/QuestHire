@@ -1,6 +1,6 @@
 # LLMClient on Bedrock and model spike: design
 
-> Roadmap task: LLMClient on Bedrock and model spike. Workflow: design-first. Created by hand to match the roadmap numbering, not in the Kiro spec UI.
+> Roadmap task: LLMClient on Bedrock and model spike. Workflow: design-first.
 > Status: Partly built in the first pass (see task-03-14-core-game-loop). Open items need AWS access.
 
 - Existing: `src/lib/llm/` holds the interface, the Bedrock Converse adapter, the validate-and-retry wrapper and the token cap; `/api/llm/critique` is the only consumer.

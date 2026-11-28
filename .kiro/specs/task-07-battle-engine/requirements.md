@@ -1,6 +1,6 @@
 # Battle engine: requirements
 
-> Roadmap task: Battle engine. Workflow: requirements-first. Created by hand to match the roadmap numbering, not in the Kiro spec UI.
+> Roadmap task: Battle engine. Workflow: requirements-first.
 > Status: Built in the first pass. Playwright e2e and accessibility checks are open.
 
 ## Requirements

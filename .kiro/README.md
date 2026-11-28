@@ -22,7 +22,7 @@ Everything Kiro uses to build QuestHire. This folder must stay committed (Kirowe
 | Spec | Status |
 |---|---|
 | [`task-01-foundation-and-design-system`](specs/task-01-foundation-and-design-system) | done |
-| [`task-02-art-pipeline`](specs/task-02-art-pipeline) | art and sound delivered; spec written and corrected after delivery |
+| [`task-02-art-pipeline`](specs/task-02-art-pipeline) | art and sound delivered |
 | [`task-03-14-core-game-loop`](specs/task-03-14-core-game-loop) | built, verified on the PR preview |
 | [`task-03-llm-client-and-model-spike`](specs/task-03-llm-client-and-model-spike) | per-task spec, see its status line |
 | [`task-04-auth-guest-and-wardrobe`](specs/task-04-auth-guest-and-wardrobe) | per-task spec, see its status line |

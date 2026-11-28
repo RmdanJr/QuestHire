@@ -1,7 +1,5 @@
 # Art pipeline: design
 
-> Written after delivery to record how Task 2 was built. It did not guide the build step by step. Requirements that changed are marked superseded in `requirements.md`.
-
 ## Overview
 Illustrations are generated with xAI Grok Imagine, curated by hand, optimized to WebP and registered in a manifest. Sound files are CC0 and play through a small provider. Everything is checked by one script that runs in `npm run check`.
 

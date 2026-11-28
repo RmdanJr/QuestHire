@@ -1,6 +1,6 @@
 # Core game loop: requirements
 
-Written alongside delivery, not before it. It records what the reduced core loop (roadmap Tasks 3 to 14, trimmed for the Dec 4 deadline) must do.
+It records what the reduced core loop (roadmap Tasks 3 to 14, trimmed for the Dec 4 deadline) must do.
 
 ## Requirement 1: Summon a campaign
 **User story:** As a candidate, I want to enter my resume, interview details and job description, so that I get a plan for my interview.

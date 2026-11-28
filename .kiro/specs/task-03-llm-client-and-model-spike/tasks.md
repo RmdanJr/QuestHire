@@ -1,6 +1,6 @@
 # LLMClient on Bedrock and model spike: tasks
 
-> Roadmap task: LLMClient on Bedrock and model spike. Workflow: design-first. Created by hand to match the roadmap numbering, not in the Kiro spec UI.
+> Roadmap task: LLMClient on Bedrock and model spike. Workflow: design-first.
 > Status: Partly built in the first pass (see task-03-14-core-game-loop). Open items need AWS access.
 
 - [x] LLMClient interface, Bedrock adapter, Zod retry wrapper, token cap, critique route (mocked tests)

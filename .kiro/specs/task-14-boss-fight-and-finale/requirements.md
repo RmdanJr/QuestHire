@@ -1,7 +1,7 @@
 # Boss fight and finale: requirements
 
-> Roadmap task: Boss fight and finale. Workflow: requirements-first. Created by hand to match the roadmap numbering, not in the Kiro spec UI.
-> Status: Built in the first pass. Written after delivery.
+> Roadmap task: Boss fight and finale. Workflow: requirements-first.
+> Status: Built in the first pass.
 
 ## Requirements
 

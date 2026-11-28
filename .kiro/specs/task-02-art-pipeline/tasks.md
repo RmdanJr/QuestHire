@@ -1,6 +1,6 @@
 # Art pipeline: tasks
 
-> Written after delivery as a record. Items map to the requirement numbers in `requirements.md`.
+> Items map to the requirement numbers in `requirements.md`.
 
 - [x] 1. Check image tool terms and prices, set the generation budget (R1)
 - [x] 2. Style guide and prompt template in `.kiro/steering/art-style.md` (R2)

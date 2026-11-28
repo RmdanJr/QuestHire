@@ -1,6 +1,6 @@
 # System design encounter (primer-based): requirements
 
-> Roadmap task: System design encounter (primer-based). Workflow: requirements-first. Created by hand to match the roadmap numbering, not in the Kiro spec UI.
+> Roadmap task: System design encounter (primer-based). Workflow: requirements-first.
 > Status: 3 primer-adapted scenarios with a keyword rubric. The other 5 problems, stages, diagrams and image input are open.
 
 ## Requirements

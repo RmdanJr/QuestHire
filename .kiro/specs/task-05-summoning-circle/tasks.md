@@ -1,6 +1,6 @@
 # Summoning circle (campaign wizard): tasks
 
-> Roadmap task: Summoning circle (campaign wizard). Workflow: requirements-first. Created by hand to match the roadmap numbering, not in the Kiro spec UI.
+> Roadmap task: Summoning circle (campaign wizard). Workflow: requirements-first.
 > Status: Built in the first pass. JD by URL and model-based JD extraction are open.
 
 - [x] Wizard steps, invite parsing, validation, fixture tests

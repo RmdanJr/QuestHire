@@ -1,6 +1,6 @@
 # Core game loop: tasks
 
-> Scope: this one spec covers roadmap Tasks 3 to 14 in reduced form (5, 6, 7, 8, 9 and 14 in full; 3, 4, 10, 11, 12 and 13 partly). It was written for a single build pass, not one spec per task. Per-task specs for the unfinished parts (3 spike, 4 auth and S3, 10 Judge0 on EC2, 11 Blind 75, 12 diagrams, 13 Monaco) and for Task 15 are still to be created in Kiro's spec UI when each starts. Task 2 has its own spec: `task-02-art-pipeline`
+> Scope: this spec covers roadmap Tasks 3 to 14 in reduced form (5, 6, 7, 8, 9 and 14 in full; 3, 4, 10, 11, 12 and 13 partly). Each task also has its own spec, `task-03-...` to `task-15-...`, that lists the open work. Task 2 has its own spec: `task-02-art-pipeline`.
 
 - [x] 1. Game rules with property tests (scheduler, staircase, mastery, XP, streak, readiness, battle, boss)
 - [x] 2. Content bank: 15 topics across 5 interview types, 5 code problems, 3 design scenarios with attribution

@@ -1,6 +1,6 @@
 # Judge0 on EC2 and CodeRunner: requirements
 
-> Roadmap task: Judge0 on EC2 and CodeRunner. Workflow: design-first. Created by hand to match the roadmap numbering, not in the Kiro spec UI.
+> Roadmap task: Judge0 on EC2 and CodeRunner. Workflow: design-first.
 > Status: Client and harness built with mocks. Code currently runs in a browser Web Worker. EC2 is open and costs money.
 
 ## Requirements

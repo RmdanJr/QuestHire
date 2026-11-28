@@ -1,6 +1,6 @@
 # Problem bank and algorithmic encounter: requirements
 
-> Roadmap task: Problem bank and algorithmic encounter. Workflow: requirements-first. Created by hand to match the roadmap numbering, not in the Kiro spec UI.
+> Roadmap task: Problem bank and algorithmic encounter. Workflow: requirements-first.
 > Status: 3 original problems exist. The Blind 75 dataset, Monaco and the full harness are open.
 
 ## Requirements

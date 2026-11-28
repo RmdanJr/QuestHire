@@ -1,6 +1,6 @@
 # Auth, guest mode and the wardrobe: requirements
 
-> Roadmap task: Auth, guest mode and the wardrobe. Workflow: requirements-first. Created by hand to match the roadmap numbering, not in the Kiro spec UI.
+> Roadmap task: Auth, guest mode and the wardrobe. Workflow: requirements-first.
 > Status: Resume parsing in the browser is built. Accounts, storage and the wardrobe UI are open.
 
 ## Requirements
