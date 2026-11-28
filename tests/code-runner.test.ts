@@ -5,37 +5,42 @@ import { runHarness } from "./run-harness";
 const tests = [{ args: [2, 3], expected: 5 }, { args: [1, 1], expected: 3, hidden: true }];
 
 describe("worker harness", () => {
-  it("passes, fails, and hides details of hidden tests", () => {
-    const r = runHarness("function add(a,b){return a+b}", "add", tests);
+  it("passes, fails, and hides details of hidden tests", async () => {
+    const r = await runHarness("function add(a,b){return a+b}", "add", tests);
     expect(r.passed).toBe(1);
     expect(r.outcomes[0].message).toBe("Passed");
     expect(r.outcomes[1]).toMatchObject({ passed: false, hidden: true, message: "Failed a hidden test" });
-    const visible = runHarness("function add(){return 0}", "add", [{ args: [1], expected: 2 }]);
+    const visible = await runHarness("function add(){return 0}", "add", [{ args: [1], expected: 2 }]);
     expect(visible.outcomes[0].message).toBe("Expected 2, got 0");
   });
 
-  it("reports compile errors, missing functions, thrown errors and oversized source", () => {
-    expect(runHarness("function (", "add", tests).compileError).toBeTruthy();
-    expect(runHarness("const x = 1", "add", tests).compileError).toMatch(/Define a function named add/);
-    const thrown = runHarness("function add(){throw new Error('boom')}", "add", tests);
+  it("reports compile errors, missing functions, thrown errors and oversized source", async () => {
+    expect((await runHarness("function (", "add", tests)).compileError).toBeTruthy();
+    expect((await runHarness("const x = 1", "add", tests)).compileError).toMatch(/Define a function named add/);
+    const thrown = await runHarness("function add(){throw new Error('boom')}", "add", tests);
     expect(thrown.outcomes[0].message).toBe("boom");
-    expect(runHarness("x".repeat(20_001), "add", tests).compileError).toMatch(/too long/);
+    expect((await runHarness("x".repeat(20_001), "add", tests)).compileError).toMatch(/too long/);
   });
 
-  it("does not let a test mutate the shared arguments", () => {
+  it("is stopped by the time limit on an infinite loop", async () => {
+    const r = await runHarness("function add(){ while (true) {} }", "add", tests, 500);
+    expect(r.compileError).toMatch(/Time limit/);
+  });
+
+  it("does not let a test mutate the shared arguments", async () => {
     const shared = [{ args: [[3, 1, 2]], expected: [1, 2, 3] }, { args: [[3, 1, 2]], expected: [1, 2, 3] }];
-    expect(runHarness("function s(a){return a.sort()}", "s", shared).passed).toBe(2);
+    expect((await runHarness("function s(a){return a.sort()}", "s", shared)).passed).toBe(2);
   });
 });
 
 describe("judge0", () => {
-  it("builds a harness that embeds source and tests", () => {
+  it("builds a harness that embeds source and tests", async () => {
     const h = buildJsHarness("function add(a,b){return a+b}", "add", tests);
     expect(h).toContain("function add");
     expect(h).toContain("__RESULT__");
   });
 
-  it("parses stdout and rejects missing results", () => {
+  it("parses stdout and rejects missing results", async () => {
     const out = `noise\n__RESULT__${JSON.stringify([{ index: 0, hidden: false, passed: true, message: "Passed" }])}\n`;
     expect(parseJudge0Output(out, 1)).toMatchObject({ passed: 1, total: 1, compileError: null });
     expect(parseJudge0Output(null, 2).compileError).toMatch(/No result/);
