@@ -19,11 +19,14 @@ export async function POST(request: Request) {
   const body = critiqueRequestSchema.safeParse(await request.json().catch(() => null));
   if (!body.success) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
 
-  const client = createLlmClient({
-    LLM_PROVIDER: process.env.LLM_PROVIDER,
-    AWS_REGION: process.env.AWS_REGION,
-    BEDROCK_MODEL_ID: process.env.BEDROCK_MODEL_ID,
-  });
+  const client = createLlmClient(
+    {
+      LLM_PROVIDER: process.env.LLM_PROVIDER,
+      AWS_REGION: process.env.AWS_REGION,
+      BEDROCK_MODEL_ID: process.env.BEDROCK_MODEL_ID,
+    },
+    "grading",
+  );
   if (!client) return NextResponse.json({ fallback: true }, { status: 503 });
 
   const key = guestKey(request);

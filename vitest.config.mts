@@ -16,7 +16,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       // `include` also lists untested files, so gaps stay visible in the report.
-      include: ["src/**/*.{ts,tsx}", ".kiro/skills/submission-guard/scripts/check-submission.mjs", ".kiro/skills/pr-checks/scripts/lib/sonar.mjs", ".kiro/skills/pr-checks/scripts/lib/poll.mjs", ".kiro/skills/art-pipeline/scripts/lib/*.mjs", ".kiro/skills/art-pipeline/scripts/check-assets.mjs"],
+      include: ["src/**/*.{ts,tsx}", ".kiro/skills/submission-guard/scripts/check-submission.mjs", ".kiro/skills/pr-checks/scripts/lib/sonar.mjs", ".kiro/skills/pr-checks/scripts/lib/poll.mjs", ".kiro/skills/art-pipeline/scripts/lib/*.mjs", ".kiro/skills/art-pipeline/scripts/check-assets.mjs", ".kiro/skills/judge0-ops/scripts/lib/power.mjs"],
       exclude: ["**/*.test.{ts,tsx}", "src/generated/**", "**/*.d.ts"],
       reporter: ["text-summary", "text", "lcov", "json-summary"],
       reportsDirectory: "coverage",

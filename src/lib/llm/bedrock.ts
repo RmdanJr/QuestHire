@@ -22,13 +22,37 @@ export class BedrockClient implements LLMClient {
       });
   }
 
+  /** Set once a model rejects `outputConfig` (for example Nova Micro); later calls skip it. */
+  private nativeSchema = true;
+
+  get usesNativeSchema(): boolean {
+    return this.nativeSchema;
+  }
+
   async complete(request: CompletionRequest): Promise<CompletionResponse> {
+    if (request.jsonSchema && this.nativeSchema) {
+      try {
+        return await this.send(request, true);
+      } catch (error) {
+        if (!/outputConfig/.test(error instanceof Error ? error.message : "")) throw error;
+        this.nativeSchema = false;
+      }
+    }
+    return this.send(request, false);
+  }
+
+  private async send(request: CompletionRequest, native: boolean): Promise<CompletionResponse> {
+    // Without native structured output the schema goes into the prompt; Zod validation still decides.
+    const system =
+      request.jsonSchema && !native
+        ? `${request.system}\nThe JSON object must match this JSON Schema:\n${JSON.stringify(request.jsonSchema.schema)}`
+        : request.system;
     const command = new ConverseCommand({
       modelId: this.modelId,
-      system: [{ text: request.system }],
+      system: [{ text: system }],
       messages: [{ role: "user", content: [{ text: request.prompt }] }],
       inferenceConfig: { maxTokens: request.maxTokens, temperature: 0.2 },
-      ...(request.jsonSchema
+      ...(request.jsonSchema && native
         ? {
             outputConfig: {
               textFormat: {

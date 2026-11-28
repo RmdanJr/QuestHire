@@ -38,6 +38,7 @@ Kiro usage is a scored judging criterion ("Technological Implementation"), so us
     pr-checks/             CI watch and SonarQube Cloud report
     submission-guard/      Kiroween submission and privacy checks
     art-pipeline/          Grok Imagine generation, WebP promotion, asset checks
+    judge0-ops/            start, stop and status of the Judge0 EC2 instance
   hooks/<verb>-<object>.json   created with createHook
   agents/<role>.md         custom agents
 ```

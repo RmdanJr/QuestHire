@@ -74,3 +74,12 @@ A running record of how Kiro was used to build QuestHire. It feeds the Kiroween 
 ## Session 3b: UX improvements (PR #9)
 - Resume upload became a real button (hidden native input, styled label, keyboard focus ring) and every clickable control got the pointer cursor (Tailwind 4 no longer sets it).
 - Sound changed to always on at the user's request. The agent flagged the browser autoplay limit and the WCAG 1.4.2 trade-off, and recorded the decision in `theme-and-ui.md` and the roadmap.
+## Session 3c: Task 2 spec gap closure
+- **Spec + sub-agents:** ran the remaining tasks 12 to 16 of the task-02 spec through parallel spec-task-execution sub-agents. Added a fast-check round-trip test for the art manifest, set-coverage rules in art:check (minimum 26 images, required costumes, Archivist, boss door, backdrops), gallery and landing page tests, and contrast pairs for the Art placeholder.
+- **Finding:** the gallery test exposed that images were not grouped by category and sound credits lacked licenses; fixed in GalleryClient.
+
+## Session 3d: Owner follow-ups (Task 13)
+- **Sub-agents:** spec-task-execution ran the Blind 75 license check (Apache-2.0, LeetCode text risk noted in research-and-licenses.md), the Bedrock model spike (about $0.11 spent against a $3 cap) and a read-only Judge0 on EC2 plan. The owner approved the plan before any AWS resource was created.
+- **Skill:** new judge0-ops skill with start, stop and status scripts behind npm aliases.
+- **Finding:** the spike showed Nova models reject outputConfig, so BedrockClient retries without it, and critiqueSchema was fixed to stop emitting unsupported JSON Schema keywords.
+- **Owner steps done by sub-agents:** rotated the Judge0 token on the instance so its value never entered SSM command history, set JUDGE0_URL and JUDGE0_TOKEN in .env and as Amplify branch variables on main, fixed the Judge0 client (JS id 63, base64, wait=false polling) and checked it live, and created a least-privilege Amplify compute role for Nova Lite and Nova 2 Lite on main only.

@@ -23,7 +23,7 @@ description: QuestHire AWS account setup, Amplify Hosting deployment, budget and
 - **PR previews need the Amplify GitHub App** installed on the repo (the user did this in the console: Hosting > Previews > Install GitHub app, only the QuestHire repo). An app connected only through the token-created `push` webhook builds `main` but never sees PR events. The `gh` token cannot manage app installations (GitHub returns 403), so this step is manual.
 - **PR previews are on** for `main` (`enablePullRequestPreview`). Each PR into `main` gets its own temporary branch and URL (`https://pr-<number>.d1dlm8l72zqe87.amplifyapp.com`), deleted when the PR closes. Each open PR counts toward Amplify's 50-branches-per-app quota, so close stale PRs. Preview builds cost build minutes like any other build.
 - **Preview security (public repo):** anyone can open a PR, and its code runs in a preview build with the app's settings. So:
-  - Keep **no IAM service role and no app-level compute role** on this app. If the app later needs AWS access at runtime (Bedrock, S3), attach a **compute role to the `main` branch only**, never at app level, as AWS recommends for public repos with previews.
+  - Keep **no IAM service role and no app-level compute role** on this app. The Bedrock compute role is attached to the `main` branch only (see "Bedrock compute role"); never at app level, as AWS recommends for public repos with previews.
   - **Never put secrets in app-level environment variables** (they reach preview builds). Set secrets such as `DATABASE_URL` as **branch-level variables on `main`**, or in AWS Secrets Manager read by the `main` compute role.
   - AWS docs are inconsistent here: one paragraph says previews can't be enabled for `WEB_COMPUTE` apps in public repos, the next describes doing it with a branch-level compute role. Amplify accepted the setting for this app (no roles attached).
 - Build spec is `amplify.yml` in the repo.
@@ -40,11 +40,26 @@ aws amplify start-job --app-id d1dlm8l72zqe87 --branch-name main --job-type RELE
 ```
 The build log `logUrl` returns bytes; decode with `[Text.Encoding]::UTF8.GetString($r.Content)` before searching it.
 
+## Judge0 CE on EC2 (Task 10, created Nov 28, 2026)
+- Instance `i-0c1090e9bfd0a5cc3` (t3.medium, Ubuntu 22.04, cgroup v1) behind CloudFront `E31HVM280TQK3E` (https://d33mv1o1noue9g.cloudfront.net). Security group `sg-0e0ee10e8c746bbce` allows port 80 only from the CloudFront prefix list `pl-3b927c52`. Admin only through SSM (role `questhire-judge0-ec2-role`); no SSH, no key pair.
+- Token: SSM SecureString `/questhire/judge0/auth-token`. Goes to `.env` and to Amplify as branch-level `main` variables `JUDGE0_URL` / `JUDGE0_TOKEN`, never app-level.
+- Stops itself after 30 idle minutes. `npm run judge0:start|stop|status` (skill `judge0-ops`). About $7.7/month at 40 h, $36/month 24/7 (the disk and Elastic IP bill while stopped).
+- Full resource list, tests and rollback: `docs/judge0-ec2-plan.md` section 7.
+- Budget `questhire-monthly` also has an 80% forecast alert (added with Task 10).
+
+## Bedrock compute role (Task 3, created Nov 28, 2026)
+- Role `questhire-amplify-compute-role`, tag `Project=questhire`. Docs: https://docs.aws.amazon.com/amplify/latest/userguide/amplify-SSR-compute-role.html (Amplify SSR compute role gives server code temporary credentials; recommended at branch level for public repos with previews).
+- Trust: `amplify.amazonaws.com` with `aws:SourceAccount` (this account) and `aws:SourceArn` matching `arn:aws:amplify:us-east-1:<account>:apps/d1dlm8l72zqe87` and `.../*`.
+- Inline policy `bedrock-invoke-nova`: actions `bedrock:InvokeModel` and `bedrock:Converse` only (the app uses `ConverseCommand`, no streaming). Resources: inference profile `us.amazon.nova-lite-v1:0` plus foundation model `amazon.nova-lite-v1:0` in us-east-1, us-east-2, us-west-2; inference profile `global.amazon.nova-2-lite-v1:0` plus foundation model `amazon.nova-2-lite-v1:0` in us-east-1 and the region-less global ARN (`arn:aws:bedrock:::foundation-model/...`). No other services.
+- Attached to branch `main` only (`aws amplify update-branch --app-id d1dlm8l72zqe87 --branch-name main --compute-role-arn <role arn>`). App level is empty, so PR previews get no role. Attaching did not start a build; the role applies to the next deploy.
+- Roll back: `aws amplify update-branch ... --compute-role-arn ""` (immediate, no redeploy), then optionally `aws iam delete-role-policy` and `aws iam delete-role`. If credentials leak, also revoke the role's sessions.
+- Changing a model ID in `src/lib/llm/factory.ts` means updating this policy.
+- Server env still needs `LLM_PROVIDER=bedrock` and the name added to the allow-list in `amplify.yml` before production calls Bedrock.
+
 ## Not created yet
 - Private S3 bucket for resumes (Block Public Access, encryption, short lifecycle expiry, presigned URLs) - Task 4.
-- App IAM role with only `bedrock:InvokeModel`/`Converse` on chosen model ARNs and S3 access to one bucket - Task 3/4.
+- S3 access for the app role (one bucket) - Task 4.
 - GitHub Actions to AWS via OIDC limited to `RmdanJr/QuestHire` on `main` (no long-lived keys), only if CI needs AWS.
-- Judge0 CE on EC2 - Task 10.
 - Database (Neon or Supabase free tier, then `DATABASE_URL` in Amplify).
 
 The `aws-setup` agent (`.kiro/agents/aws-setup.md`) follows these rules for AWS work.

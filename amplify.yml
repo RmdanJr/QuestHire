@@ -21,7 +21,7 @@ frontend:
         - npm run db:generate
     build:
       commands:
-        - env | grep -E '^(AWS_REGION|DATABASE_URL|GUEST_TOKEN_CAP)=' >> .env.production || true
+        - env | grep -E '^(AWS_REGION|DATABASE_URL|GUEST_TOKEN_CAP|JUDGE0_URL|JUDGE0_TOKEN|LLM_PROVIDER|BEDROCK_MODEL_ID)=' >> .env.production || true
         - npm run build
   artifacts:
     baseDirectory: .next
