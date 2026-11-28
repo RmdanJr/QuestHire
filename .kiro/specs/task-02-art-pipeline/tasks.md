@@ -34,23 +34,23 @@ Tasks 1 to 11 and 17 record what shipped. Tasks 12 to 16 close the gaps found by
   - _Requirements: 5.2, 13.5_
 - [x] 11. Write tests for the pipeline, components and sound provider
   - `tests/art-pipeline.test.ts` and `tests/art-and-sound.test.tsx`
-- [ ] 12. Add a property test for the manifest round trip
+- [x] 12. Add a property test for the manifest round trip
   - Use fast-check: serialize a generated manifest to JSON, parse and validate it, expect an equal object
   - Add the test to `tests/art-pipeline.test.ts`
   - _Requirements: 9.6_
-- [ ] 13. Check set coverage in `art:check`
+- [x] 13. Check set coverage in `art:check`
   - Fail when the manifest lacks a costume per listed role, an Archivist, a boss door, a map backdrop or a battle backdrop (a guardian per interview type is already tested)
   - Replace the 50 to 70 image count with a minimum that matches the shipped set, and record it in `requirements.md`
   - Add failing and passing cases to `tests/art-pipeline.test.ts`
   - _Requirements: 3.2, 3.3, 3.4, 3.5, 3.6_
-- [ ] 14. Add a gallery test
+- [x] 14. Add a gallery test
   - Render `/gallery`; assert images are grouped by category, each shows its id and credit line, sounds are listed with a credit line, and no mute toggle exists
   - Put it in `tests/art-and-sound.test.tsx` or a new `tests/gallery.test.tsx`
   - _Requirements: 12.1, 12.2, 12.3, 12.8, 14.3_
-- [ ] 15. Add a landing page test
+- [x] 15. Add a landing page test
   - Assert at most one eager image and no audio import at first render
   - _Requirements: 5.2, 5.3_
-- [ ] 16. Add the art caption and placeholder text pairs to `contrastPairs`
+- [x] 16. Add the art caption and placeholder text pairs to `contrastPairs`
   - Check which text and background pairs `Art` and the gallery caption use; add any missing pair to `src/design/tokens.ts` so `tokens.test.ts` enforces 4.5:1
   - _Requirements: 13.2_
 - [x] 17. Link `CREDITS.md` from the README

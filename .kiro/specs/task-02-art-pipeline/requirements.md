@@ -69,7 +69,7 @@ The image tool is chosen only after its terms and prices are checked (candidates
 3. THE Asset_Manifest SHALL contain at least one Archivist image.
 4. THE Asset_Manifest SHALL contain at least one Boss_Door image per interview type.
 5. THE Asset_Manifest SHALL contain at least one map Backdrop and at least one battle Backdrop.
-6. **(superseded)** THE Asset_Manifest SHALL contain between 50 and 70 committed images in total. Shipped: 26 curated images.
+6. THE Asset_Manifest SHALL contain at least 26 images in total (the shipped set), and `art:check` SHALL fail when the manifest has fewer, or lacks a costume for each role (backend, frontend, data, manager, generic), the Archivist, the boss door, `bg-map` or `bg-battle`. This replaces the earlier 50 to 70 target.
 7. THE Asset_Manifest SHALL assign every image exactly one category from the set: guardian, costume, archivist, boss-door, backdrop-map, backdrop-battle.
 8. WHEN a candidate image fails review against the Style_Guide, THE curator SHALL exclude it from the repo, and THE Asset_Manifest SHALL list only the committed images.
 
@@ -225,4 +225,4 @@ The image tool is chosen only after its terms and prices are checked (candidates
 pm run art:check: 350 KB per scene, 200 KB per portrait, 60 KB per icon, 8 MB total (replaces the budget in criteria 4.3 and 4.4).
 - Credits live in CREDITS.md. Manifests are src/lib/art/manifest.json and src/lib/sound/manifest.json; promoted files are tracked in src/lib/art/ready.json.
 - Scripts live in the rt-pipeline skill (generate, promote, check-assets, make-icons). Style rules are in .kiro/steering/art-style.md.
-- Not met: the 50 to 70 image target and the sound toggle.
+- Not met: the sound toggle (superseded by the always-on sound decision).
