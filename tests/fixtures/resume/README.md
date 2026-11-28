@@ -1,0 +1,1 @@
+Fictional resume fixtures for the parser tests (no real person's data). `blank.pdf` has no text, like a scanned resume. Regenerate them with the Python snippet in the PR that added them if they ever need to change.

@@ -9,8 +9,8 @@ import { createCampaign } from "@/lib/game/campaign";
 import { addDays, isIsoDate } from "@/lib/game/dates";
 import { defaultInterviewDate, extractSkills, parseInterviewEmail } from "@/lib/game/skills";
 import { INTERVIEW_TYPE_LABELS, INTERVIEW_TYPES, type InterviewType } from "@/lib/game/types";
+import { ACCEPT, MAX_TEXT_CHARS, readResumeFile } from "@/lib/resume/read-file";
 
-const RESUME_LIMIT = 100_000;
 const field = "mt-1 w-full rounded-md border border-crypt-border bg-void px-3 py-2 text-parchment";
 const label = "font-display text-sm text-parchment-dim";
 
@@ -32,23 +32,29 @@ const emptyForm: Form = { resume: "", skills: [], invite: "", company: "", role:
 
 function WardrobeStep({ form, setForm, onNext }: Readonly<FormProps & { onNext: () => void }>) {
   const [newSkill, setNewSkill] = useState("");
-  const [fileNote, setFileNote] = useState<string | null>(null);
+  const [fileNote, setFileNote] = useState<{ text: string; error: boolean } | null>(null);
+  const [reading, setReading] = useState(false);
 
   function readResume(text: string) {
-    const limited = text.slice(0, RESUME_LIMIT);
+    const limited = text.slice(0, MAX_TEXT_CHARS);
     setForm((f) => ({ ...f, resume: limited, skills: extractSkills(limited) }));
   }
 
-  async function onFile(file: File | undefined) {
+  async function onFile(input: HTMLInputElement) {
+    const file = input.files?.[0];
     if (!file) return;
-    if (!/\.(txt|md)$/i.test(file.name)) {
-      setFileNote("Only .txt or .md files for now. For a PDF, copy the text and paste it below.");
-    } else if (file.size > RESUME_LIMIT) {
-      setFileNote("That file is too large. Paste the relevant part instead.");
+    setReading(true);
+    setFileNote({ text: `Reading ${file.name}...`, error: false });
+    const result = await readResumeFile(file);
+    setReading(false);
+    if (result.ok) {
+      readResume(result.text);
+      setFileNote({ text: `Read ${file.name}. Check the text and the skill badges below.`, error: false });
     } else {
-      setFileNote(null);
-      readResume(await file.text());
+      setFileNote({ text: result.error, error: true });
     }
+    // Clear the input so picking the same file again triggers another read.
+    input.value = "";
   }
 
   function addSkill() {
@@ -61,9 +67,10 @@ function WardrobeStep({ form, setForm, onNext }: Readonly<FormProps & { onNext: 
   return (
     <GrimoirePanel title="The wardrobe" className="mt-6">
       <p className="text-parchment">Show the Archivist your resume. It stays on this device and is only used to find your skills. Skip this step if you prefer.</p>
-      <label htmlFor="resume-file" className={`mt-4 block ${label}`}>Upload a .txt or .md file</label>
-      <input id="resume-file" type="file" accept=".txt,.md,text/plain,text/markdown" onChange={(e) => onFile(e.target.files?.[0])} className="mt-1 text-sm text-parchment" />
-      {fileNote ? <output className="mt-2 block text-sm text-blood">{fileNote}</output> : null}
+      <label htmlFor="resume-file" className={`mt-4 block ${label}`}>Upload your resume (PDF, DOCX, TXT or MD, up to 5 MB)</label>
+      <input id="resume-file" type="file" accept={ACCEPT} disabled={reading} aria-describedby="resume-file-note" onChange={(e) => onFile(e.currentTarget)} className="mt-1 text-sm text-parchment" />
+      <p id="resume-file-note" className="mt-1 text-xs text-parchment-dim">The file is read on this device and never uploaded.</p>
+      {fileNote ? <output className={`mt-2 block text-sm ${fileNote.error ? "text-blood" : "text-ghost"}`}>{fileNote.text}</output> : null}
       <label htmlFor="resume-text" className={`mt-4 block ${label}`}>Or paste the text</label>
       <textarea id="resume-text" rows={8} value={form.resume} onChange={(e) => readResume(e.target.value)} className={field} />
       <h3 className="mt-4 font-display text-base text-candle">Stitched skill badges</h3>

@@ -16,7 +16,7 @@ Built for the **Kiroween 2026 Costume Contest**. Every spooky element has a job:
 
 The core game loop is playable end to end, in the browser, with no account and no AWS needed:
 
-1. **Summoning circle** (`/summon`): paste or upload a resume (skills become editable badges), paste an invite email, pick the interview type, date and company, and optionally paste the job description.
+1. **Summoning circle** (`/summon`): upload a PDF, DOCX, TXT or MD resume, or paste it. The file is read in the browser and never uploaded, and skills become editable badges, paste an invite email, pick the interview type, date and company, and optionally paste the job description.
 2. **Dungeon map** (`/campaign`): the plan spreads rooms over the days left, heavier topics first. Hourglass, readiness moon, level and streak sit on top.
 3. **Rooms** (`/campaign/room`): Scout (adaptive placement), Lore scrolls for gaps, Battle (candles are hit points), Mastery check. Code and design rooms use a code duel and a staged design studio.
 4. **Review chamber** (`/campaign/review`): missed questions wait for a second try.
@@ -24,7 +24,7 @@ The core game loop is playable end to end, in the browser, with no account and n
 
 All five interview types have content: screen, behavioral, system design, algorithmic coding and live coding. Progress is saved in the browser (`localStorage`).
 
-Not built yet: art and sound (Task 2), auth and a database, PDF resume parsing, the Bedrock model spike and IAM role (Task 3 needs AWS access), Judge0 on EC2 (Task 10), the Blind 75 dataset, and short-answer grading by a model. The `LLMClient`, Bedrock adapter and Judge0 client are written and tested but not wired to real infrastructure. See `.kiro/steering/roadmap.md`.
+Not built yet: art and sound (Task 2), auth and a database, text recognition for scanned PDFs, the Bedrock model spike and IAM role (Task 3 needs AWS access), Judge0 on EC2 (Task 10), the Blind 75 dataset, and short-answer grading by a model. The `LLMClient`, Bedrock adapter and Judge0 client are written and tested but not wired to real infrastructure. See `.kiro/steering/roadmap.md`.
 
 ## Getting started
 
@@ -47,7 +47,7 @@ Open http://localhost:3000. The component kit is at http://localhost:3000/galler
 
 ## Stack
 
-Next.js (App Router, TypeScript), Tailwind, Framer Motion, Zod, Vitest and fast-check. Prisma + Postgres and the AWS Bedrock SDK are installed but optional.
+Next.js (App Router, TypeScript), Tailwind, Framer Motion, Zod, unpdf (PDF) and mammoth (DOCX), Vitest and fast-check. Prisma + Postgres and the AWS Bedrock SDK are installed but optional.
 
 ## Accessibility
 

@@ -21,6 +21,7 @@ CampaignClient (map) -> RoomClient -> ScoutRun | LoreReader | QuizBattle | CodeD
 | `campaign.ts` | reducers: `completeScout`, `finishBattle`, `finishCheck`, `finishProject`, `finishReview`, `finishBoss` |
 | `boss.ts` | boss question selection by weight and readiness |
 | `src/lib/code-runner/` | `runTests`, Web Worker wrapper, Judge0 client (unused until Task 10 infra) |
+| `src/lib/resume/read-file.ts` | resume upload: checks size and file signature, then PDF via `unpdf`, DOCX via `mammoth`, both loaded on demand in the browser |
 | `src/lib/llm/` | `LLMClient`, Bedrock adapter, `generateValidated`, token cap |
 
 ## Decisions
