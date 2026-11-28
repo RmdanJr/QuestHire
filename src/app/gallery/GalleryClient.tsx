@@ -11,9 +11,17 @@ import {
 } from "@/components/ui";
 import { Art } from "@/components/art/Art";
 import { useSound } from "@/components/sound/SoundProvider";
-import { allArt } from "@/lib/art";
+import { allArt, type ArtKind } from "@/lib/art";
 import soundManifest from "@/lib/sound/manifest.json";
 import type { SoundEffect } from "@/lib/sound";
+
+const ART_GROUPS: { kind: ArtKind; title: string }[] = [
+  { kind: "portrait", title: "Portraits" },
+  { kind: "scene", title: "Scenes" },
+  { kind: "icon", title: "Icons" },
+];
+
+const ART_CREDIT = "AI-generated with xAI Grok Imagine";
 
 export function GalleryClient() {
   const [hp, setHp] = useState(5);
@@ -70,14 +78,22 @@ export function GalleryClient() {
         <p className="mt-1 text-parchment-dim">
           AI-generated with xAI Grok Imagine and curated for QuestHire. Credits in CREDITS.md.
         </p>
-        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {allArt().map((a) => (
-            <li key={a.id} className="rounded-md border border-crypt-border bg-crypt p-2">
-              <Art id={a.id} alt={a.alt || `${a.id} (decorative)`} sizes="(min-width: 1024px) 240px, 45vw" />
-              <p className="mt-2 font-mono text-xs text-parchment-dim">{a.id}</p>
-            </li>
-          ))}
-        </ul>
+        {ART_GROUPS.map((group) => (
+          <section key={group.kind} aria-labelledby={`art-${group.kind}`} className="mt-6">
+            <h3 id={`art-${group.kind}`} className="text-xl font-bold text-parchment">{group.title}</h3>
+            <ul className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+              {allArt()
+                .filter((a) => a.kind === group.kind)
+                .map((a) => (
+                  <li key={a.id} className="rounded-md border border-crypt-border bg-crypt p-2">
+                    <Art id={a.id} alt={a.alt || `${a.id} (decorative)`} sizes="(min-width: 1024px) 240px, 45vw" />
+                    <p className="mt-2 font-mono text-xs text-parchment-dim">{a.id}</p>
+                    <p className="text-xs text-parchment-dim">{ART_CREDIT}</p>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
       </section>
 
       <SoundBoard />
@@ -111,7 +127,7 @@ function SoundBoard() {
           <li key={s.id} className="flex items-center justify-between gap-3 rounded-md border border-crypt-border bg-crypt p-3">
             <span className="text-parchment">
               {s.use}
-              <span className="block text-xs text-parchment-dim">{s.source} by {s.author}</span>
+              <span className="block text-xs text-parchment-dim">{s.source} by {s.author}, {s.license}</span>
             </span>
             <RuneButton variant="ghost" onClick={() => play(s.id as SoundEffect)}>
               Play<span className="sr-only"> {s.use}</span>
