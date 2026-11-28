@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { Art } from "@/components/art/Art";
 
 export function SiteHeader() {
   return (
     <header className="border-b border-crypt-border/60">
       <nav aria-label="Main" className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-3">
-        <Link href="/" className="font-display text-sm font-semibold uppercase tracking-widest text-candle">
+        <Link href="/" className="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-widest text-candle">
+          <Art id="app-icon" alt="" className="w-7 [&_img]:rounded-full [&_img]:border-0" eager sizes="28px" />
           QuestHire
         </Link>
         <ul className="flex items-center gap-5 text-sm">

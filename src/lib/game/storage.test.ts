@@ -32,7 +32,10 @@ describe("storage", () => {
   });
 
   it("loads saves made before rooms tracked seen questions", () => {
-    const old = { ...campaign, topics: campaign.topics.map(({ seen: _seen, ...rest }) => rest) };
+    const old = {
+      ...campaign,
+      topics: campaign.topics.map((t) => Object.fromEntries(Object.entries(t).filter(([key]) => key !== "seen"))),
+    };
     const loaded = loadCampaign(memory({ [STORAGE_KEY]: JSON.stringify(old) }));
     expect(loaded?.topics.every((t) => Array.isArray(t.seen) && t.seen.length === 0)).toBe(true);
   });
