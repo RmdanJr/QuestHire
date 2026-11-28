@@ -10,8 +10,8 @@ export function SceneBackground({ id }: Readonly<{ id: string }>) {
   return (
     <div aria-hidden="true" data-scene={id} className="pointer-events-none fixed inset-0 -z-10">
       {/* eslint-disable-next-line @next/next/no-img-element -- decorative CSS-sized background, pre-optimized WebP */}
-      <img src={info.src} alt="" className="h-full w-full object-cover opacity-60" decoding="async" />
-      <div className="absolute inset-0 bg-gradient-to-b from-void/85 via-void/75 to-void/95" />
+      <img src={info.src} alt="" className="h-full w-full object-cover opacity-90" decoding="async" />
+      <div className="absolute inset-0 bg-gradient-to-b from-void/80 via-void/60 to-void/90" />
     </div>
   );
 }

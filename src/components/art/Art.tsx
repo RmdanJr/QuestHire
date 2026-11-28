@@ -3,6 +3,7 @@ import { artInfo } from "@/lib/art";
 
 type ArtProps = {
   id: string;
+  /** Sizing and placement (width, float, margins). Applied to a wrapper the image fills. */
   className?: string;
   /** Override the manifest alt text. Pass "" for a decorative use. */
   alt?: string;
@@ -10,6 +11,8 @@ type ArtProps = {
   eager?: boolean;
   sizes?: string;
 };
+
+const FRAME = "block w-full overflow-hidden rounded-md border border-crypt-border bg-crypt-raised";
 
 /**
  * An illustration from the art manifest. Files are pre-sized WebP, so Next's optimizer is skipped.
@@ -19,25 +22,29 @@ export function Art({ id, className, alt, eager = false, sizes = "(min-width: 76
   const info = artInfo(id);
   if (!info) return null;
   const label = alt ?? info.alt;
-  const frame = ["overflow-hidden rounded-md border border-crypt-border bg-crypt-raised", className].filter(Boolean).join(" ");
+  const wrapper = ["block", className].filter(Boolean).join(" ");
   if (!info.src) {
     return (
-      <div className={`${frame} flex items-center justify-center`} style={{ aspectRatio: `${info.width} / ${info.height}` }}>
-        <span aria-hidden="true" className="font-display text-3xl text-crypt-border">✦</span>
-        {label ? <span className="sr-only">{label}</span> : null}
-      </div>
+      <span className={wrapper}>
+        <span className={`${FRAME} flex items-center justify-center`} style={{ aspectRatio: `${info.width} / ${info.height}` }}>
+          <span aria-hidden="true" className="font-display text-3xl text-crypt-border">✦</span>
+          {label ? <span className="sr-only">{label}</span> : null}
+        </span>
+      </span>
     );
   }
   return (
-    <Image
-      src={info.src}
-      alt={label}
-      width={info.width}
-      height={info.height}
-      sizes={sizes}
-      loading={eager ? "eager" : "lazy"}
-      unoptimized
-      className={["h-auto w-full", frame].join(" ")}
-    />
+    <span className={wrapper}>
+      <Image
+        src={info.src}
+        alt={label}
+        width={info.width}
+        height={info.height}
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+        unoptimized
+        className={`${FRAME} h-auto`}
+      />
+    </span>
   );
 }

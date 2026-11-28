@@ -54,6 +54,14 @@ describe("Art component", () => {
     expect(img).toHaveAttribute("loading", "lazy");
   });
 
+  it("sizes a wrapper with the given class so the image never overrides it", () => {
+    render(<Art id="archivist" className="w-16 float-right" />);
+    const img = screen.getByRole("img", { name: /Archivist/ });
+    expect(img.parentElement).toHaveClass("w-16", "float-right");
+    expect(img).not.toHaveClass("w-16");
+    expect(img).toHaveClass("w-full");
+  });
+
   it("can load eagerly and take a custom alt", () => {
     render(<Art id="archivist" eager alt="Guide" />);
     expect(screen.getByRole("img", { name: "Guide" })).toHaveAttribute("loading", "eager");
