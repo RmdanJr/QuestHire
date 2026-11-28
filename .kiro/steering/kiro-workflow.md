@@ -29,6 +29,7 @@ Kiro usage is a scored judging criterion ("Technological Implementation"), so us
     dev-environment.md     Windows, PowerShell and tooling gotchas    (always)
     theme-and-ui.md        design system and accessibility rules      (always)
     bedrock-schema-rules.md     Bedrock structured-output limits      (fileMatch src/lib/llm/**)
+    art-style.md           illustration style and size budgets         (fileMatch art files)
     aws-and-deployment.md  AWS account, Amplify, cost controls        (auto)
     research-and-licenses.md    vetted sources, licenses, prices      (auto)
     kiroween-submission.md hackathon rules and judging criteria       (auto)
@@ -36,6 +37,7 @@ Kiro usage is a scored judging criterion ("Technological Implementation"), so us
   skills/<name>/           SKILL.md + scripts/ (committed tools; npm run aliases)
     pr-checks/             CI watch and SonarQube Cloud report
     submission-guard/      Kiroween submission and privacy checks
+    art-pipeline/          Grok Imagine generation, WebP promotion, asset checks
   hooks/<verb>-<object>.json   created with createHook
   agents/<role>.md         custom agents
 ```

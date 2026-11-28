@@ -13,6 +13,7 @@ Everything Kiro uses to build QuestHire. This folder must stay committed (Kirowe
 | [`dev-environment.md`](steering/dev-environment.md) | always | Windows, PowerShell and tooling gotchas |
 | [`theme-and-ui.md`](steering/theme-and-ui.md) | always | Haunted Library design system and accessibility |
 | [`bedrock-schema-rules.md`](steering/bedrock-schema-rules.md) | fileMatch `src/lib/llm/**` | Bedrock structured-output limits |
+| [`art-style.md`](steering/art-style.md) | fileMatch art files | Illustration style, framing, size budgets |
 | [`aws-and-deployment.md`](steering/aws-and-deployment.md) | auto | AWS identity, Amplify, budget, commands |
 | [`research-and-licenses.md`](steering/research-and-licenses.md) | auto | Vetted providers, datasets, licenses and prices |
 | [`kiroween-submission.md`](steering/kiroween-submission.md) | auto | Hackathon rules, judging criteria, submission checklist |
@@ -31,6 +32,7 @@ Workspace skills (`SKILL.md` plus a `scripts/` folder), the documented place for
 | Skill | Command | What it does |
 |---|---|---|
 | [`pr-checks`](skills/pr-checks/SKILL.md) | `npm run ci:watch`, `npm run sonar:issues` | Watches the CI run for the current commit; reports the Sonar quality gate and open issues |
+| [`art-pipeline`](skills/art-pipeline/SKILL.md) | `npm run art:generate`, `art:promote`, `art:check` | Generates candidates with Grok Imagine (dev only, cost cap), promotes picks to WebP, checks art and sound budgets, licenses and credits (`art:check` is part of `npm run check`) |
 | [`submission-guard`](skills/submission-guard/SKILL.md) | `npm run check:submission` | `/.kiro` tracked, LICENSE present, `.local/` ignored (also part of `npm run check`) |
 
 ## hooks/

@@ -24,7 +24,9 @@ The core game loop is playable end to end, in the browser, with no account and n
 
 All five interview types have content: screen, behavioral, system design, algorithmic coding and live coding. Progress is saved in the browser (`localStorage`).
 
-Not built yet: art and sound (Task 2), auth and a database, PDF resume parsing, the Bedrock model spike and IAM role (Task 3 needs AWS access), Judge0 on EC2 (Task 10), the Blind 75 dataset, and short-answer grading by a model. The `LLMClient`, Bedrock adapter and Judge0 client are written and tested but not wired to real infrastructure. See `.kiro/steering/roadmap.md`.
+Art and sound are in: 26 illustrations made with xAI Grok Imagine and curated for the game, plus CC0 sound effects and an ambient loop behind a header toggle (off by default). See [CREDITS.md](CREDITS.md).
+
+Not built yet: auth and a database, PDF resume parsing, the Bedrock model spike and IAM role (Task 3 needs AWS access), Judge0 on EC2 (Task 10), the Blind 75 dataset, and short-answer grading by a model. The `LLMClient`, Bedrock adapter and Judge0 client are written and tested but not wired to real infrastructure. See `.kiro/steering/roadmap.md`.
 
 ## Getting started
 
@@ -58,6 +60,8 @@ Contrast ratios for every text and UI color pair are tested (4.5:1 for text, 3:1
 The `/.kiro` directory holds the steering files, hooks and specs used to build this project.
 
 ## Credits and licenses
+
+Full credits for art, sound, content and fonts: [CREDITS.md](CREDITS.md).
 
 - Code: MIT, see [LICENSE](LICENSE).
 - Content sources:

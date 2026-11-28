@@ -10,7 +10,7 @@ Re-verify prices and availability before relying on them; they change.
 
 ## LLM providers
 - **Amazon Bedrock (chosen).** Structured outputs via Converse `outputConfig.textFormat` or strict tool use; rules in `bedrock-schema-rules.md`. Catalog seen: Amazon Nova (Micro, Lite, Pro, Nova 2 Lite, Nova Canvas for images), Anthropic Claude (Haiku, Sonnet, Opus lines), DeepSeek (V3.2, V3.1, R1), Google Gemma 4, Cohere, AI21. Grok was not in the part of the list we read. Per-model prices were not retrieved; check the console. Availability is per region and needs a model access request. No built-in web search. Source: docs.aws.amazon.com/bedrock (structured-output, model-cards).
-- **xAI Grok (optional adapter).** `grok-4.7` $2 in / $6 out per 1M tokens; `grok-4.3` $1.25 / $2.50 (cached input $0.20). JSON-schema structured outputs, OpenAI-compatible API, server-side Web Search tool, Batch API, Grok Imagine images $0.02-0.04. The user's credits come from a Cursor subscription and may not apply to the API. Source: docs.x.ai.
+- **xAI Grok (optional adapter).** `grok-4.7` $2 in / $6 out per 1M tokens; `grok-4.3` $1.25 / $2.50 (cached input $0.20). JSON-schema structured outputs, OpenAI-compatible API, server-side Web Search tool, Batch API, Grok Imagine images: `grok-imagine-image` $0.02, `grok-imagine-image-2.0` $0.04 (1K, quality low) or $0.06 (2K); 6 requests per second; `cost_in_usd_ticks` in responses is 1e-10 USD (checked Nov 28, 2026 on docs.x.ai/developers/pricing). The Enterprise/API terms assign Output ownership to the customer and forbid passing Output off as human-made, so art is labelled AI-generated in `CREDITS.md`. The user's credits come from a Cursor subscription and may not apply to the API. Source: docs.x.ai.
 - **Rough usage per fully played campaign:** about 160k input and 80k output tokens (estimate, not measured). About $0.40-$0.80 on Grok prices.
 - Self-hosting an open model on a GPU was rejected (always-on GPU cost, extra operations).
 
@@ -41,4 +41,4 @@ Re-verify prices and availability before relying on them; they change.
 - AWS App Runner: closed to new customers since April 30, 2026; AWS points to Amazon ECS Express Mode.
 
 ## UI libraries planned
-Monaco (`@monaco-editor/react`), Excalidraw (`@excalidraw/excalidraw`, MIT), `unpdf` for PDF text (worked on the user's resume). Sound: CC0/royalty-free only.
+Monaco (`@monaco-editor/react`), Excalidraw (`@excalidraw/excalidraw`, MIT), `unpdf` for PDF text (worked on the user's resume). Sound: CC0/royalty-free only. Used: Kenney "Interface Sounds" and "50 RPG sound effects", and "Dungeon Ambience" by yd, all CC0 on OpenGameArt (kenney.nl itself blocks the sandbox).

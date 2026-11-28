@@ -63,3 +63,10 @@ A running record of how Kiro was used to build QuestHire. It feeds the Kiroween 
 - **Property-based tests (fast-check):** scheduler (every topic once, days in range, heavier topics first), scout staircase, mastery, XP and level, streaks and date math, readiness, battle state machine, boss composition, topic weights.
 - **Playwright power:** drove the Amplify PR preview end to end (summon, map, code duel, infinite-loop time limit) and took screenshots, because the sandbox cannot keep a dev server alive between commands.
 - **Sub-agents, hooks, MCP:** not used this session.
+
+## Session 3: art and sound (branch `feat/task-2-art`)
+- **Skill:** new `art-pipeline` skill. `art:generate` calls Grok Imagine with a shared style template and a cost cap; `art:promote` resizes picks to WebP under per-kind budgets; `art:check` (in `npm run check`) enforces sizes, alt text, AI-art credit and CC0 sound licenses.
+- **Steering:** `art-style.md` (fileMatch on art files) holds the style guide so every prompt and later edit uses the same look.
+- **Research:** checked current xAI prices, rate limits and output terms before spending; recorded in `research-and-licenses.md`.
+- **Curation:** the agent reviewed 78 candidates on contact sheets and picked 26 (for example rejecting a room icon whose rune read as a letter). Total spend $3.12, from xAI's reported costs.
+- **Playwright power:** used to check the PR preview with the new art.
