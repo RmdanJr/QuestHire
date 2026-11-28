@@ -67,9 +67,32 @@ function WardrobeStep({ form, setForm, onNext }: Readonly<FormProps & { onNext: 
   return (
     <GrimoirePanel title="The wardrobe" className="mt-6">
       <p className="text-parchment">Show the Archivist your resume. It stays on this device and is only used to find your skills. Skip this step if you prefer.</p>
-      <label htmlFor="resume-file" className={`mt-4 block ${label}`}>Upload your resume (PDF, DOCX, TXT or MD, up to 5 MB)</label>
-      <input id="resume-file" type="file" accept={ACCEPT} disabled={reading} aria-describedby="resume-file-note" onChange={(e) => onFile(e.currentTarget)} className="mt-1 text-sm text-parchment" />
-      <p id="resume-file-note" className="mt-1 text-xs text-parchment-dim">The file is read on this device and never uploaded.</p>
+      <div className="mt-4">
+        {/* The native input stays in the tab order (visually hidden); the label is the visible button. */}
+        <input
+          id="resume-file"
+          type="file"
+          accept={ACCEPT}
+          disabled={reading}
+          aria-describedby="resume-file-note"
+          onChange={(e) => onFile(e.currentTarget)}
+          className="peer sr-only"
+        />
+        <label
+          htmlFor="resume-file"
+          className={[
+            "inline-flex items-center gap-2 rounded-md bg-candle px-5 py-2.5 font-display text-sm font-semibold uppercase tracking-wider text-void transition-colors hover:bg-ember",
+            "peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-candle",
+            reading ? "pointer-events-none opacity-60" : "",
+          ].join(" ")}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+          </svg>
+          {reading ? "Reading your resume..." : "Upload your resume"}
+        </label>
+        <p id="resume-file-note" className="mt-2 text-xs text-parchment-dim">PDF, DOCX, TXT or MD, up to 5 MB. Read on this device and never uploaded.</p>
+      </div>
       {fileNote ? <output className={`mt-2 block text-sm ${fileNote.error ? "text-blood" : "text-ghost"}`}>{fileNote.text}</output> : null}
       <label htmlFor="resume-text" className={`mt-4 block ${label}`}>Or paste the text</label>
       <textarea id="resume-text" rows={8} value={form.resume} onChange={(e) => readResume(e.target.value)} className={field} />

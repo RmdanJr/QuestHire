@@ -62,6 +62,14 @@ h3 {
   border-radius: 4px;
 }
 
+/* Tailwind 4 dropped the pointer cursor on buttons. Anything clickable shows a hand; disabled controls do not. */
+:where(button, [role="button"], summary, select, label[for], input[type="file"], input[type="checkbox"], input[type="radio"], input[type="date"]):not(:disabled) {
+  cursor: pointer;
+}
+:where(button, select, input):disabled {
+  cursor: not-allowed;
+}
+
 @keyframes flicker {
   0%,
   100% {
