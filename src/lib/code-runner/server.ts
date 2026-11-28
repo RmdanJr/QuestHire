@@ -18,7 +18,8 @@ export type ServerRunResult = { runner: "judge0" } & RunSummary;
 const JUDGE0_OPTIONS = { timeoutMs: 6_000, requestTimeoutMs: 3_000 };
 
 export function judge0ConfigFromEnv(env: { JUDGE0_URL?: string; JUDGE0_TOKEN?: string }): Judge0Config | null {
-  const baseUrl = env.JUDGE0_URL?.trim().replace(/\/+$/, "");
+  let baseUrl = env.JUDGE0_URL?.trim();
+  while (baseUrl?.endsWith("/")) baseUrl = baseUrl.slice(0, -1);
   if (!baseUrl) return null;
   return { baseUrl, token: env.JUDGE0_TOKEN?.trim() || undefined };
 }
