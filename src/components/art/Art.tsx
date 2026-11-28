@@ -27,7 +27,7 @@ export function Art({ id, className, alt, eager = false, sizes = "(min-width: 76
     return (
       <span className={wrapper}>
         <span className={`${FRAME} flex items-center justify-center`} style={{ aspectRatio: `${info.width} / ${info.height}` }}>
-          <span aria-hidden="true" className="font-display text-3xl text-crypt-border">✦</span>
+          <span aria-hidden="true" className="font-display text-3xl text-rune">✦</span>
           {label ? <span className="sr-only">{label}</span> : null}
         </span>
       </span>

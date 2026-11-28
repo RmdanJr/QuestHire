@@ -47,6 +47,8 @@ export const contrastPairs: ReadonlyArray<{
   { fg: "ghost", bg: "crypt", kind: "text", label: "ghost/info text on panel" },
   { fg: "blood", bg: "crypt", kind: "text", label: "danger text on panel" },
   { fg: "rune", bg: "crypt", kind: "text", label: "rune text on panel" },
+  { fg: "rune", bg: "cryptRaised", kind: "text", label: "art placeholder glyph on frame" },
+  { fg: "parchmentDim", bg: "cryptRaised", kind: "text", label: "art placeholder label on frame" },
   { fg: "void", bg: "candle", kind: "text", label: "primary button label" },
   { fg: "cryptBorder", bg: "void", kind: "ui", label: "panel border on page" },
   { fg: "candle", bg: "void", kind: "ui", label: "focus ring on page" },
