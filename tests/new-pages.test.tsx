@@ -31,5 +31,6 @@ describe("site header", () => {
     expect(screen.getByRole("link", { name: "Dungeon map" })).toHaveAttribute("href", "/campaign");
     expect(screen.getByRole("link", { name: "New quest" })).toHaveAttribute("href", "/summon");
     expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "QuestHire" })).toHaveAttribute("href", "/");
   });
 });
