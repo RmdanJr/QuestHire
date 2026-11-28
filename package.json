@@ -16,8 +16,11 @@
     "check:submission": "node .kiro/skills/submission-guard/scripts/check-submission.mjs",
     "ci:watch": "node .kiro/skills/pr-checks/scripts/watch-ci.mjs",
     "sonar:issues": "node .kiro/skills/pr-checks/scripts/sonar-issues.mjs",
-    "check": "npm run typecheck && npm run lint && npm run test:coverage && npm run db:validate && npm run check:submission",
-    "postinstall": "prisma generate"
+    "check": "npm run typecheck && npm run lint && npm run test:coverage && npm run db:validate && npm run check:submission && npm run art:check",
+    "postinstall": "prisma generate",
+    "art:generate": "node --env-file-if-exists=.local/xai.env .kiro/skills/art-pipeline/scripts/generate.mjs",
+    "art:promote": "node .kiro/skills/art-pipeline/scripts/promote.mjs",
+    "art:check": "node .kiro/skills/art-pipeline/scripts/check-assets.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "3.1179.0",
@@ -48,6 +51,7 @@
     "ignore": "7.0.14",
     "jsdom": "31.0.0",
     "prisma": "7.10.1",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "5.1.0"
