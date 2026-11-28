@@ -56,3 +56,10 @@ A running record of how Kiro was used to build QuestHire. It feeds the Kiroween 
 ### Deployment previews and CI naming (end of session 1)
 - Turned on Amplify pull request previews from the CLI after checking AWS's public-repo guidance: the app keeps no IAM service role or compute role, and secrets must stay out of app-level environment variables. Previews needed the Amplify GitHub App (a manual console step), and an existing PR needed a close and reopen to get its first preview.
 - Renamed the CI jobs to "Lint, test and build (Node 24)" and "Amplify compatibility (Node 22)" and updated branch protection in the same change, so PRs never wait on a check name that no longer exists.
+
+## Session 2: core game loop (branch `feat/core-game-loop`)
+- **Steering:** the roadmap, structure and tech files told the agent where rules, content and components go and which tasks to cut first.
+- **Specs:** `.kiro/specs/task-03-14-core-game-loop` records requirements, design and tasks for the reduced core loop. It was written alongside delivery, not before it.
+- **Property-based tests (fast-check):** scheduler (every topic once, days in range, heavier topics first), scout staircase, mastery, XP and level, streaks and date math, readiness, battle state machine, boss composition, topic weights.
+- **Playwright power:** planned for checking the Amplify PR preview in a real browser, because the sandbox cannot keep a dev server alive between commands.
+- **Sub-agents, hooks, MCP:** not used this session.
