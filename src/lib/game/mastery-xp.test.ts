@@ -7,7 +7,7 @@ import { levelFromXp, updateStreak, xpForAnswer, xpForLevel } from "./xp";
 import type { TopicProgress } from "./types";
 
 const topic = (over: Partial<TopicProgress> = {}): TopicProgress => ({
-  id: "a", weight: 1, stage: "scout", mastery: 50, scoutLevel: 2, gaps: [], scoutPerfect: false, lastPracticed: null, ...over,
+  id: "a", weight: 1, stage: "scout", mastery: 50, scoutLevel: 2, gaps: [], scoutPerfect: false, lastPracticed: null, seen: [], ...over,
 });
 
 describe("mastery", () => {

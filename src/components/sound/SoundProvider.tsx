@@ -1,75 +1,78 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import {
-  AMBIENT_VOLUME, EFFECT_VOLUME, loadSoundPref, saveSoundPref, soundFile, type SoundEffect,
-} from "@/lib/sound";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { AMBIENT_VOLUME, EFFECT_VOLUME, soundFile, UNLOCK_EVENTS, type SoundEffect } from "@/lib/sound";
 
 type SoundContextValue = {
-  enabled: boolean;
-  setEnabled: (on: boolean) => void;
   play: (id: SoundEffect) => void;
 };
 
-const SoundContext = createContext<SoundContextValue>({ enabled: false, setEnabled: () => {}, play: () => {} });
+const SoundContext = createContext<SoundContextValue>({ play: () => {} });
 
-/** Autoplay rules can reject play(), and some environments throw. A missed sound is never worth an error. */
-async function safePlay(audio: HTMLAudioElement): Promise<void> {
+/** Resolves true when the audio started. Autoplay rules reject play() until the user interacts. */
+async function tryPlay(audio: HTMLAudioElement): Promise<boolean> {
   try {
     await audio.play();
+    return true;
   } catch {
-    // Ignored on purpose: sound is decoration.
+    return false;
   }
 }
 
-/** Sound is off by default, remembered per browser, and never loads files until turned on. */
+/**
+ * Sound is always on (product decision). The ambient loop starts as soon as the browser allows it,
+ * which is the first click, tap or key press, and keeps playing in background tabs.
+ * The provider sits in the root layout, so the loop survives client-side navigation.
+ */
 export function SoundProvider({ children }: Readonly<{ children: ReactNode }>) {
-  const [enabled, setEnabled] = useState(false);
   const ambient = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Reading browser storage has to happen after hydration.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setEnabled(loadSoundPref(window.localStorage));
-  }, []);
+    const loop = new Audio(soundFile("ambient"));
+    loop.loop = true;
+    loop.volume = AMBIENT_VOLUME;
+    ambient.current = loop;
 
-  useEffect(() => {
-    if (!enabled) {
-      ambient.current?.pause();
-      return;
-    }
-    if (!ambient.current) {
-      const audio = new Audio(soundFile("ambient"));
-      audio.loop = true;
-      audio.volume = AMBIENT_VOLUME;
-      ambient.current = audio;
-    }
-    const loop = ambient.current;
-    void safePlay(loop);
-    const onVisibility = () => {
-      if (document.hidden) loop.pause();
-      else void safePlay(loop);
+    // One attempt at a time, and none after the loop has started, so quick gestures never double-play.
+    // A gesture that lands during a pending attempt asks for one retry; browsers remember the
+    // interaction, so the retry is allowed even though it runs after the event.
+    let started = false;
+    let pending = false;
+    let retry = false;
+    const removeListeners = () => {
+      for (const event of UNLOCK_EVENTS) window.removeEventListener(event, unlock);
     };
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [enabled]);
+    async function unlock() {
+      if (started) return;
+      if (pending) {
+        retry = true;
+        return;
+      }
+      pending = true;
+      started = await tryPlay(loop);
+      pending = false;
+      if (started) removeListeners();
+      else if (retry) {
+        retry = false;
+        await unlock();
+      }
+    }
+    for (const event of UNLOCK_EVENTS) window.addEventListener(event, unlock);
+    void unlock();
 
-  const choose = useCallback((on: boolean) => {
-    setEnabled(on);
-    saveSoundPref(window.localStorage, on);
+    return () => {
+      removeListeners();
+      loop.pause();
+    };
   }, []);
 
-  const play = useCallback(
-    (id: SoundEffect) => {
-      if (!enabled) return;
-      const audio = new Audio(soundFile(id));
-      audio.volume = EFFECT_VOLUME;
-      void safePlay(audio);
-    },
-    [enabled],
-  );
+  const play = useCallback((id: SoundEffect) => {
+    const audio = new Audio(soundFile(id));
+    audio.volume = EFFECT_VOLUME;
+    void tryPlay(audio);
+  }, []);
 
-  const value = useMemo(() => ({ enabled, setEnabled: choose, play }), [enabled, choose, play]);
+  const value = useMemo(() => ({ play }), [play]);
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
 }
 

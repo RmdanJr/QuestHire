@@ -24,11 +24,18 @@ describe("content bank", () => {
     }
   });
 
-  it("gives every quiz topic enough questions at each level for a scout", () => {
+  it("gives every quiz room 15 questions, 5 per level, so a full pass never repeats", () => {
     for (const topic of ALL_TOPICS.filter((t) => t.kind === "quiz")) {
-      expect(topic.questions).toHaveLength(6);
-      for (const level of [1, 2, 3]) expect(topic.questions.filter((q) => q.level === level)).toHaveLength(2);
+      expect(topic.questions).toHaveLength(15);
+      for (const level of [1, 2, 3]) expect(topic.questions.filter((q) => q.level === level)).toHaveLength(5);
     }
+  });
+
+  it("has unique prompts and spreads the right answer across positions", () => {
+    const prompts = ALL_TOPICS.flatMap((t) => t.questions.map((q) => q.prompt));
+    expect(new Set(prompts).size).toBe(prompts.length);
+    const counts = [0, 1, 2, 3].map((p) => ALL_TOPICS.flatMap((t) => t.questions).filter((q) => q.answer === p).length);
+    for (const n of counts) expect(n).toBeGreaterThan(prompts.length / 8);
   });
 
   it("looks things up by id", () => {

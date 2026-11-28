@@ -1,7 +1,8 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { INTERVIEW_TYPES } from "./types";
-import { topicsForType } from "@/lib/content";
+import { ALL_TOPICS, topicsForType } from "@/lib/content";
+import { answerScout, pickScoutQuestion, scoutResult, startScout } from "./staircase";
 import { answer, currentQuestion, startBattle } from "./battle";
 import {
   battleQuestions, bossUnlocked, checkQuestions, completeScout, createCampaign, daysLeft, finishBattle,
@@ -62,11 +63,11 @@ describe("topic loop", () => {
   it("sends a perfect scout straight to battle and an imperfect one to lore", () => {
     const c = make();
     const id = orderedTopics(c)[0].id;
-    const perfect = completeScout(c, id, { level: 3, perfect: true, gaps: [], mastery: 60, missed: [] }, 40, base.today);
+    const perfect = completeScout(c, id, { level: 3, perfect: true, gaps: [], mastery: 60, missed: [], asked: ["bs-1", "bs-2"] }, 40, base.today);
     expect(perfect.topics.find((t) => t.id === id)).toMatchObject({ stage: "battle", mastery: 60 });
     expect(perfect.xp).toBe(40);
     expect(perfect.streak.count).toBe(1);
-    const gappy = completeScout(c, id, { level: 1, perfect: false, gaps: [2], mastery: 20, missed: ["bs-3"] }, 0, base.today);
+    const gappy = completeScout(c, id, { level: 1, perfect: false, gaps: [2], mastery: 20, missed: ["bs-3"], asked: ["bs-3"] }, 0, base.today);
     expect(gappy.topics.find((t) => t.id === id)!.stage).toBe("lore");
     expect(gappy.missed).toEqual(["bs-3"]);
     expect(finishLore(gappy, id).topics.find((t) => t.id === id)!.stage).toBe("battle");
@@ -75,7 +76,7 @@ describe("topic loop", () => {
   it("walks battle, check and clear, and keeps missed ids unique", () => {
     let c = make();
     const id = orderedTopics(c)[0].id;
-    c = completeScout(c, id, { level: 3, perfect: true, gaps: [], mastery: 40, missed: [] }, 0, base.today);
+    c = completeScout(c, id, { level: 3, perfect: true, gaps: [], mastery: 40, missed: [], asked: [] }, 0, base.today);
     const w = win(c, id);
     c = finishBattle(c, id, w, base.today);
     expect(c.topics.find((t) => t.id === id)!.stage).toBe("check");
@@ -174,5 +175,53 @@ describe("review chamber", () => {
     expect(c1.missed.sort()).toEqual([qs[1].id, "other"].sort());
     expect(c1.xp).toBe(b.xp);
     expect(c1.streak.count).toBe(1);
+  });
+});
+
+describe("no repeated questions within a room", () => {
+  const quizTopics = ALL_TOPICS.filter((t) => t.kind === "quiz");
+
+  it("scout, battle and mastery check never repeat, whatever the answers", () => {
+    fc.assert(
+      fc.property(
+        fc.constantFrom(...quizTopics),
+        fc.array(fc.boolean(), { minLength: 5, maxLength: 5 }),
+        (topic, answers) => {
+          let scout = startScout();
+          for (const correct of answers) {
+            const q = pickScoutQuestion(scout, topic.questions)!;
+            scout = answerScout(scout, q, correct);
+          }
+          const result = scoutResult(scout);
+          const seen = result.asked;
+          const battle = battleQuestions(topic.questions, result.gaps, seen, result.missed);
+          const check = checkQuestions(topic.questions, [...seen, ...battle.map((q) => q.id)], result.missed);
+          const all = [...seen, ...battle.map((q) => q.id), ...check.map((q) => q.id)];
+          expect(all).toHaveLength(13);
+          expect(new Set(all).size).toBe(13);
+        },
+      ),
+    );
+  });
+
+  it("retries after a lost battle use fresh questions, then missed ones before right ones", () => {
+    const qs = quizTopics[0].questions;
+    const first = battleQuestions(qs, [], [], []);
+    const second = battleQuestions(qs, [], first.map((q) => q.id), []);
+    expect(second.some((q) => first.includes(q))).toBe(false);
+    const allSeen = qs.map((q) => q.id);
+    const missed = [qs[14].id];
+    expect(battleQuestions(qs, [], allSeen, missed)[0].id).toBe(qs[14].id);
+    expect(checkQuestions(qs, allSeen, missed)[0].id).toBe(qs[14].id);
+  });
+
+  it("records every question shown in the room's seen list", () => {
+    let c = make();
+    const id = orderedTopics(c)[0].id;
+    c = completeScout(c, id, { level: 2, perfect: false, gaps: [1], mastery: 30, missed: [], asked: ["bs-1", "bs-2"] }, 0, base.today);
+    const b = win(c, id, topicsForType("behavioral")[0].questions.slice(2, 4));
+    c = finishBattle(c, id, b, base.today);
+    c = finishCheck(c, id, win(c, id, topicsForType("behavioral")[0].questions.slice(3, 5)), base.today);
+    expect(c.topics.find((t) => t.id === id)!.seen).toEqual(["bs-1", "bs-2", "bs-3", "bs-4", "bs-5"]);
   });
 });

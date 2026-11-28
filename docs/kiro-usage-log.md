@@ -70,3 +70,7 @@ A running record of how Kiro was used to build QuestHire. It feeds the Kiroween 
 - **Research:** checked current xAI prices, rate limits and output terms before spending; recorded in `research-and-licenses.md`.
 - **Curation:** the agent reviewed 78 candidates on contact sheets and picked 26 (for example rejecting a room icon whose rune read as a letter). Total spend $3.12, from xAI's reported costs.
 - **Playwright power:** used to check the PR preview with the new art.
+
+## Session 3b: UX improvements (PR #9)
+- Resume upload became a real button (hidden native input, styled label, keyboard focus ring) and every clickable control got the pointer cursor (Tailwind 4 no longer sets it).
+- Sound changed to always on at the user's request. The agent flagged the browser autoplay limit and the WCAG 1.4.2 trade-off, and recorded the decision in `theme-and-ui.md` and the roadmap.

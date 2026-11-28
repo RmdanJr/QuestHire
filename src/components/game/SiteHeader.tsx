@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Art } from "@/components/art/Art";
-import { SoundToggle } from "@/components/sound/SoundToggle";
 
 export function SiteHeader() {
   return (
@@ -14,7 +13,6 @@ export function SiteHeader() {
           <li><Link href="/campaign" className="text-parchment hover:text-candle">Dungeon map</Link></li>
           <li><Link href="/summon" className="text-parchment hover:text-candle">New quest</Link></li>
           <li><Link href="/gallery" className="text-parchment-dim hover:text-candle">Gallery</Link></li>
-          <li><SoundToggle /></li>
         </ul>
       </nav>
     </header>

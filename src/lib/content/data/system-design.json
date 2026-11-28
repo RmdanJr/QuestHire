@@ -108,6 +108,123 @@
         ],
         "answer": 0,
         "explanation": "Show initiative with explicit assumptions."
+      },
+      {
+        "id": "sr-7",
+        "level": 1,
+        "prompt": "Which is a functional requirement?",
+        "options": [
+          "The system has 99.9% uptime",
+          "Users can reset their password",
+          "Pages load in under 1 second",
+          "Data is replicated across regions"
+        ],
+        "answer": 1,
+        "explanation": "Functional requirements describe what the system does."
+      },
+      {
+        "id": "sr-8",
+        "level": 1,
+        "prompt": "Why ask who the users are?",
+        "options": [
+          "It is a polite icebreaker",
+          "Interviewers require it by rule",
+          "It shapes scale, features and constraints",
+          "It decides the programming language"
+        ],
+        "answer": 2,
+        "explanation": "Users drive traffic, features and expectations."
+      },
+      {
+        "id": "sr-9",
+        "level": 1,
+        "prompt": "How many seconds are in a day, roughly?",
+        "options": [
+          "About 1,000",
+          "About 10,000,000",
+          "About 3,600",
+          "About 100,000"
+        ],
+        "answer": 3,
+        "explanation": "86,400 seconds; rounding to 100,000 makes math easy."
+      },
+      {
+        "id": "sr-10",
+        "level": 2,
+        "prompt": "A read-heavy system has a read to write ratio of:",
+        "options": [
+          "Exactly 1:1",
+          "Much greater than 1, like 100:1",
+          "Less than 1, like 1:100",
+          "Zero, it never writes"
+        ],
+        "answer": 1,
+        "explanation": "Read-heavy means many more reads than writes."
+      },
+      {
+        "id": "sr-11",
+        "level": 2,
+        "prompt": "Peak traffic is usually estimated as:",
+        "options": [
+          "Exactly the average",
+          "Half the average",
+          "Two to three times the average",
+          "A thousand times the average"
+        ],
+        "answer": 2,
+        "explanation": "A rough multiplier covers daily spikes."
+      },
+      {
+        "id": "sr-12",
+        "level": 2,
+        "prompt": "100 million users each make 10 requests a day. Average requests per second?",
+        "options": [
+          "About 100",
+          "About 1 million",
+          "About 1,000",
+          "About 10,000"
+        ],
+        "answer": 3,
+        "explanation": "1 billion requests / ~100,000 seconds is about 10,000 per second."
+      },
+      {
+        "id": "sr-13",
+        "level": 3,
+        "prompt": "Each photo is 2 MB and users upload 1 million per day. Storage for 5 years?",
+        "options": [
+          "About 3.6 PB",
+          "About 3.6 TB",
+          "About 360 GB",
+          "About 36 PB"
+        ],
+        "answer": 0,
+        "explanation": "2 TB a day x 1,825 days is about 3.6 PB."
+      },
+      {
+        "id": "sr-14",
+        "level": 3,
+        "prompt": "Availability of 99.99% allows about how much downtime a year?",
+        "options": [
+          "About 5 seconds",
+          "About 53 minutes",
+          "About 3.6 days",
+          "About 9 hours"
+        ],
+        "answer": 1,
+        "explanation": "0.01% of 525,600 minutes is about 53 minutes."
+      },
+      {
+        "id": "sr-15",
+        "level": 3,
+        "prompt": "The interviewer says 'assume infinite scale'. Best reaction?",
+        "options": [
+          "Design for exactly one user",
+          "Refuse to estimate",
+          "Pick realistic numbers anyway and state them as assumptions",
+          "Ignore scale completely"
+        ],
+        "answer": 2,
+        "explanation": "Concrete assumptions keep the design grounded."
       }
     ]
   },
@@ -223,6 +340,123 @@
         ],
         "answer": 1,
         "explanation": "A trade-off for availability and latency."
+      },
+      {
+        "id": "ss-7",
+        "level": 1,
+        "prompt": "An index on a database column mainly speeds up:",
+        "options": [
+          "Every write",
+          "Backups",
+          "Lookups by that column",
+          "Network transfers"
+        ],
+        "answer": 2,
+        "explanation": "Indexes trade write cost and space for faster reads."
+      },
+      {
+        "id": "ss-8",
+        "level": 1,
+        "prompt": "A CDN is best for serving:",
+        "options": [
+          "Bank transactions",
+          "User passwords",
+          "Write-heavy logs",
+          "Static files like images and scripts close to users"
+        ],
+        "answer": 3,
+        "explanation": "CDNs cache static content at the edge."
+      },
+      {
+        "id": "ss-9",
+        "level": 1,
+        "prompt": "What does TTL mean for a cache entry?",
+        "options": [
+          "How long it lives before it expires",
+          "Its total size",
+          "Its type label",
+          "Who can read it"
+        ],
+        "answer": 0,
+        "explanation": "Time to live controls staleness."
+      },
+      {
+        "id": "ss-10",
+        "level": 2,
+        "prompt": "Write-through caching means:",
+        "options": [
+          "Writes go to the cache and the database together",
+          "Writes skip the database",
+          "Reads skip the cache",
+          "The cache is never updated"
+        ],
+        "answer": 0,
+        "explanation": "Write-through keeps cache and store in step at write time."
+      },
+      {
+        "id": "ss-11",
+        "level": 2,
+        "prompt": "Why denormalise data in a read-heavy system?",
+        "options": [
+          "To save disk space",
+          "To avoid expensive joins on every read",
+          "To make writes simpler",
+          "Because joins are forbidden"
+        ],
+        "answer": 1,
+        "explanation": "Duplicating data trades storage and write cost for faster reads."
+      },
+      {
+        "id": "ss-12",
+        "level": 2,
+        "prompt": "A key-value store is a good fit for:",
+        "options": [
+          "Complex reporting queries",
+          "Multi-table transactions",
+          "Session data looked up by id",
+          "Full-text search with ranking"
+        ],
+        "answer": 2,
+        "explanation": "Simple access by key is what key-value stores do best."
+      },
+      {
+        "id": "ss-13",
+        "level": 3,
+        "prompt": "Consistent hashing helps sharding because:",
+        "options": [
+          "It encrypts every key",
+          "It removes the need for replicas",
+          "It sorts keys alphabetically",
+          "Adding a node moves only a small share of keys"
+        ],
+        "answer": 3,
+        "explanation": "Only neighbouring ranges move when nodes join or leave."
+      },
+      {
+        "id": "ss-14",
+        "level": 3,
+        "prompt": "A cache stampede happens when:",
+        "options": [
+          "Many requests miss at once and all hit the database",
+          "The cache is too large",
+          "Keys are too short",
+          "A CDN goes down"
+        ],
+        "answer": 0,
+        "explanation": "Locking or staggered expiry prevents the thundering herd."
+      },
+      {
+        "id": "ss-15",
+        "level": 3,
+        "prompt": "Leader-follower replication with async writes risks:",
+        "options": [
+          "Never being able to read",
+          "Losing recent writes if the leader fails",
+          "Doubling every write's latency",
+          "Disabling all indexes"
+        ],
+        "answer": 1,
+        "explanation": "Async replicas may lag, so a failover can drop the newest writes."
       }
     ]
   },

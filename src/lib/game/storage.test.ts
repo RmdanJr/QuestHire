@@ -31,6 +31,15 @@ describe("storage", () => {
     expect(loadCampaign(memory({ [STORAGE_KEY]: JSON.stringify({ ...campaign, type: "alien" }) }))).toBeNull();
   });
 
+  it("loads saves made before rooms tracked seen questions", () => {
+    const old = {
+      ...campaign,
+      topics: campaign.topics.map((t) => Object.fromEntries(Object.entries(t).filter(([key]) => key !== "seen"))),
+    };
+    const loaded = loadCampaign(memory({ [STORAGE_KEY]: JSON.stringify(old) }));
+    expect(loaded?.topics.every((t) => Array.isArray(t.seen) && t.seen.length === 0)).toBe(true);
+  });
+
   it("does not throw when storage is blocked", () => {
     const blocked = {
       getItem: () => { throw new Error("denied"); },

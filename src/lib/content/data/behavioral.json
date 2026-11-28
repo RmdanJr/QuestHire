@@ -107,6 +107,123 @@
         ],
         "answer": 2,
         "explanation": "Honesty plus learning shows maturity."
+      },
+      {
+        "id": "bs-7",
+        "level": 1,
+        "prompt": "How long should the Situation part usually be?",
+        "options": [
+          "Several minutes",
+          "As long as possible",
+          "It should be skipped",
+          "One or two sentences"
+        ],
+        "answer": 3,
+        "explanation": "Set the scene fast so most time goes to your actions."
+      },
+      {
+        "id": "bs-8",
+        "level": 1,
+        "prompt": "In STAR, the Task describes:",
+        "options": [
+          "What you were responsible for",
+          "What the company sells",
+          "Your job title only",
+          "What went wrong elsewhere"
+        ],
+        "answer": 0,
+        "explanation": "The task frames the goal your actions served."
+      },
+      {
+        "id": "bs-9",
+        "level": 1,
+        "prompt": "Why do interviewers ask behavioral questions?",
+        "options": [
+          "To fill time before coding",
+          "Past behaviour is a good guide to future behaviour",
+          "To test your memory of dates",
+          "To hear about your personal life"
+        ],
+        "answer": 1,
+        "explanation": "They look for evidence of how you actually work."
+      },
+      {
+        "id": "bs-10",
+        "level": 2,
+        "prompt": "You cannot remember an exact number for the Result. You:",
+        "options": [
+          "Invent a precise figure",
+          "Skip the result entirely",
+          "Say results do not matter",
+          "Give an honest estimate and say it is approximate"
+        ],
+        "answer": 3,
+        "explanation": "An honest estimate keeps credibility; made-up precision does not."
+      },
+      {
+        "id": "bs-11",
+        "level": 2,
+        "prompt": "Your story's Action part is just 'we fixed it'. How do you improve it?",
+        "options": [
+          "Name the specific steps you took and why",
+          "Add more about the situation",
+          "Mention the team size",
+          "Say it was hard"
+        ],
+        "answer": 0,
+        "explanation": "Concrete steps and reasoning are what get scored."
+      },
+      {
+        "id": "bs-12",
+        "level": 2,
+        "prompt": "The interviewer asks a follow-up you did not plan for. You:",
+        "options": [
+          "Make up a better version",
+          "Pause, think, and answer from what really happened",
+          "Repeat your prepared answer",
+          "Say you cannot remember anything"
+        ],
+        "answer": 1,
+        "explanation": "Follow-ups test whether the story is real; honesty holds up."
+      },
+      {
+        "id": "bs-13",
+        "level": 3,
+        "prompt": "How many stories should you prepare for a behavioral round?",
+        "options": [
+          "One story for everything",
+          "Thirty scripted answers",
+          "Six to eight flexible stories covering common themes",
+          "None, improvise every time"
+        ],
+        "answer": 2,
+        "explanation": "A small set of rich stories covers most questions without sounding rehearsed."
+      },
+      {
+        "id": "bs-14",
+        "level": 3,
+        "prompt": "Your best story is from a side project, not work. Is that okay?",
+        "options": [
+          "No, only paid work counts",
+          "Only if you pretend it was work",
+          "Only for junior roles",
+          "Yes, if it shows the skill asked about and is clearly framed"
+        ],
+        "answer": 3,
+        "explanation": "Interviewers care about the behaviour shown; just be clear about the context."
+      },
+      {
+        "id": "bs-15",
+        "level": 3,
+        "prompt": "Which result shows the most impact?",
+        "options": [
+          "Cut onboarding from two weeks to three days for every new hire",
+          "Improved things a bit",
+          "Made the team happier, I think",
+          "Got good feedback once"
+        ],
+        "answer": 0,
+        "explanation": "Scale, a number and who benefited make impact clear."
       }
     ]
   },
@@ -219,6 +336,123 @@
         ],
         "answer": 3,
         "explanation": "Support first, escalate only if needed."
+      },
+      {
+        "id": "bt-7",
+        "level": 1,
+        "prompt": "What shows good collaboration in a story?",
+        "options": [
+          "You asked for input and shared credit",
+          "You did everything alone",
+          "You avoided meetings",
+          "You kept information to yourself"
+        ],
+        "answer": 0,
+        "explanation": "Collaboration shows in how you involve others."
+      },
+      {
+        "id": "bt-8",
+        "level": 1,
+        "prompt": "A teammate needs help while you are busy. A good story shows:",
+        "options": [
+          "You ignored them",
+          "You helped, or found someone who could, without dropping your own work",
+          "You dropped everything permanently",
+          "You complained to the manager"
+        ],
+        "answer": 1,
+        "explanation": "Balancing help with your own commitments is the signal."
+      },
+      {
+        "id": "bt-9",
+        "level": 1,
+        "prompt": "Asked about working with someone difficult, avoid:",
+        "options": [
+          "Explaining the problem",
+          "Showing what you did",
+          "Insulting the person",
+          "Describing the outcome"
+        ],
+        "answer": 2,
+        "explanation": "Interviewers worry you will speak about them the same way."
+      },
+      {
+        "id": "bt-10",
+        "level": 2,
+        "prompt": "Your manager makes a decision you disagree with. A strong answer shows:",
+        "options": [
+          "You complained to the team",
+          "You ignored the decision",
+          "You shared your concerns privately with reasons, then committed",
+          "You went over their head right away"
+        ],
+        "answer": 2,
+        "explanation": "Respectful disagreement followed by commitment is the mature pattern."
+      },
+      {
+        "id": "bt-11",
+        "level": 2,
+        "prompt": "How do you show you can work across teams?",
+        "options": [
+          "Say other teams are slow",
+          "Say you only work alone",
+          "Describe a meeting you skipped",
+          "Describe aligning with another team on a shared goal"
+        ],
+        "answer": 3,
+        "explanation": "Cross-team stories show influence without authority."
+      },
+      {
+        "id": "bt-12",
+        "level": 2,
+        "prompt": "A remote teammate keeps missing messages. A good first step is:",
+        "options": [
+          "Ask how they prefer to communicate and agree on a channel",
+          "Report them at once",
+          "Stop messaging them",
+          "Message their manager daily"
+        ],
+        "answer": 0,
+        "explanation": "Many conflicts are process problems, not people problems."
+      },
+      {
+        "id": "bt-13",
+        "level": 3,
+        "prompt": "You influenced a decision without authority. Which detail matters most?",
+        "options": [
+          "Your job title",
+          "How you used data and listened to concerns to win support",
+          "How loudly you argued",
+          "That you were right all along"
+        ],
+        "answer": 1,
+        "explanation": "Influence comes from evidence and understanding others' needs."
+      },
+      {
+        "id": "bt-14",
+        "level": 3,
+        "prompt": "Asked about a conflict you could not resolve, a strong answer:",
+        "options": [
+          "Says you never have conflicts",
+          "Blames the other person",
+          "Explains what you tried, the result, and what you would do differently",
+          "Says you left the team"
+        ],
+        "answer": 2,
+        "explanation": "Honest reflection on a hard case shows maturity."
+      },
+      {
+        "id": "bt-15",
+        "level": 3,
+        "prompt": "You mentored someone. What makes the story strongest?",
+        "options": [
+          "How many hours you spent",
+          "That they thanked you",
+          "That mentoring is important",
+          "A clear change in their skills or results because of your help"
+        ],
+        "answer": 3,
+        "explanation": "Mentoring is judged by the growth of the person you helped."
       }
     ]
   },
@@ -331,6 +565,123 @@
         ],
         "answer": 2,
         "explanation": "Decision quality under uncertainty, with a learned safeguard."
+      },
+      {
+        "id": "bg-7",
+        "level": 1,
+        "prompt": "What is a growth mindset?",
+        "options": [
+          "Believing talent is fixed",
+          "Avoiding hard tasks",
+          "Never asking for help",
+          "Believing skills improve with effort and feedback"
+        ],
+        "answer": 3,
+        "explanation": "Interviewers look for people who keep learning."
+      },
+      {
+        "id": "bg-8",
+        "level": 1,
+        "prompt": "Asked how you learn new tools, a good answer includes:",
+        "options": [
+          "A recent example and the steps you took",
+          "You never need to learn",
+          "You wait for training",
+          "You avoid new tools"
+        ],
+        "answer": 0,
+        "explanation": "An example proves the habit."
+      },
+      {
+        "id": "bg-9",
+        "level": 1,
+        "prompt": "Asked about a time you were wrong, you should:",
+        "options": [
+          "Say you are rarely wrong",
+          "Admit it plainly and explain what changed",
+          "Blame unclear requirements",
+          "Pick a story where you were secretly right"
+        ],
+        "answer": 1,
+        "explanation": "Owning mistakes builds trust."
+      },
+      {
+        "id": "bg-10",
+        "level": 2,
+        "prompt": "You missed a deadline. Which part of the story matters most?",
+        "options": [
+          "Who else was late",
+          "How busy you were",
+          "That deadlines are arbitrary",
+          "How you communicated early and what you changed afterwards"
+        ],
+        "answer": 3,
+        "explanation": "Early communication and a process fix show responsibility."
+      },
+      {
+        "id": "bg-11",
+        "level": 2,
+        "prompt": "Someone gives you vague feedback like 'be more proactive'. You:",
+        "options": [
+          "Ask for a specific example and agree on what good looks like",
+          "Ignore it",
+          "Argue that you are proactive",
+          "Agree and change nothing"
+        ],
+        "answer": 0,
+        "explanation": "Turning vague feedback into concrete actions shows maturity."
+      },
+      {
+        "id": "bg-12",
+        "level": 2,
+        "prompt": "How do you show you can handle changing priorities?",
+        "options": [
+          "Say you refuse changes",
+          "Describe re-planning quickly and keeping people informed",
+          "Say you work on everything at once",
+          "Say priorities never change"
+        ],
+        "answer": 1,
+        "explanation": "Adaptability shows in how you re-plan and communicate."
+      },
+      {
+        "id": "bg-13",
+        "level": 3,
+        "prompt": "A failure story where nothing could have been done differently is:",
+        "options": [
+          "The ideal answer",
+          "Required by most interviewers",
+          "Weak, because it shows no learning",
+          "Better than a real mistake"
+        ],
+        "answer": 2,
+        "explanation": "The point of the question is the lesson."
+      },
+      {
+        "id": "bg-14",
+        "level": 3,
+        "prompt": "You learned a hard lesson from a project that was cancelled. A strong answer:",
+        "options": [
+          "Says cancellations are never your fault",
+          "Avoids talking about it",
+          "Says the project was perfect",
+          "Explains the decision, your part in it and what you now do earlier"
+        ],
+        "answer": 3,
+        "explanation": "Show how the experience changed your approach."
+      },
+      {
+        "id": "bg-15",
+        "level": 3,
+        "prompt": "Asked about the hardest feedback you received, the best story:",
+        "options": [
+          "Shows the feedback stung, what you did with it, and the result",
+          "Shows you proved the person wrong",
+          "Shows you never got hard feedback",
+          "Shows you left the team"
+        ],
+        "answer": 0,
+        "explanation": "Real feedback, real action and a visible result is the arc they want."
       }
     ]
   }

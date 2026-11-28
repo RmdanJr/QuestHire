@@ -83,6 +83,13 @@ describe("composeBoss", () => {
     expect(first(10)).toBe(1);
   });
 
+  it("asks questions the player has not seen in that room first", () => {
+    const pool = pools[0];
+    const seen = pool.questions.slice(0, 10).map((q) => q.id);
+    const boss = composeBoss([{ ...pool, seen }], 90, 5);
+    expect(boss.every((b) => !seen.includes(b.question.id))).toBe(true);
+  });
+
   it("copes with no pools", () => {
     expect(composeBoss([], 50)).toEqual([]);
   });

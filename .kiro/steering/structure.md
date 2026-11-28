@@ -32,7 +32,7 @@ Where things live and where new code goes. Stack and coding rules: `tech.md`.
 | `src/lib/ui/` | Pure UI logic behind the meters |
 | `src/lib/game/` | Pure game rules: scheduler, scout staircase, mastery, XP, boss composition. Property-tested |
 | `src/lib/art/` | Art manifest (prompts) and `ready.json` (promoted files); `Art`/`SceneBackground` in `src/components/art/` |
-| `src/lib/sound/` | Sound manifest and preference; `SoundProvider`/`SoundToggle` in `src/components/sound/` |
+| `src/lib/sound/` | Sound manifest and volumes; `SoundProvider` in `src/components/sound/` |
 | `src/lib/llm/` | `LLMClient` interface, Bedrock adapter, Zod schemas (Bedrock rules apply here) |
 | `src/lib/code-runner/` | `CodeRunner` interface and the Judge0 client (Task 10) |
 | `src/lib/<domain>/` | Other server-side logic (resume parsing, campaigns, problem bank) |

@@ -25,6 +25,8 @@ const campaignSchema = z.object({
       gaps: z.array(level),
       scoutPerfect: z.boolean(),
       lastPracticed: isoDate.nullable(),
+      // Saves from before the seen list load with an empty one.
+      seen: z.array(z.string()).default([]),
     }),
   ),
   plan: z.array(z.object({ day: z.number(), topicIds: z.array(z.string()) })),
