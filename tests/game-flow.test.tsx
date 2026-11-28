@@ -1,5 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { BossClient } from "@/app/campaign/boss/BossClient";
 import { CampaignClient } from "@/app/campaign/CampaignClient";
@@ -63,17 +65,25 @@ describe("summoning circle", () => {
     expect(campaign.topics).toHaveLength(3);
   });
 
-  it("explains when an invite has nothing recognisable, rejects bad files and warns about replacing a quest", async () => {
+  it("reads PDF/DOCX/TXT uploads, rejects bad files, explains unreadable invites and warns about replacing a quest", async () => {
     const user = userEvent.setup({ applyAccept: false });
     seed(makeCampaign());
     renderGame(<SummonClient />);
     expect(await screen.findByRole("note")).toHaveTextContent(/replaces it/);
-    await user.upload(screen.getByLabelText(/upload a .txt/i), new File(["x"], "resume.pdf", { type: "application/pdf" }));
-    expect(await screen.findByText(/Only .txt or .md/)).toBeInTheDocument();
-    await user.upload(screen.getByLabelText(/upload a .txt/i), new File(["Experienced with Docker and Kubernetes"], "cv.txt", { type: "text/plain" }));
+    const upload = () => screen.getByLabelText(/upload your resume/i);
+    await user.upload(upload(), new File(["x"], "resume.pdf", { type: "application/pdf" }));
+    expect(await screen.findByText(/does not look like a real PDF/)).toBeInTheDocument();
+    await user.upload(upload(), new File(["x"], "resume.doc", { type: "application/msword" }));
+    expect(await screen.findByText(/Save it as .docx or PDF/)).toBeInTheDocument();
+    await user.upload(upload(), new File([readFileSync(path.join(import.meta.dirname, "fixtures/resume/sample.docx"))], "cv.docx"));
+    expect(await screen.findByText(/Read cv.docx/)).toBeInTheDocument();
+    expect(screen.getByText("Redis")).toBeInTheDocument();
+    expect((screen.getByLabelText(/paste the text/i) as HTMLTextAreaElement).value).toContain("Jane Placeholder");
+    expect(upload()).toHaveValue("");
+    await user.upload(upload(), new File(["Experienced with Docker and Kubernetes"], "cv.txt", { type: "text/plain" }));
     expect(await screen.findByText("Docker")).toBeInTheDocument();
-    await user.upload(screen.getByLabelText(/upload a .txt/i), new File([new Uint8Array(100_001)], "big.txt", { type: "text/plain" }));
-    expect(await screen.findByText(/too large/)).toBeInTheDocument();
+    await user.upload(upload(), new File([new Uint8Array(5 * 1024 * 1024 + 1)], "big.pdf", { type: "application/pdf" }));
+    expect(await screen.findByText(/larger than 5 MB/)).toBeInTheDocument();
     await clickButton(user, /next: the interview/i);
     await user.type(screen.getByLabelText(/paste the invite/i), "hello there");
     await user.click(screen.getByRole("button", { name: "Read the invite" }));

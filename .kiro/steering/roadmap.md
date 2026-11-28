@@ -11,7 +11,7 @@ This file is the source of truth for the build plan. A new chat can be asked to 
 - **Done:** Task 1 (foundation and design system), CI hardening, SonarQube Cloud cleanup, coverage gate, the first AWS Amplify deploy, and (branch `feat/core-game-loop`) a playable core loop: Tasks 5, 6, 7, 8, 9 and 14 in full for all five interview types, plus reduced versions of 3, 4, 10, 11, 12 and 13. Details below.
 - **Reduced or partly built:**
   - Task 3: `LLMClient`, Bedrock Converse adapter, Zod validate-and-retry wrapper, token cap and `/api/llm/critique` exist with mocked tests. Not done: model spike, IAM role, schema warm-up (need AWS access).
-  - Task 4: wardrobe takes pasted text or .txt/.md and extracts skills. Not done: auth, guest sessions, S3, PDF parsing.
+  - Task 4: wardrobe reads PDF (`unpdf`), DOCX (`mammoth`), TXT or MD in the browser (5 MB cap, file signature checked, nothing uploaded) and extracts skills. Not done: auth, guest sessions, S3, OCR for scanned PDFs, legacy .doc.
   - Task 10: Judge0 client and harness exist with mocked tests. Not done: EC2. Code runs in a browser Web Worker with a 2 s limit instead.
   - Task 11: 3 original problems (not the Blind 75 dataset). Task 13: 2 original problems plus a defend quiz. Task 12: 3 primer-adapted scenarios graded by a keyword rubric, with optional AI critique.
 - **Not started:** Task 2 (art and sound), Task 15 (polish, demo video, write-up, submission).
