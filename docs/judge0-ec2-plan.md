@@ -254,7 +254,7 @@ Then remove `JUDGE0_URL` and `JUDGE0_TOKEN` from Amplify and `.env`. The app fal
 - The instance was stopped afterwards.
 
 ### Open items for the owner
-- Wire `runOnJudge0` into a route handler (nothing calls it yet) and add a per-user rate limit.
+- A global rate limit (the current one is per server instance, see "In-app use" below) and Python in the UI.
 
 ### Client fixed to match the server (Nov 28, 2026)
 `src/lib/code-runner/judge0.ts` now:
@@ -263,3 +263,11 @@ Then remove `JUDGE0_URL` and `JUDGE0_TOKEN` from Amplify and `.env`. The app fal
 - submits with `wait=false`, then polls `GET /submissions/{token}` with doubling delays (250 ms up to 2 s), a 10 s limit per request and a 25 s overall limit, then throws "timed out waiting for the result" (callers fall back to the Web Worker runner);
 - maps status ids: 3 Accepted (parse the result line), 5 time limit, 6 compile error (compile output), memory errors (`MemoryError`, "out of memory") to "Memory limit exceeded.", other ids to stderr, message or the status description.
 The `CodeRunner` result types are unchanged. Live check through CloudFront with the real client: JS Two Sum passed 4/4 (3.3 s), a wrong JS answer failed with hidden details hidden, Python Valid Parentheses passed 6/6 (2.8 s), a JS syntax error returned the compile output, and `while(true){}` returned "Time limit exceeded." (5 s). The instance was stopped afterwards.
+
+### In-app use (Dec 2026)
+- `POST /api/code/run` (`src/app/api/code/run/route.ts`) takes `{ problemId, language, source }` (source up to 64 KB; the tests come from the problem bank on the server) and runs it with `runOnJudge0` using `JUDGE0_URL` and `JUDGE0_TOKEN` from the server env. The token is never returned or logged. Success: 200 with the usual run summary plus `runner: "judge0"`. Judge0 unset, unreachable, stopped, timed out, 401 or 5xx: 503 `{ unavailable: true, reason: "judge0" }`. Over the limit: 429 `{ unavailable: true, reason: "rate-limit" }`. Bad body or unknown problem: 400, oversize body: 413.
+- Server limits are short (3 s per request, 6 s overall) so a stopped instance fails fast; the client gives up after 9 s. Error text from Judge0 is stripped of harness lines, because a harness line holds every test, hidden ones included.
+- Rate limit: sliding window, 10 runs per minute per client IP (first `x-forwarded-for` entry), in memory (`src/lib/code-runner/rate-limit.ts`). It is per server instance, not global, and resets on restart. The header can be spoofed by a client that reaches the origin directly; the limit protects cost and the instance, not identity.
+- `CodeDuel` calls `runCode` (`src/lib/code-runner/run.ts`): route first, then the browser Web Worker (2 s limit) on `unavailable`, any non-OK answer, network error or timeout. A small "Ran on" line shows which runner produced the result.
+- The instance is normally stopped (cold start about 2 min, `npm run judge0:start`), so the Web Worker fallback is the common path in production. The app never starts the instance and its role has no EC2 permission.
+- Live check: with the instance started, the dev server on `.env` ran Two Sum through the route and returned `runner: "judge0"`, 4 of 4 passed; the instance was stopped afterwards.
