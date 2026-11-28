@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { useGame } from "@/components/game/GameProvider";
+import { useVisitKey } from "@/components/game/useVisitKey";
 import { GrimoirePanel, RuneButton } from "@/components/ui";
 import { createCampaign } from "@/lib/game/campaign";
 import { addDays, isIsoDate } from "@/lib/game/dates";
@@ -211,6 +212,12 @@ function ReviewStep({ form, interviewDate, summoning, onBack, onSummon }: Readon
 }
 
 export function SummonClient() {
+  // Fresh on every visit, so a finished summoning never shows its spinner again.
+  const visit = useVisitKey();
+  return <SummonWizard key={visit} />;
+}
+
+function SummonWizard() {
   const { ready, today, start, campaign } = useGame();
   const router = useRouter();
   const reduceMotion = useReducedMotion();

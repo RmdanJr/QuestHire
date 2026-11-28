@@ -6,6 +6,7 @@ import { useState } from "react";
 import { SceneBackground } from "@/components/art/SceneBackground";
 import { useGame } from "@/components/game/GameProvider";
 import { CampaignGuard } from "@/components/game/Guard";
+import { useVisitKey } from "@/components/game/useVisitKey";
 import { QuizBattle } from "@/components/game/QuizBattle";
 import { GrimoirePanel } from "@/components/ui";
 import { getQuestion } from "@/lib/content";
@@ -13,7 +14,9 @@ import { finishReview } from "@/lib/game/campaign";
 import type { Campaign, Question } from "@/lib/game/types";
 
 export function ReviewClient() {
-  return <CampaignGuard>{(campaign, today) => <Review campaign={campaign} today={today} />}</CampaignGuard>;
+  // Fresh on every visit: Next.js keeps hidden routes mounted with their old state.
+  const visit = useVisitKey();
+  return <CampaignGuard>{(campaign, today) => <Review key={visit} campaign={campaign} today={today} />}</CampaignGuard>;
 }
 
 function Review({ campaign, today }: Readonly<{ campaign: Campaign; today: string }>) {

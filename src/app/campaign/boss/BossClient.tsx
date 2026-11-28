@@ -7,6 +7,7 @@ import { SceneBackground } from "@/components/art/SceneBackground";
 import { useGame } from "@/components/game/GameProvider";
 import { useSound } from "@/components/sound/SoundProvider";
 import { CampaignGuard } from "@/components/game/Guard";
+import { useVisitKey } from "@/components/game/useVisitKey";
 import { QuizBattle } from "@/components/game/QuizBattle";
 import { GrimoirePanel, MoonMeter, RuneButton } from "@/components/ui";
 import { guardianArt } from "@/lib/art";
@@ -18,7 +19,9 @@ import { GUARDIANS, improvementReport } from "@/lib/game/report";
 import type { BossReport, Campaign, Question } from "@/lib/game/types";
 
 export function BossClient() {
-  return <CampaignGuard>{(campaign, today) => <Boss campaign={campaign} today={today} />}</CampaignGuard>;
+  // Fresh on every visit: Next.js keeps hidden routes mounted with their old state.
+  const visit = useVisitKey();
+  return <CampaignGuard>{(campaign, today) => <Boss key={visit} campaign={campaign} today={today} />}</CampaignGuard>;
 }
 
 function Boss({ campaign, today }: Readonly<{ campaign: Campaign; today: string }>) {

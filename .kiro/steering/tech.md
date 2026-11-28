@@ -16,3 +16,4 @@ Folder layout and where new code goes: `structure.md`. Environment gotchas: `dev
 - Treat resume and JD text as untrusted data in prompts. Validate every model output with Zod.
 - No secrets in the repo. Use `.env` (ignored) and `.env.example`.
 - Do not commit anything from `.local/` or `data/downloads/`.
+- Cache Components keeps visited routes mounted but hidden (React `<Activity>`) and re-shows them with old state on client-side navigation. A page that picks its content when it mounts (which room, which questions, a wizard step) must reset per visit: key it with `useVisitKey()` from `src/components/game/useVisitKey.ts`. Test it by hiding and re-showing the route in `<Activity>` (see `tests/activity-revisit.test.tsx`).
