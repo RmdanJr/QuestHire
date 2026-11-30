@@ -40,12 +40,15 @@ export function GameProvider({ children }: Readonly<{ children: ReactNode }>) {
     // Browser storage can only be read after hydration. Old saves are migrated by loadCampaign.
     let active = true;
     const now = localIsoDate();
-    withCurrentContent(loadCampaign(window.localStorage), now).then((loaded) => {
+    const saved = loadCampaign(window.localStorage);
+    const show = (loaded: Campaign | null) => {
       if (!active) return;
       setCampaign(loaded);
       setToday(now);
       setReady(true);
-    });
+    };
+    // If lining up with the content fails anyway, play the save as it is.
+    withCurrentContent(saved, now).then(show, () => show(saved));
     return () => {
       active = false;
     };
