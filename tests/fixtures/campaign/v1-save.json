@@ -1,0 +1,92 @@
+{
+  "id": "3f0c2a9e-1b7d-4c55-9a51-6d2f8e4b7a10",
+  "company": "Globex",
+  "role": "Backend Engineer",
+  "type": "algorithmic",
+  "interviewDate": "2026-12-04",
+  "createdOn": "2026-11-28",
+  "jdText": "We need strong hash map skills and Big O analysis.",
+  "skills": [
+    "TypeScript",
+    "Python"
+  ],
+  "topics": [
+    {
+      "id": "algo-hashing",
+      "weight": 2,
+      "stage": "check",
+      "mastery": 60,
+      "scoutLevel": 1,
+      "gaps": [
+        2
+      ],
+      "scoutPerfect": false,
+      "lastPracticed": "2026-11-29",
+      "seen": [
+        "ah-3",
+        "ah-4",
+        "ah-10",
+        "ah-11",
+        "ah-12",
+        "ah-1",
+        "ah-2",
+        "ah-7",
+        "ah-8",
+        "ah-9"
+      ]
+    },
+    {
+      "id": "algo-complexity",
+      "weight": 1,
+      "stage": "scout",
+      "mastery": 0,
+      "scoutLevel": 2,
+      "gaps": [],
+      "scoutPerfect": false,
+      "lastPracticed": null,
+      "seen": []
+    },
+    {
+      "id": "algo-duel",
+      "weight": 0.2,
+      "stage": "battle",
+      "mastery": 50,
+      "scoutLevel": 2,
+      "gaps": [],
+      "scoutPerfect": false,
+      "lastPracticed": "2026-11-29",
+      "seen": []
+    }
+  ],
+  "plan": [
+    {
+      "day": 1,
+      "topicIds": [
+        "algo-hashing"
+      ]
+    },
+    {
+      "day": 3,
+      "topicIds": [
+        "algo-complexity"
+      ]
+    },
+    {
+      "day": 5,
+      "topicIds": [
+        "algo-duel"
+      ]
+    }
+  ],
+  "xp": 92,
+  "streak": {
+    "count": 2,
+    "last": "2026-11-29"
+  },
+  "missed": [
+    "ah-4",
+    "ah-11",
+    "ah-1"
+  ],
+  "boss": null
+}

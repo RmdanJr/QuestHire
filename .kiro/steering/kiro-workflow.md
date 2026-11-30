@@ -33,7 +33,8 @@ Kiro usage is a scored judging criterion ("Technological Implementation"), so us
     aws-and-deployment.md  AWS account, Amplify, cost controls        (auto)
     research-and-licenses.md    vetted sources, licenses, prices      (auto)
     kiroween-submission.md hackathon rules and judging criteria       (auto)
-  specs/task-NN-<name>/    requirements.md, design.md, tasks.md (one per roadmap task)
+  specs/task-NN-<name>/    requirements.md, design.md, tasks.md (one per roadmap task),
+                           plus .config.kiro so the spec opens in Kiro's spec UI
   skills/<name>/           SKILL.md + scripts/ (committed tools; npm run aliases)
     pr-checks/             CI watch and SonarQube Cloud report
     submission-guard/      Kiroween submission and privacy checks

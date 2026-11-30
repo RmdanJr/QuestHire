@@ -47,6 +47,8 @@ export type TopicDef = {
   keywords: readonly string[];
   lore: readonly LoreScroll[];
   questions: readonly Question[];
+  /** Estimated minutes to clear the room. Without it the planner uses a default for the kind. */
+  minutes?: number;
 };
 
 export type RoomStage = "scout" | "lore" | "battle" | "check" | "cleared";
@@ -79,7 +81,21 @@ export type BossReport = {
   finishedOn: string;
 };
 
+/** Save format. Version 1 had no daily time, lantern oil or haunting records. */
+export const CAMPAIGN_VERSION = 2;
+
+/** A missed question that haunts the player until it is beaten in the review chamber. */
+export type Haunt = {
+  /** Question id, also listed in `Campaign.missed`. */
+  id: string;
+  /** yyyy-mm-dd of the first miss. */
+  since: string;
+  /** Wrong answers while haunted, counting the first miss. */
+  misses: number;
+};
+
 export type Campaign = {
+  version: typeof CAMPAIGN_VERSION;
   id: string;
   company: string;
   role: string;
@@ -89,10 +105,23 @@ export type Campaign = {
   createdOn: string;
   jdText: string;
   skills: string[];
+  /** Daily practice time chosen in the summoning circle, in minutes. */
+  minutesPerDay: number;
+  /** Progress for every topic of this interview type: the planned rooms and the ones available outside the plan. */
   topics: TopicProgress[];
+  /** Planned rooms by day. A topic missing from the plan is available outside it. */
   plan: PlanDay[];
   xp: number;
   streak: Streak;
+  /** Haunted questions: answered wrong and not yet beaten in the review chamber, oldest first. */
   missed: string[];
+  /** One haunting record per id in `missed`, in the same order. */
+  haunts: Haunt[];
+  /** Lantern oil in hand. */
+  oil: number;
+  /** Reward sources that already paid oil, so each pays once. */
+  oilPaid: string[];
+  /** Extra candles bought with oil for the next boss fight. */
+  bossCandles: number;
   boss: BossReport | null;
 };

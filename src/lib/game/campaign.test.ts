@@ -1,14 +1,17 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { INTERVIEW_TYPES } from "./types";
-import { ALL_TOPICS, topicsForType } from "@/lib/content";
+import { INTERVIEW_TYPES, type Campaign, type Question, type TopicDef } from "./types";
+import { ALL_TOPICS, getTopic, topicsForType } from "@/lib/content";
 import { answerScout, pickScoutQuestion, scoutResult, startScout } from "./staircase";
-import { answer, currentQuestion, startBattle } from "./battle";
+import { answer, currentQuestion, startBattle, type BattleState } from "./battle";
 import {
-  battleQuestions, bossUnlocked, checkQuestions, completeScout, createCampaign, daysLeft, finishBattle,
-  finishBoss, finishCheck, finishLore, finishProject, finishReview, orderedTopics, roomStatus,
+  availableTopics, battleQuestions, bossPools, bossUnlocked, checkQuestions, completeScout, createCampaign, daysLeft, finishBattle,
+  finishBoss, finishCheck, finishLore, finishProject, finishReview, isPlanned, orderedTopics, roomStatus, syncWithContent,
 } from "./campaign";
+import { buyBossCandle, CANDLE_PRICE, oilSource, rewardSolve } from "./oil";
+import { campaignReadiness, readiness } from "./readiness";
 import { improvementReport } from "./report";
+import { DEFAULT_MINUTES_PER_DAY, planOrder, topicMinutes } from "./scheduler";
 import { topicWeight } from "./weights";
 
 const base = { id: "c1", company: " Acme ", role: "Engineer", jdText: "", skills: [] as string[], today: "2026-11-28" };
@@ -223,5 +226,196 @@ describe("no repeated questions within a room", () => {
     c = finishBattle(c, id, b, base.today);
     c = finishCheck(c, id, win(c, id, topicsForType("behavioral")[0].questions.slice(3, 5)), base.today);
     expect(c.topics.find((t) => t.id === id)!.seen).toEqual(["bs-1", "bs-2", "bs-3", "bs-4", "bs-5"]);
+  });
+});
+
+/** Behavioral rooms are 15 minutes each, so one day at 15 minutes plans one room and leaves two outside the plan. */
+const tight = () => createCampaign({ ...base, type: "behavioral", interviewDate: "2026-11-29", minutesPerDay: 15 });
+const lostReport = { won: false, correct: 0, total: 1, perTopic: [], finishedOn: base.today };
+
+/** A battle over `questions` where the i-th answer is right when `right[i]` is true. It never runs out of candles. */
+function fight(questions: readonly Question[], right: readonly boolean[]): BattleState {
+  let b = startBattle(questions, questions.length + 1);
+  questions.forEach((q, i) => {
+    b = answer(b, right[i] ? q.answer : (q.answer + 1) % 4);
+  });
+  return b;
+}
+
+describe("the plan in a campaign", () => {
+  it("stores the daily time, plans what fits and keeps the rest available", () => {
+    const c = tight();
+    expect(c.minutesPerDay).toBe(15);
+    expect(c.topics).toHaveLength(3);
+    expect(orderedTopics(c).map((t) => t.id)).toEqual(["beh-star"]);
+    expect(availableTopics(c).map((t) => t.id)).toEqual(["beh-teamwork", "beh-growth"]);
+    expect(isPlanned(c, "beh-star")).toBe(true);
+    expect(isPlanned(c, "beh-growth")).toBe(false);
+    expect(make().minutesPerDay).toBe(DEFAULT_MINUTES_PER_DAY);
+    expect(createCampaign({ ...base, type: "screen", interviewDate: "2026-12-04", minutesPerDay: Number.NaN }).minutesPerDay).toBe(DEFAULT_MINUTES_PER_DAY);
+  });
+
+  it("splits every campaign's topics into planned and available, with the plan inside the time left", () => {
+    fc.assert(
+      fc.property(fc.constantFrom(...INTERVIEW_TYPES), fc.integer({ min: 0, max: 20 }), fc.integer({ min: 1, max: 120 }), (type, days, daily) => {
+        const interviewDate = new Date(Date.UTC(2026, 10, 28 + days)).toISOString().slice(0, 10);
+        const c = createCampaign({ ...base, type, interviewDate, minutesPerDay: daily });
+        const planned = orderedTopics(c).map((t) => t.id);
+        const extra = availableTopics(c).map((t) => t.id);
+        expect([...planned, ...extra].sort()).toEqual(c.topics.map((t) => t.id).sort());
+        expect(planned.some((id) => extra.includes(id))).toBe(false);
+        expect(planned.length).toBeGreaterThan(0);
+        const minutes = planned.reduce((sum, id) => sum + topicMinutes(getTopic(id)!), 0);
+        expect(minutes <= Math.max(1, days) * daily || planned.length === 1).toBe(true);
+      }),
+    );
+  });
+
+  it("opens planned rooms one at a time, leaves the others available, and opens the boss door from the plan alone", () => {
+    let c = tight();
+    expect(roomStatus(c, "beh-star")).toBe("open");
+    expect(roomStatus(c, "beh-teamwork")).toBe("available");
+    expect(bossUnlocked(c)).toBe(false);
+    c = finishProject(c, "beh-star", 1, true, base.today);
+    expect(roomStatus(c, "beh-star")).toBe("cleared");
+    expect(bossUnlocked(c)).toBe(true);
+    c = finishProject(c, "beh-growth", 1, true, base.today);
+    expect(roomStatus(c, "beh-growth")).toBe("cleared");
+    expect(roomStatus(c, "beh-teamwork")).toBe("available");
+    expect(bossUnlocked({ ...c, plan: [] })).toBe(false);
+  });
+
+  it("draws the boss from the planned topics and counts readiness on them", () => {
+    const c = tight();
+    expect(bossPools(c).map((p) => p.topicId)).toEqual(["beh-star"]);
+    expect(bossPools(c)[0].questions).toHaveLength(15);
+    const practised = { ...c, topics: c.topics.map((t) => (t.id === "beh-star" ? { ...t, mastery: 80 } : t)) };
+    expect(campaignReadiness(practised, base.today)).toBe(80);
+    expect(readiness(practised.topics, base.today)).toBeLessThan(80);
+    expect(campaignReadiness({ ...practised, plan: [] }, base.today)).toBe(readiness(practised.topics, base.today));
+  });
+});
+
+describe("content sync", () => {
+  const fakeDef = (id: string, kind: TopicDef["kind"]): TopicDef => ({
+    id, type: "behavioral", kind, name: id, blurb: "", keywords: ["redis"], lore: [], questions: [],
+  });
+
+  it("returns the same campaign when the content matches", () => {
+    const c = make();
+    expect(syncWithContent(c, base.today)).toBe(c);
+  });
+
+  it("adds new topics outside the plan, drops removed ones and plans again when the plan empties", () => {
+    const current = topicsForType("behavioral");
+    fc.assert(
+      fc.property(
+        fc.subarray(current),
+        fc.array(fc.constantFrom<TopicDef["kind"]>("quiz", "code", "design"), { maxLength: 6 }),
+        fc.integer({ min: 0, max: 3 }),
+        (keptDefs, newKinds, clearedCount) => {
+          let c = { ...make(), jdText: "We run redis." };
+          for (const t of orderedTopics(c).slice(0, clearedCount)) c = finishProject(c, t.id, 1, true, base.today);
+          const defs = [...keptDefs, ...newKinds.map((kind, i) => fakeDef(`new-${i}`, kind))];
+          const synced = syncWithContent(c, base.today, defs);
+
+          expect(synced.topics.map((t) => t.id).sort()).toEqual(defs.map((d) => d.id).sort());
+          for (const t of synced.topics) {
+            const before = c.topics.find((x) => x.id === t.id);
+            const def = defs.find((d) => d.id === t.id)!;
+            if (before) expect(t).toEqual(before);
+            else expect(t).toMatchObject({ mastery: 0, seen: [], stage: def.kind === "quiz" ? "scout" : "battle", weight: topicWeight(def, c.jdText, c.skills) });
+          }
+          const keptIds = new Set(keptDefs.map((d) => d.id));
+          const stillPlanned = planOrder(c.plan).filter((id) => keptIds.has(id));
+          if (stillPlanned.length > 0) expect(planOrder(synced.plan)).toEqual(stillPlanned);
+          else expect(synced.plan.length > 0).toBe(defs.length > 0);
+          expect(synced.plan.every((d) => d.topicIds.length > 0)).toBe(true);
+          expect(syncWithContent(synced, base.today, defs)).toBe(synced);
+        },
+      ),
+    );
+  });
+
+  it("stops a room the content no longer has from keeping the boss door shut", () => {
+    let c = make();
+    for (const t of orderedTopics(c)) c = finishProject(c, t.id, 1, true, base.today);
+    const ghost = { ...c.topics[0], id: "ghost-room", stage: "scout" as const };
+    const stale: Campaign = { ...c, topics: [...c.topics, ghost], plan: [...c.plan, { day: 6, topicIds: ["ghost-room"] }] };
+    expect(bossUnlocked(stale)).toBe(false);
+    expect(bossUnlocked(syncWithContent(stale, base.today))).toBe(true);
+  });
+});
+
+describe("haunted questions and lantern oil in a campaign", () => {
+  const qs = topicsForType("behavioral")[0].questions;
+  const questionById = new Map(qs.map((q) => [q.id, q]));
+
+  it("haunts a question missed anywhere until the review chamber beats it", () => {
+    let c = make();
+    const id = orderedTopics(c)[0].id;
+    c = finishBattle(c, id, fight(qs.slice(0, 1), [false]), base.today);
+    expect(c.missed).toEqual([qs[0].id]);
+    expect(c.haunts).toEqual([{ id: qs[0].id, since: base.today, misses: 1 }]);
+    // A right answer in a normal fight does not lift the haunting.
+    c = finishBattle(c, id, fight(qs.slice(0, 1), [true]), "2026-11-29");
+    expect(c.haunts).toEqual([{ id: qs[0].id, since: base.today, misses: 1 }]);
+    // Missing it again, here in the boss fight, makes it stronger.
+    c = finishBoss(c, lostReport, 0, [qs[0].id], "2026-11-30");
+    expect(c.haunts).toEqual([{ id: qs[0].id, since: base.today, misses: 2 }]);
+  });
+
+  it("exorcises right answers in the review chamber, pays oil once per question and strengthens wrong ones", () => {
+    let c = make();
+    const id = orderedTopics(c)[0].id;
+    c = completeScout(c, id, { level: 1, perfect: false, gaps: [1], mastery: 10, missed: [qs[0].id, qs[1].id], asked: [qs[0].id, qs[1].id] }, 0, base.today);
+    c = finishReview(c, fight(qs.slice(0, 2), [true, false]), "2026-11-29");
+    expect(c.missed).toEqual([qs[1].id]);
+    expect(c.haunts).toEqual([{ id: qs[1].id, since: base.today, misses: 2 }]);
+    expect(c).toMatchObject({ oil: 1, oilPaid: [oilSource.exorcism(qs[0].id)] });
+    // Missed and beaten again: the first question pays nothing the second time.
+    c = finishBattle(c, id, fight(qs.slice(0, 1), [false]), "2026-11-30");
+    c = finishReview(c, fight([qs[1], qs[0]], [true, true]), "2026-12-01");
+    expect(c.missed).toEqual([]);
+    expect(c.haunts).toEqual([]);
+    expect(c.oil).toBe(2);
+  });
+
+  it("buys boss candles with oil, and the boss fight uses them up", () => {
+    let c = rewardSolve(rewardSolve(make(), "two-sum", 3), "valid-parentheses", 3);
+    c = buyBossCandle(buyBossCandle(c));
+    expect(c).toMatchObject({ oil: 6 - 2 * CANDLE_PRICE, bossCandles: 2 });
+    c = finishBoss(c, lostReport, 0, [], base.today);
+    expect(c).toMatchObject({ bossCandles: 0, oil: 0 });
+  });
+
+  it("keeps haunting records in step with the missed list and oil above zero, whatever the player does", () => {
+    const actionArb = fc.oneof(
+      fc.record({ kind: fc.constant("miss" as const), picks: fc.array(fc.nat(14), { maxLength: 5 }) }),
+      fc.record({ kind: fc.constant("review" as const), right: fc.array(fc.boolean(), { maxLength: 6 }) }),
+      fc.record({ kind: fc.constant("solve" as const), problem: fc.constantFrom("two-sum", "chunk"), level: fc.constantFrom(1 as const, 2 as const, 3 as const) }),
+      fc.record({ kind: fc.constant("buy" as const) }),
+      fc.record({ kind: fc.constant("boss" as const), picks: fc.array(fc.nat(14), { maxLength: 3 }) }),
+    );
+    fc.assert(
+      fc.property(fc.array(actionArb, { maxLength: 25 }), (actions) => {
+        let c = make();
+        const id = orderedTopics(c)[0].id;
+        for (const a of actions) {
+          if (a.kind === "miss") c = completeScout(c, id, { level: 1, perfect: false, gaps: [], mastery: 0, missed: a.picks.map((i) => qs[i].id), asked: [] }, 0, base.today);
+          if (a.kind === "review") {
+            const due = c.missed.slice(0, 6).map((questionId) => questionById.get(questionId)!);
+            c = finishReview(c, fight(due, a.right), base.today);
+          }
+          if (a.kind === "solve") c = rewardSolve(c, a.problem, a.level);
+          if (a.kind === "buy") c = buyBossCandle(c);
+          if (a.kind === "boss") c = finishBoss(c, lostReport, 0, a.picks.map((i) => qs[i].id), base.today);
+          expect(c.haunts.map((h) => h.id)).toEqual(c.missed);
+          expect(new Set(c.missed).size).toBe(c.missed.length);
+          expect(c.oil).toBeGreaterThanOrEqual(0);
+          expect(new Set(c.oilPaid).size).toBe(c.oilPaid.length);
+        }
+      }),
+    );
   });
 });

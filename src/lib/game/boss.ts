@@ -1,7 +1,14 @@
+import { MAX_BOSS_CANDLES } from "./oil";
 import type { Question } from "./types";
 
 export const BOSS_LENGTH = 8;
 export const BOSS_HP = 4;
+
+/** Candles at the start of the boss fight: the base ones plus the extra ones bought with lantern oil. */
+export function bossMaxHp(bossCandles: number): number {
+  const extra = Number.isFinite(bossCandles) ? Math.floor(bossCandles) : 0;
+  return BOSS_HP + Math.min(MAX_BOSS_CANDLES, Math.max(0, extra));
+}
 
 export type BossPool = {
   topicId: string;
