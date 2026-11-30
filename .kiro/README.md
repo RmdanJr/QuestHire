@@ -37,6 +37,7 @@ Everything Kiro uses to build QuestHire. This folder must stay committed (Kirowe
 | [`task-13-live-coding-encounter`](specs/task-13-live-coding-encounter) | per-task spec, see its status line |
 | [`task-14-boss-fight-and-finale`](specs/task-14-boss-fight-and-finale) | per-task spec, see its status line |
 | [`task-15-polish-deploy-and-submission`](specs/task-15-polish-deploy-and-submission) | per-task spec, see its status line |
+| [`task-19-campaign-planner`](specs/task-19-campaign-planner) | Kiro spec (requirements-first, `.config.kiro`): planner, save v2 migration, lantern oil, haunted questions; rules built, screens in the integration pass |
 
 New specs follow `task-NN-<name>` to match the roadmap.
 

@@ -1,20 +1,26 @@
 import { getTopic, topicsForType } from "@/lib/content";
 import { daysBetween } from "./dates";
+import { exorciseQuestions, hauntQuestions } from "./haunts";
 import { isCleared, updateMastery } from "./mastery";
-import { planOrder, schedule } from "./scheduler";
+import { earnOil, OIL_PER_EXORCISM, oilSource } from "./oil";
+import { dailyMinutes, planOrder, planTopics, practiceDays, rankTopics, topicMinutes, type PlannableTopic } from "./scheduler";
 import { type ScoutResult } from "./staircase";
-import type {
-  BossReport,
-  Campaign,
-  InterviewType,
-  Level,
-  Question,
-  RoomStage,
-  TopicProgress,
+import {
+  CAMPAIGN_VERSION,
+  type BossReport,
+  type Campaign,
+  type InterviewType,
+  type Level,
+  type PlanDay,
+  type Question,
+  type RoomStage,
+  type TopicDef,
+  type TopicProgress,
 } from "./types";
 import { updateStreak } from "./xp";
 import { topicWeight } from "./weights";
 import { ratio as battleRatio, type BattleState } from "./battle";
+import type { BossPool } from "./boss";
 
 export type CampaignInput = {
   id: string;
@@ -25,28 +31,44 @@ export type CampaignInput = {
   jdText: string;
   skills: string[];
   today: string;
+  /** Daily practice time in minutes. Missing or invalid values use DEFAULT_MINUTES_PER_DAY. */
+  minutesPerDay?: number;
 };
 
 export function daysLeft(campaign: Pick<Campaign, "interviewDate">, today: string): number {
   return Math.max(0, daysBetween(today, campaign.interviewDate));
 }
 
-export function createCampaign(input: CampaignInput): Campaign {
-  const defs = topicsForType(input.type);
-  const weighted = defs.map((d) => ({ id: d.id, weight: topicWeight(d, input.jdText, input.skills) }));
-  const plan = schedule(weighted, Math.max(1, daysBetween(input.today, input.interviewDate)));
-  const topics: TopicProgress[] = weighted.map((w) => ({
-    id: w.id,
-    weight: w.weight,
-    stage: getTopic(w.id)?.kind === "quiz" ? "scout" : "battle",
+function newProgress(def: TopicDef, weight: number): TopicProgress {
+  return {
+    id: def.id,
+    weight,
+    stage: def.kind === "quiz" ? "scout" : "battle",
     mastery: 0,
     scoutLevel: 2,
     gaps: [],
     scoutPerfect: false,
     lastPracticed: null,
     seen: [],
-  }));
+  };
+}
+
+/** What the planner needs for each topic that still has content. */
+function plannable(topics: readonly TopicProgress[], defs: readonly TopicDef[]): PlannableTopic[] {
+  const byId = new Map(defs.map((d) => [d.id, d]));
+  return topics.flatMap((t) => {
+    const def = byId.get(t.id);
+    return def ? [{ id: t.id, weight: t.weight, minutes: topicMinutes(def) }] : [];
+  });
+}
+
+export function createCampaign(input: CampaignInput): Campaign {
+  const defs = topicsForType(input.type);
+  const minutesPerDay = dailyMinutes(input.minutesPerDay);
+  const topics = defs.map((d) => newProgress(d, topicWeight(d, input.jdText, input.skills)));
+  const plan = planTopics(plannable(topics, defs), practiceDays(input.today, input.interviewDate), minutesPerDay);
   return {
+    version: CAMPAIGN_VERSION,
     id: input.id,
     company: input.company.trim(),
     role: input.role.trim(),
@@ -55,34 +77,92 @@ export function createCampaign(input: CampaignInput): Campaign {
     createdOn: input.today,
     jdText: input.jdText,
     skills: input.skills,
+    minutesPerDay,
     topics,
     plan,
     xp: 0,
     streak: { count: 0, last: null },
     missed: [],
+    haunts: [],
+    oil: 0,
+    oilPaid: [],
+    bossCandles: 0,
     boss: null,
   };
 }
 
-export type RoomStatus = "cleared" | "open" | "locked";
+/**
+ * Line a saved campaign up with the current content. Topics of its interview type that the save lacks join
+ * as rooms available outside the plan; topics the content no longer has leave the campaign and the plan.
+ * If that empties the plan, the remaining topics are planned again from `today`. Returns the same object
+ * when nothing changed.
+ */
+export function syncWithContent(
+  campaign: Campaign,
+  today: string,
+  defs: readonly TopicDef[] = topicsForType(campaign.type),
+): Campaign {
+  const known = new Set(defs.map((d) => d.id));
+  const kept = campaign.topics.filter((t) => known.has(t.id));
+  const have = new Set(kept.map((t) => t.id));
+  const added = defs.filter((d) => !have.has(d.id)).map((d) => newProgress(d, topicWeight(d, campaign.jdText, campaign.skills)));
+  const plan: PlanDay[] = campaign.plan
+    .map((d) => ({ day: d.day, topicIds: d.topicIds.filter((id) => have.has(id)) }))
+    .filter((d) => d.topicIds.length > 0);
+  const same = added.length === 0 && kept.length === campaign.topics.length && planOrder(plan).length === planOrder(campaign.plan).length;
+  if (same) return campaign;
+  const topics = [...kept, ...added];
+  const replan = plan.length === 0 && topics.length > 0;
+  return {
+    ...campaign,
+    topics,
+    plan: replan ? planTopics(plannable(topics, defs), practiceDays(today, campaign.interviewDate), campaign.minutesPerDay) : plan,
+  };
+}
 
+export type RoomStatus = "cleared" | "open" | "locked" | "available";
+
+/** The planned topics in play order. */
 export function orderedTopics(campaign: Campaign): TopicProgress[] {
   return planOrder(campaign.plan)
     .map((id) => campaign.topics.find((t) => t.id === id))
     .filter((t): t is TopicProgress => t !== undefined);
 }
 
+/** Topics outside the plan, most important first. The player can take them in any order. */
+export function availableTopics(campaign: Campaign): TopicProgress[] {
+  const planned = new Set(planOrder(campaign.plan));
+  return rankTopics(campaign.topics.filter((t) => !planned.has(t.id)));
+}
+
+export function isPlanned(campaign: Pick<Campaign, "plan">, topicId: string): boolean {
+  return campaign.plan.some((d) => d.topicIds.includes(topicId));
+}
+
+/** Planned rooms open one at a time in plan order. Rooms outside the plan are available whenever the player likes. */
 export function roomStatus(campaign: Campaign, topicId: string): RoomStatus {
-  const ordered = orderedTopics(campaign);
-  const topic = ordered.find((t) => t.id === topicId);
+  const topic = campaign.topics.find((t) => t.id === topicId);
   if (!topic) return "locked";
   if (topic.stage === "cleared") return "cleared";
-  const firstOpen = ordered.find((t) => t.stage !== "cleared");
+  if (!isPlanned(campaign, topicId)) return "available";
+  const firstOpen = orderedTopics(campaign).find((t) => t.stage !== "cleared");
   return firstOpen?.id === topicId ? "open" : "locked";
 }
 
+/** The boss door opens once every planned room is cleared. Rooms outside the plan never hold it shut. */
 export function bossUnlocked(campaign: Campaign): boolean {
-  return campaign.topics.length > 0 && campaign.topics.every((t) => t.stage === "cleared");
+  const planned = orderedTopics(campaign);
+  return planned.length > 0 && planned.every((t) => t.stage === "cleared");
+}
+
+/** Question pools for the final boss: the planned topics. */
+export function bossPools(campaign: Campaign): BossPool[] {
+  return orderedTopics(campaign).map((t) => ({
+    topicId: t.id,
+    weight: t.weight,
+    questions: getTopic(t.id)?.questions ?? [],
+    seen: t.seen,
+  }));
 }
 
 function addSeen(campaign: Campaign, topicId: string, ids: readonly string[]): string[] {
@@ -94,11 +174,11 @@ function patchTopic(campaign: Campaign, id: string, patch: Partial<TopicProgress
   return { ...campaign, topics: campaign.topics.map((t) => (t.id === id ? { ...t, ...patch } : t)) };
 }
 
-function practised(campaign: Campaign, xp: number, missed: string[], today: string): Campaign {
+/** Bank the XP, haunt the missed questions and extend the streak. */
+function practised(campaign: Campaign, xp: number, missed: readonly string[], today: string): Campaign {
   return {
-    ...campaign,
+    ...hauntQuestions(campaign, missed, today),
     xp: campaign.xp + xp,
-    missed: [...new Set([...campaign.missed, ...missed])],
     streak: updateStreak(campaign.streak, today),
   };
 }
@@ -162,8 +242,9 @@ export function finishProject(campaign: Campaign, topicId: string, score: number
   return practised(patched, passed ? 50 : 10, [], today);
 }
 
+/** Record the boss result. The extra candles bought with oil burn down in the fight, won or lost. */
 export function finishBoss(campaign: Campaign, report: BossReport, xp: number, missed: string[], today: string): Campaign {
-  return practised({ ...campaign, boss: report }, xp, missed, today);
+  return practised({ ...campaign, boss: report, bossCandles: 0 }, xp, missed, today);
 }
 
 /**
@@ -201,9 +282,13 @@ export function checkQuestions(
     .slice(0, count);
 }
 
-/** Review chamber: questions answered right leave the missed list, wrong ones stay or return. */
+/**
+ * Review chamber: a haunted question answered right is exorcised and pays lantern oil the first time;
+ * one answered wrong keeps haunting and grows stronger.
+ */
 export function finishReview(campaign: Campaign, battle: BattleState, today: string): Campaign {
-  const rightNow = new Set(battle.log.filter((l) => l.correct).map((l) => l.questionId));
-  const missed = [...new Set([...campaign.missed.filter((id) => !rightNow.has(id)), ...battle.missed])];
-  return { ...practised(campaign, battle.xp, [], today), missed };
+  const beaten = battle.log.filter((l) => l.correct).map((l) => l.questionId);
+  const { campaign: freed, exorcised } = exorciseQuestions(campaign, beaten);
+  const paid = exorcised.reduce((c, id) => earnOil(c, oilSource.exorcism(id), OIL_PER_EXORCISM), freed);
+  return practised(paid, battle.xp, battle.missed, today);
 }

@@ -6,10 +6,11 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import { useGame } from "@/components/game/GameProvider";
 import { useVisitKey } from "@/components/game/useVisitKey";
 import { GrimoirePanel, RuneButton } from "@/components/ui";
-import { createCampaign } from "@/lib/game/campaign";
+import { availableTopics, createCampaign, orderedTopics, type CampaignInput } from "@/lib/game/campaign";
 import { addDays, isIsoDate } from "@/lib/game/dates";
+import { DAILY_MINUTE_OPTIONS, DEFAULT_MINUTES_PER_DAY, practiceDays } from "@/lib/game/scheduler";
 import { defaultInterviewDate, extractSkills, parseInterviewEmail } from "@/lib/game/skills";
-import { INTERVIEW_TYPE_LABELS, INTERVIEW_TYPES, type InterviewType } from "@/lib/game/types";
+import { INTERVIEW_TYPE_LABELS, INTERVIEW_TYPES, type Campaign, type InterviewType } from "@/lib/game/types";
 import { ACCEPT, MAX_TEXT_CHARS, readResumeFile } from "@/lib/resume/read-file";
 
 const field = "mt-1 w-full rounded-md border border-crypt-border bg-void px-3 py-2 text-parchment";
@@ -25,11 +26,25 @@ type Form = {
   /** null until the player picks a date, then the default (six days ahead) applies. */
   date: string | null;
   jd: string;
+  /** Daily practice time in minutes; the plan fits the rooms into the days left at this pace. */
+  minutesPerDay: number;
 };
 
 type FormProps = { form: Form; setForm: Dispatch<SetStateAction<Form>> };
 
-const emptyForm: Form = { resume: "", skills: [], invite: "", company: "", role: "", type: "behavioral", date: null, jd: "" };
+const emptyForm: Form = {
+  resume: "", skills: [], invite: "", company: "", role: "", type: "behavioral", date: null, jd: "", minutesPerDay: DEFAULT_MINUTES_PER_DAY,
+};
+
+function minutesLabel(minutes: number): string {
+  if (minutes < 60) return `${minutes} minutes`;
+  const hours = minutes / 60;
+  return `${hours} ${hours === 1 ? "hour" : "hours"}`;
+}
+
+function count(n: number, word: string): string {
+  return `${n} ${word}${n === 1 ? "" : "s"}`;
+}
 
 function WardrobeStep({ form, setForm, onNext }: Readonly<FormProps & { onNext: () => void }>) {
   const [newSkill, setNewSkill] = useState("");
@@ -157,6 +172,13 @@ function InterviewStep({ form, setForm, today, interviewDate, valid, onBack, onN
           <input id="date" type="date" value={interviewDate} min={today} onChange={(e) => setForm((f) => ({ ...f, date: e.target.value }))} className={field} aria-invalid={!valid.date} aria-describedby={valid.date ? undefined : "date-error"} />
           {valid.date ? null : <p id="date-error" className="mt-1 text-sm text-blood">Pick a date from today up to a year ahead.</p>}
         </div>
+        <div>
+          <label htmlFor="daily-time" className={label}>Daily practice time</label>
+          <select id="daily-time" value={form.minutesPerDay} onChange={(e) => setForm((f) => ({ ...f, minutesPerDay: Number(e.target.value) }))} className={field} aria-describedby="daily-time-note">
+            {DAILY_MINUTE_OPTIONS.map((m) => <option key={m} value={m}>{minutesLabel(m)}</option>)}
+          </select>
+          <p id="daily-time-note" className="mt-1 text-xs text-parchment-dim">The plan holds the rooms that fit the days left at this pace.</p>
+        </div>
       </div>
       <label htmlFor="jd" className={`mt-4 block ${label}`}>Job description (paste, optional)</label>
       <textarea id="jd" rows={6} value={form.jd} onChange={(e) => setForm((f) => ({ ...f, jd: e.target.value }))} className={field} />
@@ -170,8 +192,20 @@ function InterviewStep({ form, setForm, today, interviewDate, valid, onBack, onN
   );
 }
 
-function ReviewStep({ form, interviewDate, summoning, onBack, onSummon }: Readonly<{
-  form: Form; interviewDate: string; summoning: boolean; onBack: () => void; onSummon: () => void;
+/** What the plan will hold, so the player sees what the daily time buys before summoning. */
+function PlanPreview({ draft, days }: Readonly<{ draft: Campaign; days: number }>) {
+  const planned = orderedTopics(draft).length;
+  const extra = availableTopics(draft).length;
+  return (
+    <p className="mt-4 text-parchment">
+      The Archivist fits {count(planned, "room")} into {count(days, "day")} at {minutesLabel(draft.minutesPerDay)} a day.
+      {extra > 0 ? ` Extra practice outside the plan: ${count(extra, "room")}.` : null}
+    </p>
+  );
+}
+
+function ReviewStep({ form, interviewDate, draft, days, summoning, onBack, onSummon }: Readonly<{
+  form: Form; interviewDate: string; draft: Campaign; days: number; summoning: boolean; onBack: () => void; onSummon: () => void;
 }>) {
   const reduceMotion = useReducedMotion();
   const rows: [string, string][] = [
@@ -179,6 +213,7 @@ function ReviewStep({ form, interviewDate, summoning, onBack, onSummon }: Readon
     ["Boss door", form.company],
     ["Fight", INTERVIEW_TYPE_LABELS[form.type]],
     ["Date", interviewDate],
+    ["Daily practice", minutesLabel(form.minutesPerDay)],
     ["Skills", form.skills.length > 0 ? form.skills.join(", ") : "none listed"],
   ];
   if (summoning) {
@@ -203,6 +238,7 @@ function ReviewStep({ form, interviewDate, summoning, onBack, onSummon }: Readon
           <div key={name}><dt className="inline text-parchment-dim">{name}: </dt><dd className="inline">{value}</dd></div>
         ))}
       </dl>
+      <PlanPreview draft={draft} days={days} />
       <div className="mt-6 flex gap-3">
         <RuneButton variant="ghost" onClick={onBack}>Back</RuneButton>
         <RuneButton onClick={onSummon}>Summon the gate</RuneButton>
@@ -236,22 +272,21 @@ function SummonWizard() {
   const interviewDate = form.date ?? defaultInterviewDate(today);
   const dateOk = isIsoDate(interviewDate) && interviewDate >= today && interviewDate <= addDays(today, 365);
   const valid = { date: dateOk, all: form.company.trim().length > 0 && form.role.trim().length > 0 && dateOk };
+  const input: Omit<CampaignInput, "id"> = {
+    company: form.company,
+    role: form.role,
+    type: form.type,
+    interviewDate,
+    today,
+    jdText: form.jd.slice(0, 20_000),
+    skills: form.skills,
+    minutesPerDay: form.minutesPerDay,
+  };
 
   function summon() {
     setSummoning(true);
     setTimeout(() => {
-      start(
-        createCampaign({
-          id: crypto.randomUUID(),
-          company: form.company,
-          role: form.role,
-          type: form.type,
-          interviewDate,
-          today,
-          jdText: form.jd.slice(0, 20_000),
-          skills: form.skills,
-        }),
-      );
+      start(createCampaign({ id: crypto.randomUUID(), ...input }));
       router.push("/campaign");
     }, reduceMotion ? 0 : 1400);
   }
@@ -270,7 +305,15 @@ function SummonWizard() {
         <InterviewStep form={form} setForm={setForm} today={today} interviewDate={interviewDate} valid={valid} onBack={() => setStep(0)} onNext={() => setStep(2)} />
       ) : null}
       {step === 2 ? (
-        <ReviewStep form={form} interviewDate={interviewDate} summoning={summoning} onBack={() => setStep(1)} onSummon={summon} />
+        <ReviewStep
+          form={form}
+          interviewDate={interviewDate}
+          draft={createCampaign({ id: "draft", ...input })}
+          days={practiceDays(today, interviewDate)}
+          summoning={summoning}
+          onBack={() => setStep(1)}
+          onSummon={summon}
+        />
       ) : null}
     </main>
   );

@@ -17,18 +17,41 @@ type GameContextValue = {
 
 const GameContext = createContext<GameContextValue | null>(null);
 
+/**
+ * Line a loaded save up with the current content. The content bank loads in its own chunk, and only when
+ * there is a save, so pages without a campaign never download it. If the chunk fails, the save is used as it is.
+ */
+async function withCurrentContent(saved: Campaign | null, today: string): Promise<Campaign | null> {
+  if (!saved) return null;
+  try {
+    const { syncWithContent } = await import("@/lib/game/campaign");
+    return syncWithContent(saved, today);
+  } catch {
+    return saved;
+  }
+}
+
 export function GameProvider({ children }: Readonly<{ children: ReactNode }>) {
   const [campaign, setCampaign] = useState<Campaign | null>(null);
   const [ready, setReady] = useState(false);
   const [today, setToday] = useState("1970-01-01");
 
   useEffect(() => {
-    // Reading browser storage has to happen after hydration, so state is set from an effect.
-    /* eslint-disable react-hooks/set-state-in-effect */
-    setCampaign(loadCampaign(window.localStorage));
-    setToday(localIsoDate());
-    setReady(true);
-    /* eslint-enable react-hooks/set-state-in-effect */
+    // Browser storage can only be read after hydration. Old saves are migrated by loadCampaign.
+    let active = true;
+    const now = localIsoDate();
+    const saved = loadCampaign(window.localStorage);
+    const show = (loaded: Campaign | null) => {
+      if (!active) return;
+      setCampaign(loaded);
+      setToday(now);
+      setReady(true);
+    };
+    // If lining up with the content fails anyway, play the save as it is.
+    withCurrentContent(saved, now).then(show, () => show(saved));
+    return () => {
+      active = false;
+    };
   }, []);
 
   const commit = useCallback((next: Campaign | null) => {

@@ -1,5 +1,6 @@
 import { daysBetween } from "./dates";
-import type { TopicProgress } from "./types";
+import { planOrder } from "./scheduler";
+import type { Campaign, TopicProgress } from "./types";
 
 const DAILY_DECAY = 0.97;
 
@@ -16,4 +17,11 @@ export function readiness(topics: readonly TopicProgress[], today: string): numb
   if (total === 0) return 0;
   const value = topics.reduce((sum, t) => sum + t.weight * decayedMastery(t, today), 0) / total;
   return Math.round(Math.min(100, Math.max(0, value)));
+}
+
+/** Readiness for a campaign: the planned rooms count, rooms outside the plan are extra practice. */
+export function campaignReadiness(campaign: Pick<Campaign, "topics" | "plan">, today: string): number {
+  const planned = new Set(planOrder(campaign.plan));
+  const topics = campaign.topics.filter((t) => planned.has(t.id));
+  return readiness(topics.length > 0 ? topics : campaign.topics, today);
 }

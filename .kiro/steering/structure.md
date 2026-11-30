@@ -30,7 +30,7 @@ Where things live and where new code goes. Stack and coding rules: `tech.md`.
 | `src/components/<feature>/` | Feature components (for example `battle/`, `map/`, `wardrobe/`) as features arrive |
 | `src/design/` | Design tokens and contrast math |
 | `src/lib/ui/` | Pure UI logic behind the meters |
-| `src/lib/game/` | Pure game rules: scheduler, scout staircase, mastery, XP, boss composition. Property-tested |
+| `src/lib/game/` | Pure game rules: planner (`scheduler.ts`), scout staircase, mastery, XP, boss composition, lantern oil (`oil.ts`), haunted questions (`haunts.ts`), the versioned save and its migrations (`storage.ts`). Property-tested |
 | `src/lib/art/` | Art manifest (prompts) and `ready.json` (promoted files); `Art`/`SceneBackground` in `src/components/art/` |
 | `src/lib/sound/` | Sound manifest and volumes; `SoundProvider` in `src/components/sound/` |
 | `src/lib/llm/` | `LLMClient` interface, Bedrock adapter, Zod schemas (Bedrock rules apply here) |
